@@ -1,0 +1,625 @@
+1	comment	// Copied from OpenZeppelin Contracts v3.4.2 (MIT License)
+2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.4.2/contracts/utils/Address.sol
+3	comment	// SPDX-License-Identifier: MIT
+5	keyword	pragma
+5	keyword	solidity
+5	version	>=0.6.2 <0.8.0
+5	-	;
+7	comment	/**
+8	comment	* @dev Collection of functions related to the address type
+9	comment	*/
+10	keyword	library
+10	variable	Address
+10	-	{
+11	comment	/**
+12	comment	* @dev Returns true if `account` is a contract.
+13	comment	*
+14	comment	* [IMPORTANT]
+15	comment	* ====
+16	comment	* It is unsafe to assume that an address for which this function returns
+17	comment	* false is an externally-owned account (EOA) and not a contract.
+18	comment	*
+19	comment	* Among others, `isContract` will return false for the following
+20	comment	* types of addresses:
+21	comment	*
+22	comment	*  - an externally-owned account
+23	comment	*  - a contract in construction
+24	comment	*  - an address where a contract will be created
+25	comment	*  - an address where a contract lived, but was destroyed
+26	comment	* ====
+27	comment	*/
+28	keyword	function
+28	functionName	isContract
+28	-	(
+28	keyword	address
+28	parameterValue	account
+28	-	)
+28	keyword	internal
+28	keyword	view
+28	keyword	returns
+28	-	(
+28	keyword	bool
+28	-	)
+28	-	{
+29	comment	// This method relies on extcodesize, which returns 0 for contracts in
+30	comment	// construction, since the code is only stored at the end of the
+31	comment	// constructor execution.
+33	keyword	uint256
+33	variable	size
+33	-	;
+34	comment	// solhint-disable-next-line no-inline-assembly
+35	keyword	assembly
+35	-	{
+35	variable	size
+35	-	:
+35	operator	=
+35	variable	extcodesize
+35	-	(
+35	variable	account
+35	-	)
+35	-	}
+36	keyword	return
+36	variable	size
+36	operator	>
+36	number	0
+36	-	;
+37	-	}
+39	comment	/**
+40	comment	* @dev Replacement for Solidity's `transfer`: sends `amount` wei to
+41	comment	* `recipient`, forwarding all available gas and reverting on errors.
+42	comment	*
+43	comment	* https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost
+44	comment	* of certain opcodes, possibly making contracts go over the 2300 gas limit
+45	comment	* imposed by `transfer`, making them unable to receive funds via
+46	comment	* `transfer`. {sendValue} removes this limitation.
+47	comment	*
+48	comment	* https://diligence.consensys.net/posts/2019/09/stop-using-soliditys-transfer-now/[Learn more].
+49	comment	*
+50	comment	* IMPORTANT: because control is transferred to `recipient`, care must be
+51	comment	* taken to not create reentrancy vulnerabilities. Consider using
+52	comment	* {ReentrancyGuard} or the
+53	comment	* https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].
+54	comment	*/
+55	keyword	function
+55	functionName	sendValue
+55	-	(
+55	keyword	address
+55	keyword	payable
+55	parameterValue	recipient
+55	-	,
+55	keyword	uint256
+55	parameterValue	amount
+55	-	)
+55	keyword	internal
+55	-	{
+56	errorHandling	require
+56	-	(
+56	keyword	address
+56	-	(
+56	contractRelated	this
+56	-	)
+56	addressFunction	.balance
+56	operator	>=
+56	variable	amount
+56	-	,
+56	string	"Address: insufficient balance"
+56	-	)
+56	-	;
+58	comment	// solhint-disable-next-line avoid-low-level-calls, avoid-call-value
+59	-	(
+59	keyword	bool
+59	variable	success
+59	-	,
+59	-	)
+59	operator	=
+59	variable	recipient
+59	addressFunction	.call
+59	-	{
+59	variable	value
+59	-	:
+59	variable	amount
+59	-	}
+59	-	(
+59	string	""
+59	-	)
+59	-	;
+60	errorHandling	require
+60	-	(
+60	variable	success
+60	-	,
+60	string	"Address: unable to send value, recipient may have reverted"
+60	-	)
+60	-	;
+61	-	}
+63	comment	/**
+64	comment	* @dev Performs a Solidity function call using a low level `call`. A
+65	comment	* plain`call` is an unsafe replacement for a function call: use this
+66	comment	* function instead.
+67	comment	*
+68	comment	* If `target` reverts with a revert reason, it is bubbled up by this
+69	comment	* function (like regular Solidity function calls).
+70	comment	*
+71	comment	* Returns the raw returned data. To convert to the expected return value,
+72	comment	* use https://solidity.readthedocs.io/en/latest/units-and-global-variables.html?highlight=abi.decode#abi-encoding-and-decoding-functions[`abi.decode`].
+73	comment	*
+74	comment	* Requirements:
+75	comment	*
+76	comment	* - `target` must be a contract.
+77	comment	* - calling `target` with `data` must not revert.
+78	comment	*
+79	comment	* _Available since v3.1._
+80	comment	*/
+81	keyword	function
+81	functionName	functionCall
+81	-	(
+81	keyword	address
+81	parameterValue	target
+81	-	,
+81	keyword	bytes
+81	keyword	memory
+81	parameterValue	data
+81	-	)
+81	keyword	internal
+81	keyword	returns
+81	-	(
+81	keyword	bytes
+81	keyword	memory
+81	-	)
+81	-	{
+82	keyword	return
+82	variable	functionCall
+82	-	(
+82	variable	target
+82	-	,
+82	variable	data
+82	-	,
+82	string	"Address: low-level call failed"
+82	-	)
+82	-	;
+83	-	}
+85	comment	/**
+86	comment	* @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`], but with
+87	comment	* `errorMessage` as a fallback revert reason when `target` reverts.
+88	comment	*
+89	comment	* _Available since v3.1._
+90	comment	*/
+91	keyword	function
+91	functionName	functionCall
+91	-	(
+91	keyword	address
+91	parameterValue	target
+91	-	,
+91	keyword	bytes
+91	keyword	memory
+91	parameterValue	data
+91	-	,
+91	keyword	string
+91	keyword	memory
+91	parameterValue	errorMessage
+91	-	)
+91	keyword	internal
+91	keyword	returns
+91	-	(
+91	keyword	bytes
+91	keyword	memory
+91	-	)
+91	-	{
+92	keyword	return
+92	variable	functionCallWithValue
+92	-	(
+92	variable	target
+92	-	,
+92	variable	data
+92	-	,
+92	number	0
+92	-	,
+92	variable	errorMessage
+92	-	)
+92	-	;
+93	-	}
+95	comment	/**
+96	comment	* @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],
+97	comment	* but also transferring `value` wei to `target`.
+98	comment	*
+99	comment	* Requirements:
+100	comment	*
+101	comment	* - the calling contract must have an ETH balance of at least `value`.
+102	comment	* - the called Solidity function must be `payable`.
+103	comment	*
+104	comment	* _Available since v3.1._
+105	comment	*/
+106	keyword	function
+106	functionName	functionCallWithValue
+106	-	(
+106	keyword	address
+106	parameterValue	target
+106	-	,
+106	keyword	bytes
+106	keyword	memory
+106	parameterValue	data
+106	-	,
+106	keyword	uint256
+106	parameterValue	value
+106	-	)
+106	keyword	internal
+106	keyword	returns
+106	-	(
+106	keyword	bytes
+106	keyword	memory
+106	-	)
+106	-	{
+107	keyword	return
+107	variable	functionCallWithValue
+107	-	(
+107	variable	target
+107	-	,
+107	variable	data
+107	-	,
+107	variable	value
+107	-	,
+107	string	"Address: low-level call with value failed"
+107	-	)
+107	-	;
+108	-	}
+110	comment	/**
+111	comment	* @dev Same as {xref-Address-functionCallWithValue-address-bytes-uint256-}[`functionCallWithValue`], but
+112	comment	* with `errorMessage` as a fallback revert reason when `target` reverts.
+113	comment	*
+114	comment	* _Available since v3.1._
+115	comment	*/
+116	keyword	function
+116	functionName	functionCallWithValue
+116	-	(
+116	keyword	address
+116	parameterValue	target
+116	-	,
+116	keyword	bytes
+116	keyword	memory
+116	parameterValue	data
+116	-	,
+116	keyword	uint256
+116	parameterValue	value
+116	-	,
+116	keyword	string
+116	keyword	memory
+116	parameterValue	errorMessage
+116	-	)
+116	keyword	internal
+116	keyword	returns
+116	-	(
+116	keyword	bytes
+116	keyword	memory
+116	-	)
+116	-	{
+117	errorHandling	require
+117	-	(
+117	keyword	address
+117	-	(
+117	contractRelated	this
+117	-	)
+117	addressFunction	.balance
+117	operator	>=
+117	variable	value
+117	-	,
+117	string	"Address: insufficient balance for call"
+117	-	)
+117	-	;
+118	errorHandling	require
+118	-	(
+118	variable	isContract
+118	-	(
+118	variable	target
+118	-	)
+118	-	,
+118	string	"Address: call to non-contract"
+118	-	)
+118	-	;
+120	comment	// solhint-disable-next-line avoid-low-level-calls
+121	-	(
+121	keyword	bool
+121	variable	success
+121	-	,
+121	keyword	bytes
+121	keyword	memory
+121	variable	returndata
+121	-	)
+121	operator	=
+121	variable	target
+121	addressFunction	.call
+121	-	{
+121	variable	value
+121	-	:
+121	variable	value
+121	-	}
+121	-	(
+121	variable	data
+121	-	)
+121	-	;
+122	keyword	return
+122	variable	_verifyCallResult
+122	-	(
+122	variable	success
+122	-	,
+122	variable	returndata
+122	-	,
+122	variable	errorMessage
+122	-	)
+122	-	;
+123	-	}
+125	comment	/**
+126	comment	* @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],
+127	comment	* but performing a static call.
+128	comment	*
+129	comment	* _Available since v3.3._
+130	comment	*/
+131	keyword	function
+131	functionName	functionStaticCall
+131	-	(
+131	keyword	address
+131	parameterValue	target
+131	-	,
+131	keyword	bytes
+131	keyword	memory
+131	parameterValue	data
+131	-	)
+131	keyword	internal
+131	keyword	view
+131	keyword	returns
+131	-	(
+131	keyword	bytes
+131	keyword	memory
+131	-	)
+131	-	{
+132	keyword	return
+132	variable	functionStaticCall
+132	-	(
+132	variable	target
+132	-	,
+132	variable	data
+132	-	,
+132	string	"Address: low-level static call failed"
+132	-	)
+132	-	;
+133	-	}
+135	comment	/**
+136	comment	* @dev Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],
+137	comment	* but performing a static call.
+138	comment	*
+139	comment	* _Available since v3.3._
+140	comment	*/
+141	keyword	function
+141	functionName	functionStaticCall
+141	-	(
+141	keyword	address
+141	parameterValue	target
+141	-	,
+141	keyword	bytes
+141	keyword	memory
+141	parameterValue	data
+141	-	,
+141	keyword	string
+141	keyword	memory
+141	parameterValue	errorMessage
+141	-	)
+141	keyword	internal
+141	keyword	view
+141	keyword	returns
+141	-	(
+141	keyword	bytes
+141	keyword	memory
+141	-	)
+141	-	{
+142	errorHandling	require
+142	-	(
+142	variable	isContract
+142	-	(
+142	variable	target
+142	-	)
+142	-	,
+142	string	"Address: static call to non-contract"
+142	-	)
+142	-	;
+144	comment	// solhint-disable-next-line avoid-low-level-calls
+145	-	(
+145	keyword	bool
+145	variable	success
+145	-	,
+145	keyword	bytes
+145	keyword	memory
+145	variable	returndata
+145	-	)
+145	operator	=
+145	variable	target
+145	addressFunction	.staticcall
+145	-	(
+145	variable	data
+145	-	)
+145	-	;
+146	keyword	return
+146	variable	_verifyCallResult
+146	-	(
+146	variable	success
+146	-	,
+146	variable	returndata
+146	-	,
+146	variable	errorMessage
+146	-	)
+146	-	;
+147	-	}
+149	comment	/**
+150	comment	* @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],
+151	comment	* but performing a delegate call.
+152	comment	*
+153	comment	* _Available since v3.4._
+154	comment	*/
+155	keyword	function
+155	functionName	functionDelegateCall
+155	-	(
+155	keyword	address
+155	parameterValue	target
+155	-	,
+155	keyword	bytes
+155	keyword	memory
+155	parameterValue	data
+155	-	)
+155	keyword	internal
+155	keyword	returns
+155	-	(
+155	keyword	bytes
+155	keyword	memory
+155	-	)
+155	-	{
+156	keyword	return
+156	variable	functionDelegateCall
+156	-	(
+156	variable	target
+156	-	,
+156	variable	data
+156	-	,
+156	string	"Address: low-level delegate call failed"
+156	-	)
+156	-	;
+157	-	}
+159	comment	/**
+160	comment	* @dev Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],
+161	comment	* but performing a delegate call.
+162	comment	*
+163	comment	* _Available since v3.4._
+164	comment	*/
+165	keyword	function
+165	functionName	functionDelegateCall
+165	-	(
+165	keyword	address
+165	parameterValue	target
+165	-	,
+165	keyword	bytes
+165	keyword	memory
+165	parameterValue	data
+165	-	,
+165	keyword	string
+165	keyword	memory
+165	parameterValue	errorMessage
+165	-	)
+165	keyword	internal
+165	keyword	returns
+165	-	(
+165	keyword	bytes
+165	keyword	memory
+165	-	)
+165	-	{
+166	errorHandling	require
+166	-	(
+166	variable	isContract
+166	-	(
+166	variable	target
+166	-	)
+166	-	,
+166	string	"Address: delegate call to non-contract"
+166	-	)
+166	-	;
+168	comment	// solhint-disable-next-line avoid-low-level-calls
+169	-	(
+169	keyword	bool
+169	variable	success
+169	-	,
+169	keyword	bytes
+169	keyword	memory
+169	variable	returndata
+169	-	)
+169	operator	=
+169	variable	target
+169	addressFunction	.delegatecall
+169	-	(
+169	variable	data
+169	-	)
+169	-	;
+170	keyword	return
+170	variable	_verifyCallResult
+170	-	(
+170	variable	success
+170	-	,
+170	variable	returndata
+170	-	,
+170	variable	errorMessage
+170	-	)
+170	-	;
+171	-	}
+173	keyword	function
+173	functionName	_verifyCallResult
+173	-	(
+173	keyword	bool
+173	parameterValue	success
+173	-	,
+173	keyword	bytes
+173	keyword	memory
+173	parameterValue	returndata
+173	-	,
+173	keyword	string
+173	keyword	memory
+173	parameterValue	errorMessage
+173	-	)
+173	keyword	private
+173	keyword	pure
+173	keyword	returns
+173	-	(
+173	keyword	bytes
+173	keyword	memory
+173	-	)
+173	-	{
+174	keyword	if
+174	-	(
+174	variable	success
+174	-	)
+174	-	{
+175	keyword	return
+175	variable	returndata
+175	-	;
+176	-	}
+176	keyword	else
+176	-	{
+177	comment	// Look for revert reason and bubble it up if present
+178	keyword	if
+178	-	(
+178	variable	returndata
+178	number	.
+178	variable	length
+178	operator	>
+178	number	0
+178	-	)
+178	-	{
+179	comment	// The easiest way to bubble the revert reason is using memory via assembly
+181	comment	// solhint-disable-next-line no-inline-assembly
+182	keyword	assembly
+182	-	{
+183	keyword	let
+183	variable	returndata_size
+183	-	:
+183	operator	=
+183	variable	mload
+183	-	(
+183	variable	returndata
+183	-	)
+184	errorHandling	revert
+184	-	(
+184	variable	add
+184	-	(
+184	number	32
+184	-	,
+184	variable	returndata
+184	-	)
+184	-	,
+184	variable	returndata_size
+184	-	)
+185	-	}
+186	-	}
+186	keyword	else
+186	-	{
+187	errorHandling	revert
+187	-	(
+187	variable	errorMessage
+187	-	)
+187	-	;
+188	-	}
+189	-	}
+190	-	}
+191	-	}
