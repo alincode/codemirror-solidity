@@ -1,0 +1,205 @@
+1	comment	// Copied from OpenZeppelin Contracts v5.7.0 (MIT License)
+2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.7.0/contracts/utils/ReentrancyGuardTransient.sol
+3	comment	// SPDX-License-Identifier: MIT
+4	comment	// OpenZeppelin Contracts (last updated v5.5.0) (utils/ReentrancyGuardTransient.sol)
+6	keyword	pragma
+6	keyword	solidity
+6	version	^0.8.24
+6	-	;
+8	keyword	import
+8	-	{
+8	variable	TransientSlot
+8	-	}
+8	keyword	from
+8	string	"./TransientSlot.sol"
+8	-	;
+10	comment	/**
+11	comment	* @dev Variant of {ReentrancyGuard} that uses transient storage.
+12	comment	*
+13	comment	* NOTE: This variant only works on networks where EIP-1153 is available.
+14	comment	*
+15	comment	* _Available since v5.1._
+16	comment	*
+17	comment	* @custom:stateless
+18	comment	*/
+19	keyword	abstract
+19	keyword	contract
+19	variable	ReentrancyGuardTransient
+19	-	{
+20	keyword	using
+20	variable	TransientSlot
+20	keyword	for
+20	operator	*
+20	-	;
+22	comment	// keccak256(abi.encode(uint256(keccak256("openzeppelin.storage.ReentrancyGuard")) - 1)) & ~bytes32(uint256(0xff))
+23	keyword	bytes32
+23	keyword	private
+23	keyword	constant
+23	variable	REENTRANCY_GUARD_STORAGE
+23	operator	=
+24	number	0x9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00
+24	-	;
+26	comment	/**
+27	comment	* @dev Unauthorized reentrant call.
+28	comment	*/
+29	variable	error
+29	variable	ReentrancyGuardReentrantCall
+29	-	(
+29	-	)
+29	-	;
+31	comment	/**
+32	comment	* @dev Prevents a contract from calling itself, directly or indirectly.
+33	comment	* Calling a `nonReentrant` function from another `nonReentrant`
+34	comment	* function is not supported. It is possible to prevent this from happening
+35	comment	* by making the `nonReentrant` function external, and making it call a
+36	comment	* `private` function that does the actual work.
+37	comment	*/
+38	keyword	modifier
+38	variable	nonReentrant
+38	-	(
+38	-	)
+38	-	{
+39	variable	_nonReentrantBefore
+39	-	(
+39	-	)
+39	-	;
+40	variable	_
+40	-	;
+41	variable	_nonReentrantAfter
+41	-	(
+41	-	)
+41	-	;
+42	-	}
+44	comment	/**
+45	comment	* @dev A `view` only version of {nonReentrant}. Use to block view functions
+46	comment	* from being called, preventing reading from inconsistent contract state.
+47	comment	*
+48	comment	* CAUTION: This is a "view" modifier and does not change the reentrancy
+49	comment	* status. Use it only on view functions. For payable or non-payable functions,
+50	comment	* use the standard {nonReentrant} modifier instead.
+51	comment	*/
+52	keyword	modifier
+52	variable	nonReentrantView
+52	-	(
+52	-	)
+52	-	{
+53	variable	_nonReentrantBeforeView
+53	-	(
+53	-	)
+53	-	;
+54	variable	_
+54	-	;
+55	-	}
+57	keyword	function
+57	functionName	_nonReentrantBeforeView
+57	-	(
+57	-	)
+57	keyword	private
+57	keyword	view
+57	-	{
+58	keyword	if
+58	-	(
+58	variable	_reentrancyGuardEntered
+58	-	(
+58	-	)
+58	-	)
+58	-	{
+59	errorHandling	revert
+59	variable	ReentrancyGuardReentrantCall
+59	-	(
+59	-	)
+59	-	;
+60	-	}
+61	-	}
+63	keyword	function
+63	functionName	_nonReentrantBefore
+63	-	(
+63	-	)
+63	keyword	private
+63	-	{
+64	comment	// On the first call to nonReentrant, REENTRANCY_GUARD_STORAGE.asBoolean().tload() will be false
+65	variable	_nonReentrantBeforeView
+65	-	(
+65	-	)
+65	-	;
+67	comment	// Any calls to nonReentrant after this point will fail
+68	variable	_reentrancyGuardStorageSlot
+68	-	(
+68	-	)
+68	number	.
+68	variable	asBoolean
+68	-	(
+68	-	)
+68	number	.
+68	variable	tstore
+68	-	(
+68	atom	true
+68	-	)
+68	-	;
+69	-	}
+71	keyword	function
+71	functionName	_nonReentrantAfter
+71	-	(
+71	-	)
+71	keyword	private
+71	-	{
+72	variable	_reentrancyGuardStorageSlot
+72	-	(
+72	-	)
+72	number	.
+72	variable	asBoolean
+72	-	(
+72	-	)
+72	number	.
+72	variable	tstore
+72	-	(
+72	atom	false
+72	-	)
+72	-	;
+73	-	}
+75	comment	/**
+76	comment	* @dev Returns true if the reentrancy guard is currently set to "entered", which indicates there is a
+77	comment	* `nonReentrant` function in the call stack.
+78	comment	*/
+79	keyword	function
+79	functionName	_reentrancyGuardEntered
+79	-	(
+79	-	)
+79	keyword	internal
+79	keyword	view
+79	keyword	returns
+79	-	(
+79	keyword	bool
+79	-	)
+79	-	{
+80	keyword	return
+80	variable	_reentrancyGuardStorageSlot
+80	-	(
+80	-	)
+80	number	.
+80	variable	asBoolean
+80	-	(
+80	-	)
+80	number	.
+80	variable	tload
+80	-	(
+80	-	)
+80	-	;
+81	-	}
+83	keyword	function
+83	functionName	_reentrancyGuardStorageSlot
+83	-	(
+83	-	)
+83	keyword	internal
+83	keyword	pure
+83	variable	virtual
+83	keyword	returns
+83	-	(
+83	keyword	bytes32
+83	-	)
+83	-	{
+84	keyword	return
+84	variable	REENTRANCY_GUARD_STORAGE
+84	-	;
+85	-	}
+86	-	}

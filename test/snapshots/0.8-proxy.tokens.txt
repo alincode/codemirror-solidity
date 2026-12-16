@@ -1,0 +1,201 @@
+1	comment	// Copied from OpenZeppelin Contracts v4.9.6 (MIT License)
+2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.9.6/contracts/proxy/Proxy.sol
+3	comment	// SPDX-License-Identifier: MIT
+4	comment	// OpenZeppelin Contracts (last updated v4.6.0) (proxy/Proxy.sol)
+6	keyword	pragma
+6	keyword	solidity
+6	version	^0.8.0
+6	-	;
+8	comment	/**
+9	comment	* @dev This abstract contract provides a fallback function that delegates all calls to another contract using the EVM
+10	comment	* instruction `delegatecall`. We refer to the second contract as the _implementation_ behind the proxy, and it has to
+11	comment	* be specified by overriding the virtual {_implementation} function.
+12	comment	*
+13	comment	* Additionally, delegation to the implementation can be triggered manually through the {_fallback} function, or to a
+14	comment	* different contract through the {_delegate} function.
+15	comment	*
+16	comment	* The success and return data of the delegated call will be returned back to the caller of the proxy.
+17	comment	*/
+18	keyword	abstract
+18	keyword	contract
+18	variable	Proxy
+18	-	{
+19	comment	/**
+20	comment	* @dev Delegates the current call to `implementation`.
+21	comment	*
+22	comment	* This function does not return to its internal call site, it will return directly to the external caller.
+23	comment	*/
+24	keyword	function
+24	functionName	_delegate
+24	-	(
+24	keyword	address
+24	parameterValue	implementation
+24	-	)
+24	keyword	internal
+24	variable	virtual
+24	-	{
+25	keyword	assembly
+25	-	{
+26	comment	// Copy msg.data. We take full control of memory in this inline assembly
+27	comment	// block because it will not return to Solidity code. We overwrite the
+28	comment	// Solidity scratch pad at memory position 0.
+29	variable	calldatacopy
+29	-	(
+29	number	0
+29	-	,
+29	number	0
+29	-	,
+29	variable	calldatasize
+29	-	(
+29	-	)
+29	-	)
+31	comment	// Call the implementation.
+32	comment	// out and outsize are 0 because we don't know the size yet.
+33	keyword	let
+33	variable	result
+33	-	:
+33	operator	=
+33	variable	delegatecall
+33	-	(
+33	variable	gas
+33	-	(
+33	-	)
+33	-	,
+33	variable	implementation
+33	-	,
+33	number	0
+33	-	,
+33	variable	calldatasize
+33	-	(
+33	-	)
+33	-	,
+33	number	0
+33	-	,
+33	number	0
+33	-	)
+35	comment	// Copy the returned data.
+36	variable	returndatacopy
+36	-	(
+36	number	0
+36	-	,
+36	number	0
+36	-	,
+36	variable	returndatasize
+36	-	(
+36	-	)
+36	-	)
+38	keyword	switch
+38	variable	result
+39	comment	// delegatecall returns 0 on error.
+40	keyword	case
+40	number	0
+40	-	{
+41	errorHandling	revert
+41	-	(
+41	number	0
+41	-	,
+41	variable	returndatasize
+41	-	(
+41	-	)
+41	-	)
+42	-	}
+43	keyword	default
+43	-	{
+44	keyword	return
+44	-	(
+44	number	0
+44	-	,
+44	variable	returndatasize
+44	-	(
+44	-	)
+44	-	)
+45	-	}
+46	-	}
+47	-	}
+49	comment	/**
+50	comment	* @dev This is a virtual function that should be overridden so it returns the address to which the fallback function
+51	comment	* and {_fallback} should delegate.
+52	comment	*/
+53	keyword	function
+53	functionName	_implementation
+53	-	(
+53	-	)
+53	keyword	internal
+53	keyword	view
+53	variable	virtual
+53	keyword	returns
+53	-	(
+53	keyword	address
+53	-	)
+53	-	;
+55	comment	/**
+56	comment	* @dev Delegates the current call to the address returned by `_implementation()`.
+57	comment	*
+58	comment	* This function does not return to its internal call site, it will return directly to the external caller.
+59	comment	*/
+60	keyword	function
+60	functionName	_fallback
+60	-	(
+60	-	)
+60	keyword	internal
+60	variable	virtual
+60	-	{
+61	variable	_beforeFallback
+61	-	(
+61	-	)
+61	-	;
+62	variable	_delegate
+62	-	(
+62	variable	_implementation
+62	-	(
+62	-	)
+62	-	)
+62	-	;
+63	-	}
+65	comment	/**
+66	comment	* @dev Fallback function that delegates calls to the address returned by `_implementation()`. Will run if no other
+67	comment	* function in the contract matches the call data.
+68	comment	*/
+69	variable	fallback
+69	-	(
+69	-	)
+69	keyword	external
+69	keyword	payable
+69	variable	virtual
+69	-	{
+70	variable	_fallback
+70	-	(
+70	-	)
+70	-	;
+71	-	}
+73	comment	/**
+74	comment	* @dev Fallback function that delegates calls to the address returned by `_implementation()`. Will run if call data
+75	comment	* is empty.
+76	comment	*/
+77	variable	receive
+77	-	(
+77	-	)
+77	keyword	external
+77	keyword	payable
+77	variable	virtual
+77	-	{
+78	variable	_fallback
+78	-	(
+78	-	)
+78	-	;
+79	-	}
+81	comment	/**
+82	comment	* @dev Hook that is called before falling back to the implementation. Can happen as part of a manual `_fallback`
+83	comment	* call, or as part of the Solidity `fallback` or `receive` functions.
+84	comment	*
+85	comment	* If overridden should call `super._beforeFallback()`.
+86	comment	*/
+87	keyword	function
+87	functionName	_beforeFallback
+87	-	(
+87	-	)
+87	keyword	internal
+87	variable	virtual
+87	-	{
+87	-	}
+88	-	}

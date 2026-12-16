@@ -39,5 +39,23 @@ var editor = CodeMirror.fromTextArea(document.getElementById("code"), {
 
 The `index.html` file in this project includes a simple example.  Note that CodeMirror must be installed through NPM as a dependency of codemirror-solidity for that page to display correctly.
 
+## Development
+
+Run the tests:
+
+```sh
+npm install
+npm test
+```
+
+The tests are snapshot tests. `test/fixtures/` holds real Solidity contracts from different compiler versions (0.4 to 0.8.24), copied from OpenZeppelin Contracts (MIT License). For each fixture, `test/snapshots/` records the style of every token and the indentation the mode asks for on every line. The snapshots record what the mode does today, including what it gets wrong, so that any change to `index.js` shows up as a diff.
+
+After an intended change, rewrite the snapshots and review the diff before committing:
+
+```sh
+npm run test:update
+git diff test/snapshots
+```
+
 ## License
 MIT © [alincode](https://github.com/alincode/codemirror-solidity)

@@ -1,0 +1,99 @@
+1	comment	// Copied from OpenZeppelin Contracts v5.7.0 (MIT License)
+2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.7.0/contracts/interfaces/draft-IERC6093.sol
+3	comment	// Excerpt: first interface (IERC20Errors) only.
+4	comment	// SPDX-License-Identifier: MIT
+5	comment	// OpenZeppelin Contracts (last updated v5.5.0) (interfaces/draft-IERC6093.sol)
+7	keyword	pragma
+7	keyword	solidity
+7	version	>=0.8.4
+7	-	;
+9	comment	/**
+10	comment	* @dev Standard ERC-20 Errors
+11	comment	* Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC-20 tokens.
+12	comment	*/
+13	keyword	interface
+13	variable	IERC20Errors
+13	-	{
+14	comment	/**
+15	comment	* @dev Indicates an error related to the current `balance` of a `sender`. Used in transfers.
+16	comment	* @param sender Address whose tokens are being transferred.
+17	comment	* @param balance Current balance for the interacting account.
+18	comment	* @param needed Minimum amount required to perform a transfer.
+19	comment	*/
+20	variable	error
+20	variable	ERC20InsufficientBalance
+20	-	(
+20	keyword	address
+20	variable	sender
+20	-	,
+20	keyword	uint256
+20	variable	balance
+20	-	,
+20	keyword	uint256
+20	variable	needed
+20	-	)
+20	-	;
+22	comment	/**
+23	comment	* @dev Indicates a failure with the token `sender`. Used in transfers.
+24	comment	* @param sender Address whose tokens are being transferred.
+25	comment	*/
+26	variable	error
+26	variable	ERC20InvalidSender
+26	-	(
+26	keyword	address
+26	variable	sender
+26	-	)
+26	-	;
+28	comment	/**
+29	comment	* @dev Indicates a failure with the token `receiver`. Used in transfers.
+30	comment	* @param receiver Address to which tokens are being transferred.
+31	comment	*/
+32	variable	error
+32	variable	ERC20InvalidReceiver
+32	-	(
+32	keyword	address
+32	variable	receiver
+32	-	)
+32	-	;
+34	comment	/**
+35	comment	* @dev Indicates a failure with the `spender`’s `allowance`. Used in transfers.
+36	comment	* @param spender Address that may be allowed to operate on tokens without being their owner.
+37	comment	* @param allowance Amount of tokens a `spender` is allowed to operate with.
+38	comment	* @param needed Minimum amount required to perform a transfer.
+39	comment	*/
+40	variable	error
+40	variable	ERC20InsufficientAllowance
+40	-	(
+40	keyword	address
+40	variable	spender
+40	-	,
+40	keyword	uint256
+40	variable	allowance
+40	-	,
+40	keyword	uint256
+40	variable	needed
+40	-	)
+40	-	;
+42	comment	/**
+43	comment	* @dev Indicates a failure with the `approver` of a token to be approved. Used in approvals.
+44	comment	* @param approver Address initiating an approval operation.
+45	comment	*/
+46	variable	error
+46	variable	ERC20InvalidApprover
+46	-	(
+46	keyword	address
+46	variable	approver
+46	-	)
+46	-	;
+48	comment	/**
+49	comment	* @dev Indicates a failure with the `spender` to be approved. Used in approvals.
+50	comment	* @param spender Address that may be allowed to operate on tokens without being their owner.
+51	comment	*/
+52	variable	error
+52	variable	ERC20InvalidSpender
+52	-	(
+52	keyword	address
+52	variable	spender
+52	-	)
+52	-	;
+53	-	}
