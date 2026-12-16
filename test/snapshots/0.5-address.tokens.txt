@@ -1,0 +1,176 @@
+1	comment	// Copied from OpenZeppelin Contracts v2.5.1 (MIT License)
+2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v2.5.1/contracts/utils/Address.sol
+3	keyword	pragma
+3	keyword	solidity
+3	version	^0.5.5
+3	-	;
+5	comment	/**
+6	comment	* @dev Collection of functions related to the address type
+7	comment	*/
+8	keyword	library
+8	variable	Address
+8	-	{
+9	comment	/**
+10	comment	* @dev Returns true if `account` is a contract.
+11	comment	*
+12	comment	* [IMPORTANT]
+13	comment	* ====
+14	comment	* It is unsafe to assume that an address for which this function returns
+15	comment	* false is an externally-owned account (EOA) and not a contract.
+16	comment	*
+17	comment	* Among others, `isContract` will return false for the following 
+18	comment	* types of addresses:
+19	comment	*
+20	comment	*  - an externally-owned account
+21	comment	*  - a contract in construction
+22	comment	*  - an address where a contract will be created
+23	comment	*  - an address where a contract lived, but was destroyed
+24	comment	* ====
+25	comment	*/
+26	keyword	function
+26	functionName	isContract
+26	-	(
+26	keyword	address
+26	parameterValue	account
+26	-	)
+26	keyword	internal
+26	keyword	view
+26	keyword	returns
+26	-	(
+26	keyword	bool
+26	-	)
+26	-	{
+27	comment	// According to EIP-1052, 0x0 is the value returned for not-yet created accounts
+28	comment	// and 0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470 is returned
+29	comment	// for accounts without code, i.e. `keccak256('')`
+30	keyword	bytes32
+30	variable	codehash
+30	-	;
+31	keyword	bytes32
+31	variable	accountHash
+31	operator	=
+31	number	0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470
+31	-	;
+32	comment	// solhint-disable-next-line no-inline-assembly
+33	keyword	assembly
+33	-	{
+33	variable	codehash
+33	-	:
+33	operator	=
+33	variable	extcodehash
+33	-	(
+33	variable	account
+33	-	)
+33	-	}
+34	keyword	return
+34	-	(
+34	variable	codehash
+34	operator	!=
+34	variable	accountHash
+34	operator	&&
+34	variable	codehash
+34	operator	!=
+34	number	0x0
+34	-	)
+34	-	;
+35	-	}
+37	comment	/**
+38	comment	* @dev Converts an `address` into `address payable`. Note that this is
+39	comment	* simply a type cast: the actual underlying value is not changed.
+40	comment	*
+41	comment	* _Available since v2.4.0._
+42	comment	*/
+43	keyword	function
+43	functionName	toPayable
+43	-	(
+43	keyword	address
+43	parameterValue	account
+43	-	)
+43	keyword	internal
+43	keyword	pure
+43	keyword	returns
+43	-	(
+43	keyword	address
+43	keyword	payable
+43	-	)
+43	-	{
+44	keyword	return
+44	keyword	address
+44	-	(
+44	keyword	uint160
+44	-	(
+44	variable	account
+44	-	)
+44	-	)
+44	-	;
+45	-	}
+47	comment	/**
+48	comment	* @dev Replacement for Solidity's `transfer`: sends `amount` wei to
+49	comment	* `recipient`, forwarding all available gas and reverting on errors.
+50	comment	*
+51	comment	* https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost
+52	comment	* of certain opcodes, possibly making contracts go over the 2300 gas limit
+53	comment	* imposed by `transfer`, making them unable to receive funds via
+54	comment	* `transfer`. {sendValue} removes this limitation.
+55	comment	*
+56	comment	* https://diligence.consensys.net/posts/2019/09/stop-using-soliditys-transfer-now/[Learn more].
+57	comment	*
+58	comment	* IMPORTANT: because control is transferred to `recipient`, care must be
+59	comment	* taken to not create reentrancy vulnerabilities. Consider using
+60	comment	* {ReentrancyGuard} or the
+61	comment	* https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].
+62	comment	*
+63	comment	* _Available since v2.4.0._
+64	comment	*/
+65	keyword	function
+65	functionName	sendValue
+65	-	(
+65	keyword	address
+65	keyword	payable
+65	parameterValue	recipient
+65	-	,
+65	keyword	uint256
+65	parameterValue	amount
+65	-	)
+65	keyword	internal
+65	-	{
+66	errorHandling	require
+66	-	(
+66	keyword	address
+66	-	(
+66	contractRelated	this
+66	-	)
+66	addressFunction	.balance
+66	operator	>=
+66	variable	amount
+66	-	,
+66	string	"Address: insufficient balance"
+66	-	)
+66	-	;
+68	comment	// solhint-disable-next-line avoid-call-value
+69	-	(
+69	keyword	bool
+69	variable	success
+69	-	,
+69	-	)
+69	operator	=
+69	variable	recipient
+69	addressFunction	.call
+69	number	.
+69	variable	value
+69	-	(
+69	variable	amount
+69	-	)
+69	-	(
+69	string	""
+69	-	)
+69	-	;
+70	errorHandling	require
+70	-	(
+70	variable	success
+70	-	,
+70	string	"Address: unable to send value, recipient may have reverted"
+70	-	)
+70	-	;
+71	-	}
+72	-	}
