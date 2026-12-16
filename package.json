@@ -6,6 +6,8 @@
   "main": "index.js",
   "scripts": {
     "build": "browserify browser.js -o solidity.js",
+    "test": "node --test test/*.test.js",
+    "test:update": "UPDATE_SNAPSHOTS=1 node --test test/*.test.js",
     "release": "rm -rf package-lock.json && npm version minor && npm publish",
     "patch": "rm -rf package-lock.json && npm version patch && npm publish"
   },
