@@ -8,7 +8,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { test } = require('node:test')
-const { tokenize } = require('./helpers/mode')
+const { tokenize, indentation } = require('./helpers/mode')
 
 const fixturesDir = path.join(__dirname, 'fixtures')
 const snapshotsDir = path.join(__dirname, 'snapshots')
@@ -37,5 +37,9 @@ for (const fixture of fixtures) {
 
   test(`${fixture}: token styles`, () => {
     matchSnapshot(`${name}.tokens.txt`, tokenize(source))
+  })
+
+  test(`${fixture}: indentation`, () => {
+    matchSnapshot(`${name}.indent.txt`, indentation(source))
   })
 }
