@@ -1,20 +1,28 @@
-# codemirror solidity mode
+# codemirror-solidity
+
+[![npm version](https://img.shields.io/npm/v/codemirror-solidity.svg)](https://www.npmjs.com/package/codemirror-solidity)
+[![npm downloads](https://img.shields.io/npm/dm/codemirror-solidity.svg)](https://www.npmjs.com/package/codemirror-solidity)
+[![Test](https://github.com/alincode/codemirror-solidity/actions/workflows/test.yml/badge.svg)](https://github.com/alincode/codemirror-solidity/actions/workflows/test.yml)
+[![license](https://img.shields.io/npm/l/codemirror-solidity.svg)](https://www.npmjs.com/package/codemirror-solidity)
+
+A [CodeMirror 5](https://codemirror.net/5/) mode for [Solidity](https://soliditylang.org/), the smart contract language for Ethereum.
 
 * [simple demo](https://alincode.github.io/codemirror-solidity/)
 * [carbon demo](https://carbon.now.sh/kN5PIVd3SAzGLtrfiyyb)
 
-A CodeMirror mode for Ethereum Solidity development
-
-![GitHub package version](https://img.shields.io/github/package-json/v/alincode/codemirror-solidity.svg)
-![npm downloads](https://img.shields.io/npm/dt/codemirror-solidity.svg)
-[![Dependency Status](https://img.shields.io/david/alincode/codemirror-solidity.svg?style=flat)](https://david-dm.org/alincode/codemirror-solidity)
-
 ![](demo.png)
 
-## what is CodeMirror?
+## Project status
 
-* <https://codemirror.net/>
-* CodeMirror is a versatile text editor implemented in JavaScript for the browser. It is specialized for editing code, and comes with a number of language modes and addons that implement more advanced editing functionality.
+This package works with **CodeMirror 5 only**. It does not work with CodeMirror 6, which has a different API.
+
+The project is in **maintenance mode**: it still gets bug fixes and updates for new Solidity keywords, but no new features. Existing projects that use CodeMirror 5 can keep using it.
+
+If you are starting a new project, or moving to CodeMirror 6, use [`@replit/codemirror-lang-solidity`](https://github.com/replit/codemirror-lang-solidity) instead. It is a port of this mode to CodeMirror 6 (it wraps the same tokenizer in a CodeMirror 6 `StreamLanguage`), so it highlights code the same way.
+
+## What is CodeMirror?
+
+[CodeMirror](https://codemirror.net/) is a versatile text editor implemented in JavaScript for the browser. It is specialized for editing code, and comes with a number of language modes and addons that implement more advanced editing functionality. This package is one of those language modes, for CodeMirror version 5.
 
 ## Installation instructions
 
