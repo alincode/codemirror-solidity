@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/codemirror-solidity.svg)](https://www.npmjs.com/package/codemirror-solidity)
 [![npm downloads](https://img.shields.io/npm/dm/codemirror-solidity.svg)](https://www.npmjs.com/package/codemirror-solidity)
 [![Test](https://github.com/alincode/codemirror-solidity/actions/workflows/test.yml/badge.svg)](https://github.com/alincode/codemirror-solidity/actions/workflows/test.yml)
-[![license](https://img.shields.io/npm/l/codemirror-solidity.svg)](https://www.npmjs.com/package/codemirror-solidity)
+[![license](https://img.shields.io/npm/l/codemirror-solidity.svg)](LICENSE)
 
 A [CodeMirror 5](https://codemirror.net/5/) mode for [Solidity](https://soliditylang.org/), the smart contract language for Ethereum.
 
@@ -11,14 +11,6 @@ A [CodeMirror 5](https://codemirror.net/5/) mode for [Solidity](https://solidity
 * [carbon demo](https://carbon.now.sh/kN5PIVd3SAzGLtrfiyyb)
 
 ![](demo.png)
-
-## Project status
-
-This package works with **CodeMirror 5 only**. It does not work with CodeMirror 6, which has a different API.
-
-The project is in **maintenance mode**: it still gets bug fixes and updates for new Solidity keywords, but no new features. Existing projects that use CodeMirror 5 can keep using it.
-
-If you are starting a new project, or moving to CodeMirror 6, use [`@replit/codemirror-lang-solidity`](https://github.com/replit/codemirror-lang-solidity) instead. It is a port of this mode to CodeMirror 6 (it wraps the same tokenizer in a CodeMirror 6 `StreamLanguage`), so it highlights code the same way.
 
 ## What is CodeMirror?
 
