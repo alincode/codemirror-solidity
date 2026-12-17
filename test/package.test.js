@@ -29,3 +29,16 @@ test('the npm package leaves out the demo files', () => {
     assert.ok(!files.includes(file), `${file} should not be in the package`)
   }
 })
+
+test('the npm package leaves out the build entry point', () => {
+  const files = packedFiles()
+  for (const file of files) {
+    assert.ok(!/(^|\/)browser\.js$/.test(file), `${file} should not be in the package`)
+  }
+})
+
+test('the build script points at a file that exists', () => {
+  const pkg = require('../package.json')
+  const entry = pkg.scripts.build.match(/browserify (\S+)/)[1]
+  assert.ok(require('node:fs').existsSync(path.join(root, entry)), `${entry} does not exist`)
+})
