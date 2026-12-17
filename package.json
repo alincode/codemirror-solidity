@@ -2,7 +2,7 @@
   "name": "codemirror-solidity",
   "version": "0.2.5",
   "description": "codemirror solidity mode",
-  "files": ["index.js"],
+  "files": ["index.js", "solidity.js", "solidity.css"],
   "main": "index.js",
   "scripts": {
     "build": "browserify browser.js -o solidity.js",
