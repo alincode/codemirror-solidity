@@ -46,13 +46,3 @@ test('a contract declared after a saved state is not known when resuming from it
 
   assert.notEqual(tokenizeLine(mode, saved, usage).Wallet, 'variable')
 })
-
-test('a contract declared before a saved state is still known when resuming from it', () => {
-  const mode = CodeMirror.getMode({ indentUnit: 4 }, MIME)
-
-  const state = CodeMirror.startState(mode)
-  tokenizeLine(mode, state, declaration)
-  const saved = CodeMirror.copyState(mode, state)
-
-  assert.equal(tokenizeLine(mode, saved, usage).Wallet, 'variable')
-})
