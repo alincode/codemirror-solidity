@@ -116,7 +116,6 @@ CodeMirror.defineMode('solidity', function (config) {
     super: true,
   }
   let keywordsTypeInformation = { type: true }
-  let keywordsContractList = {}
 
   let keywordsControlStructures = {
     if: true,
@@ -318,7 +317,7 @@ CodeMirror.defineMode('solidity', function (config) {
 
     if (
       (state.lastToken == 'functionName(' || state.lastToken == 'returns(') &&
-      keywordsContractList.propertyIsEnumerable(cur)
+      state.contractList.propertyIsEnumerable(cur)
     ) {
       state.lastToken += 'variable'
       return 'variable'
@@ -348,7 +347,7 @@ CodeMirror.defineMode('solidity', function (config) {
       state.lastToken = 'address payable'
     }
     if (state.lastToken == 'contract' || state.lastToken == 'struct') {
-      keywordsContractList[cur] = true
+      state.contractList[cur] = true
       state.lastToken = null
     }
     if (state.grammar == 'function') {
@@ -513,7 +512,21 @@ CodeMirror.defineMode('solidity', function (config) {
         context: new Context((basecolumn || 0) - indentUnit, 0, 'top', false),
         indented: 0,
         startOfLine: true,
+        contractList: {},
       }
+    },
+
+    // CodeMirror copies the state at the end of every line and resumes from
+    // that copy after an edit. Its default copy is shallow, so the list of
+    // contract names has to be copied here or old and new states would share it.
+    copyState: function (state) {
+      const copy = {}
+      for (const key in state) {
+        const value = state[key]
+        copy[key] = value instanceof Array ? value.concat() : value
+      }
+      copy.contractList = Object.assign({}, state.contractList)
+      return copy
     },
 
     token: function (stream, state) {
