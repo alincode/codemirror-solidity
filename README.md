@@ -10,7 +10,7 @@ A [CodeMirror 5](https://codemirror.net/5/) mode for [Solidity](https://solidity
 * [simple demo](https://alincode.github.io/codemirror-solidity/)
 * [carbon demo](https://carbon.now.sh/kN5PIVd3SAzGLtrfiyyb)
 
-![](demo.png)
+![](demo/demo.png)
 
 ## What is CodeMirror?
 
@@ -67,7 +67,7 @@ const editor = CodeMirror.fromTextArea(document.getElementById('code'), {
 
 (The `.css` lines assume your bundler can import CSS. If it cannot, link the two stylesheets from your HTML instead.)
 
-The `index.html` file in this project is a simple example of the script tag setup.
+The `demo/index.html` file in this project is a simple example of the script tag setup.
 
 ## Development
 
