@@ -12,6 +12,12 @@ A [CodeMirror 5](https://codemirror.net/5/) mode for [Solidity](https://solidity
 
 ![](demo/demo.png)
 
+## Supported Solidity versions
+
+The mode highlights the keywords of Solidity 0.9.0, the newest release, and keeps highlighting words that newer versions removed (such as `szabo`, `now`, `throw` and `sha3`), so code written for old compilers looks as it did. Words that are keywords only in one place, such as `error`, `transient`, `global`, `from` and `leave`, are highlighted only there, so they can still be used as names elsewhere.
+
+[`keywords/HISTORY.md`](keywords/HISTORY.md) lists when each word was added to or removed from Solidity.
+
 ## What is CodeMirror?
 
 [CodeMirror](https://codemirror.net/) is a versatile text editor implemented in JavaScript for the browser. It is specialized for editing code, and comes with a number of language modes and addons that implement more advanced editing functionality. This package is one of those language modes, for CodeMirror version 5.
@@ -85,6 +91,25 @@ After an intended change, rewrite the snapshots and review the diff before commi
 ```sh
 npm run test:update
 git diff test/snapshots
+```
+
+Other tests check single cases: keywords that are keywords only in one place, `pragma` lines, member names such as `msg.sender`, removed words, and what the npm package contains.
+
+### Rebuilding solidity.js
+
+`solidity.js` is built from `index.js` and is committed to the repository. After changing `index.js`, rebuild it and commit both files. `npm test` fails if the bundle is out of date.
+
+```sh
+npm run build
+```
+
+### After a new Solidity release
+
+`keywords/solidity.json` holds the official keyword list of the newest Solidity release, and `test/official-keywords.test.js` checks that the mode highlights every word in it. To move to a new release, regenerate the list and run the tests. A failing test names each new word the mode does not highlight yet. See [`keywords/HISTORY.md`](keywords/HISTORY.md) for the full steps.
+
+```sh
+node scripts/solidity-keywords.js v0.9.1
+npm test
 ```
 
 ## License
