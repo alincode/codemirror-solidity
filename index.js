@@ -204,7 +204,7 @@ CodeMirror.defineMode('solidity', function (config) {
     if (
       ch == '.' &&
       keywordsMembersOfAddressType.some(function (item) {
-        return stream.match(`${item}`)
+        return matchWholeWord(stream, item)
       })
     )
       return 'addressFunction'
@@ -300,7 +300,7 @@ CodeMirror.defineMode('solidity', function (config) {
       keywordsMoreBlockAndTransactionProperties.propertyIsEnumerable(cur) ||
       (keywordsBlockAndTransactionProperties.hasOwnProperty(cur) &&
         keywordsBlockAndTransactionProperties[cur].some(function (item) {
-          return stream.match(`.${item}`)
+          return matchWholeWord(stream, `.${item}`)
         }))
     )
       return 'variable-2'
@@ -308,7 +308,7 @@ CodeMirror.defineMode('solidity', function (config) {
     if (
       keywordsAbiEncodeDecodeFunctions.hasOwnProperty(cur) &&
       keywordsAbiEncodeDecodeFunctions[cur].some(function (item) {
-        return stream.match(`.${item}`)
+        return matchWholeWord(stream, `.${item}`)
       })
     )
       return 'abi'
@@ -386,6 +386,12 @@ CodeMirror.defineMode('solidity', function (config) {
       maybeEnd = ch == '*'
     }
     return 'comment'
+  }
+
+  // Consumes `text` only if it is not the start of a longer word, so that
+  // `.balance` does not match inside `.balanceOf`.
+  function matchWholeWord(stream, text) {
+    return stream.match(new RegExp('^' + text.replace('.', '\\.') + '(?![\\w$])'))
   }
 
   function isVersion(stream, state) {
