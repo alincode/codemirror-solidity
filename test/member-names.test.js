@@ -32,7 +32,7 @@ test('address members are still highlighted', () => {
 
 test('a name that starts with a global member name is not highlighted as that member', () => {
   assert.deepEqual(tokens('msg.senderX'), ['msg:variable', '.:number', 'senderX:variable'])
-  assert.deepEqual(tokens('abi.encodeCall(f)').slice(0, 3), ['abi:variable', '.:number', 'encodeCall:variable'])
+  assert.deepEqual(tokens('abi.encodeAll(f)').slice(0, 3), ['abi:variable', '.:number', 'encodeAll:variable'])
 })
 
 test('global members are still highlighted', () => {

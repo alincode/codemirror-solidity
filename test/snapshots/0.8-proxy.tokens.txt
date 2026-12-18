@@ -32,7 +32,7 @@
 24	parameterValue	implementation
 24	-	)
 24	keyword	internal
-24	variable	virtual
+24	keyword	virtual
 24	-	{
 25	keyword	assembly
 25	-	{
@@ -122,7 +122,7 @@
 53	-	)
 53	keyword	internal
 53	keyword	view
-53	variable	virtual
+53	keyword	virtual
 53	keyword	returns
 53	-	(
 53	keyword	address
@@ -138,7 +138,7 @@
 60	-	(
 60	-	)
 60	keyword	internal
-60	variable	virtual
+60	keyword	virtual
 60	-	{
 61	variable	_beforeFallback
 61	-	(
@@ -156,12 +156,12 @@
 66	comment	* @dev Fallback function that delegates calls to the address returned by `_implementation()`. Will run if no other
 67	comment	* function in the contract matches the call data.
 68	comment	*/
-69	variable	fallback
+69	keyword	fallback
 69	-	(
 69	-	)
 69	keyword	external
 69	keyword	payable
-69	variable	virtual
+69	keyword	virtual
 69	-	{
 70	variable	_fallback
 70	-	(
@@ -172,12 +172,12 @@
 74	comment	* @dev Fallback function that delegates calls to the address returned by `_implementation()`. Will run if call data
 75	comment	* is empty.
 76	comment	*/
-77	variable	receive
+77	keyword	receive
 77	-	(
 77	-	)
 77	keyword	external
 77	keyword	payable
-77	variable	virtual
+77	keyword	virtual
 77	-	{
 78	variable	_fallback
 78	-	(
@@ -195,7 +195,7 @@
 87	-	(
 87	-	)
 87	keyword	internal
-87	variable	virtual
+87	keyword	virtual
 87	-	{
 87	-	}
 88	-	}

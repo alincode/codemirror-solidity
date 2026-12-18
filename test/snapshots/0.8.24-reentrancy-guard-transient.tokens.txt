@@ -192,7 +192,7 @@
 83	-	)
 83	keyword	internal
 83	keyword	pure
-83	variable	virtual
+83	keyword	virtual
 83	keyword	returns
 83	-	(
 83	keyword	bytes32

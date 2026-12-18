@@ -68,7 +68,7 @@
 48	parameterValue	payee
 48	-	)
 48	keyword	public
-48	variable	virtual
+48	keyword	virtual
 48	-	{
 49	variable	_escrow
 49	number	.
@@ -122,7 +122,7 @@
 68	parameterValue	amount
 68	-	)
 68	keyword	internal
-68	variable	virtual
+68	keyword	virtual
 68	-	{
 69	variable	_escrow
 69	number	.
