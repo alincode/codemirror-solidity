@@ -42,7 +42,7 @@
 26	comment	/**
 27	comment	* @dev Unauthorized reentrant call.
 28	comment	*/
-29	variable	error
+29	keyword	error
 29	variable	ReentrancyGuardReentrantCall
 29	-	(
 29	-	)

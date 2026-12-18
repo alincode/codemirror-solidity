@@ -20,7 +20,7 @@
 17	comment	* @param balance Current balance for the interacting account.
 18	comment	* @param needed Minimum amount required to perform a transfer.
 19	comment	*/
-20	variable	error
+20	keyword	error
 20	variable	ERC20InsufficientBalance
 20	-	(
 20	keyword	address
@@ -37,7 +37,7 @@
 23	comment	* @dev Indicates a failure with the token `sender`. Used in transfers.
 24	comment	* @param sender Address whose tokens are being transferred.
 25	comment	*/
-26	variable	error
+26	keyword	error
 26	variable	ERC20InvalidSender
 26	-	(
 26	keyword	address
@@ -48,7 +48,7 @@
 29	comment	* @dev Indicates a failure with the token `receiver`. Used in transfers.
 30	comment	* @param receiver Address to which tokens are being transferred.
 31	comment	*/
-32	variable	error
+32	keyword	error
 32	variable	ERC20InvalidReceiver
 32	-	(
 32	keyword	address
@@ -61,7 +61,7 @@
 37	comment	* @param allowance Amount of tokens a `spender` is allowed to operate with.
 38	comment	* @param needed Minimum amount required to perform a transfer.
 39	comment	*/
-40	variable	error
+40	keyword	error
 40	variable	ERC20InsufficientAllowance
 40	-	(
 40	keyword	address
@@ -78,7 +78,7 @@
 43	comment	* @dev Indicates a failure with the `approver` of a token to be approved. Used in approvals.
 44	comment	* @param approver Address initiating an approval operation.
 45	comment	*/
-46	variable	error
+46	keyword	error
 46	variable	ERC20InvalidApprover
 46	-	(
 46	keyword	address
@@ -89,7 +89,7 @@
 49	comment	* @dev Indicates a failure with the `spender` to be approved. Used in approvals.
 50	comment	* @param spender Address that may be allowed to operate on tokens without being their owner.
 51	comment	*/
-52	variable	error
+52	keyword	error
 52	variable	ERC20InvalidSpender
 52	-	(
 52	keyword	address
