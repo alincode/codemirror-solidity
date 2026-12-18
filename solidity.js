@@ -519,8 +519,7 @@ CodeMirror.defineMode('solidity', function (config) {
   function isNumber(ch, stream) {
     if (/[\d\.]/.test(ch)) {
       if (ch == '.') {
-        // A `.` that is not followed by a digit is a member access, not a number.
-        if (!stream.match(/^[0-9]+([eE][\-+]?[0-9]+)?/)) return false
+        stream.match(/^[0-9]+([eE][\-+]?[0-9]+)?/)
       } else if (ch == '0') {
         stream.match(/^[xX][0-9a-fA-F]+/) || stream.match(/^0[0-7]+/)
       } else {
