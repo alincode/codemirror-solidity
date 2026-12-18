@@ -1,6 +1,6 @@
 'use strict'
 
-// The generated table in keywords/HISTORY.md must show a release tag for
+// The generated tables in keywords/HISTORY.md must show a release tag for
 // every word. A word that is also a property of every JavaScript object
 // (`constructor`) once showed "function Object() { [native code] }".
 
@@ -10,8 +10,8 @@ const path = require('node:path')
 const { test } = require('node:test')
 
 const doc = fs.readFileSync(path.join(__dirname, '../keywords/HISTORY.md'), 'utf8')
-const generated = doc.slice(doc.indexOf('<!-- generated:start -->'), doc.indexOf('<!-- generated:end -->'))
-const rows = [...generated.matchAll(/^\| `(\w+)` \| ([^|]*) \| ([^|]*) \|$/gm)]
+const generated = doc.slice(doc.indexOf('<!-- generated:start -->'))
+const rows = [...generated.matchAll(/^\| `(@?\w+)` \| ([^|]*) \| ([^|]*) \|$/gm)]
 
 test('the generated history has rows', () => {
   assert.ok(rows.length > 50, `found ${rows.length} rows`)

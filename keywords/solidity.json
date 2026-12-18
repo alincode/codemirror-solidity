@@ -2,7 +2,8 @@
   "version": "v0.9.0",
   "sources": [
     "https://raw.githubusercontent.com/ethereum/solidity/v0.9.0/liblangutil/Token.h",
-    "https://raw.githubusercontent.com/ethereum/solidity/v0.9.0/docs/grammar/SolidityLexer.g4"
+    "https://raw.githubusercontent.com/ethereum/solidity/v0.9.0/docs/grammar/SolidityLexer.g4",
+    "https://raw.githubusercontent.com/ethereum/solidity/v0.9.0/docs/natspec-format.rst"
   ],
   "keywords": [
     "abstract",
@@ -196,5 +197,6 @@
     "tload",
     "tstore",
     "xor"
-  ]
+  ],
+  "natspecTags": ["author", "custom", "dev", "inheritdoc", "notice", "param", "return", "title"]
 }

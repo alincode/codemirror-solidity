@@ -66,3 +66,21 @@ for (const word of official.yulBuiltins) {
     assert.ok(style && style !== 'variable', `"${word}" is styled ${style}`)
   })
 }
+
+// NatSpec tags are highlighted in /// and /** */ comments. @custom stands for
+// every @custom:<name> tag.
+function tagStyle(comment, tag) {
+  let found
+  CodeMirror.runMode(comment, MIME, (text, style) => {
+    if (found === undefined && text.startsWith(`@${tag}`)) found = style
+  })
+  return found
+}
+
+for (const tag of official.natspecTags) {
+  const written = tag === 'custom' ? '@custom:example' : `@${tag}`
+  test(`${official.version} NatSpec tag is highlighted: @${tag}`, () => {
+    assert.equal(tagStyle(`/// ${written} text`, tag), 'docReserve', '/// comment')
+    assert.equal(tagStyle(`/** ${written} text */`, tag), 'docReserve', '/** */ comment')
+  })
+}
