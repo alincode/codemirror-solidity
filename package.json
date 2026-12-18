@@ -6,6 +6,7 @@
   "main": "index.js",
   "scripts": {
     "build": "browserify scripts/browser.js -o solidity.js",
+    "prepack": "npm run build",
     "test": "node --test test/*.test.js",
     "test:update": "UPDATE_SNAPSHOTS=1 node --test test/*.test.js",
     "release": "rm -rf package-lock.json && npm version minor && npm publish",
