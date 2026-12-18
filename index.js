@@ -18,8 +18,6 @@ CodeMirror.defineMode('solidity', function (config) {
     pragma: true,
     import: true,
     as: true,
-    // `from` is a context keyword (SolidityLexer.g4), but is highlighted everywhere.
-    from: true,
     contract: true,
     constructor: true,
     is: true,
@@ -314,6 +312,7 @@ CodeMirror.defineMode('solidity', function (config) {
     }
 
     if (cur == 'using') state.usingDirective = true
+    if (cur == 'import') state.importDirective = true
     if (cur == 'assembly') state.assemblyPending = true
 
     let contextStyle = contextualKeyword(cur, stream, state)
@@ -470,6 +469,9 @@ CodeMirror.defineMode('solidity', function (config) {
       case 'transient': // uint transient x; / uint transient public x = 1;
         if (stream.match(/^(\s+[A-Za-z_$][\w$]*)+\s*[;=]/, false)) return 'keyword'
         break
+      case 'from': // import {A} from "a.sol";
+        if (state.importDirective) return 'keyword'
+        break
       case 'global': // using L for T global;
         if (state.usingDirective && stream.match(/^\s*;/, false)) return 'keyword'
         break
@@ -599,7 +601,7 @@ CodeMirror.defineMode('solidity', function (config) {
     if (ch == '(' && state.lastToken == 'address') {
       state.lastToken += ch
     }
-    if (ch == ';') state.usingDirective = false
+    if (ch == ';') state.usingDirective = state.importDirective = false
     curPunc = ch
     return null
   }
