@@ -12,10 +12,13 @@ CodeMirror.defineMode('solidity', function (config) {
   // let functionVariableName = 'variable'
   // let keyWordContract = 'contract'
 
+  // Keywords (liblangutil/Token.h). Control structures, types, units and
+  // literals have their own groups below.
   let keywords = {
     pragma: true,
     import: true,
     as: true,
+    // `from` is a context keyword (SolidityLexer.g4), but is highlighted everywhere.
     from: true,
     contract: true,
     constructor: true,
@@ -51,20 +54,11 @@ CodeMirror.defineMode('solidity', function (config) {
     emit: true,
     assembly: true,
     abstract: true,
-    after: true,
     catch: true,
-    final: true,
-    in: true,
-    inline: true,
-    let: true,
-    match: true,
-    null: true,
-    of: true,
-    relocatable: true,
-    static: true,
     try: true,
-    typeof: true,
-    var: true,
+    immutable: true,
+    override: true,
+    unchecked: true,
   }
 
   let keywordsSpecial = {
@@ -152,25 +146,38 @@ CodeMirror.defineMode('solidity', function (config) {
     address: true,
   }
 
-  let keywordsV0505NewReserve = {
+  // Reserved for future use (liblangutil/Token.h). `case`, `default`, `switch`
+  // (Yul keywords) and `byte` (a type before 0.8.0) are reserved too, but stay
+  // in their groups: `case`/`default` drive indentation and `byte` is
+  // tokenized as a type.
+  let keywordsReserved = {
+    after: true,
     alias: true,
     apply: true,
     auto: true,
     copyof: true,
     define: true,
-    immutable: true,
+    final: true,
     implements: true,
+    in: true,
+    inline: true,
+    let: true,
     macro: true,
+    match: true,
     mutable: true,
-    override: true,
+    null: true,
+    of: true,
     partial: true,
     promise: true,
     reference: true,
+    relocatable: true,
     sealed: true,
     sizeof: true,
+    static: true,
     supports: true,
     typedef: true,
-    unchecked: true,
+    typeof: true,
+    var: true,
   }
 
   // Words that later Solidity versions removed. They are kept, with the style
@@ -342,7 +349,7 @@ CodeMirror.defineMode('solidity', function (config) {
     if (
       keywordsControlStructures.propertyIsEnumerable(cur) ||
       keywordsTypeInformation.propertyIsEnumerable(cur) ||
-      keywordsV0505NewReserve.propertyIsEnumerable(cur)
+      keywordsReserved.propertyIsEnumerable(cur)
     )
       return 'keyword'
     if (
