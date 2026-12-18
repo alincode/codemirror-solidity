@@ -71,7 +71,7 @@
 48	keyword	virtual
 48	-	{
 49	variable	_escrow
-49	number	.
+49	-	.
 49	variable	withdraw
 49	-	(
 49	variable	payee
@@ -97,7 +97,7 @@
 56	-	{
 57	keyword	return
 57	variable	_escrow
-57	number	.
+57	-	.
 57	variable	depositsOf
 57	-	(
 57	variable	dest
@@ -125,7 +125,7 @@
 68	keyword	virtual
 68	-	{
 69	variable	_escrow
-69	number	.
+69	-	.
 69	variable	deposit
 69	-	{
 69	variable	value
