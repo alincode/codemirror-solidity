@@ -172,3 +172,96 @@ A word may first appear as a reserved word and become a keyword later (e.g. `pur
 | `while` | v0.1.2 |  |
 | `years` | v0.1.2 |  |
 <!-- generated:end -->
+
+## EVM built-in functions of inline assembly (generated)
+
+Highlighted only inside an `assembly { ... }` block; elsewhere these are ordinary names.
+
+<!-- generated-yul-builtins:start -->
+Generated from YulEVMBuiltin in docs/grammar/SolidityLexer.g4 of every release from v0.7.1 to v0.9.0.
+v0.7.1 is the oldest release that has this list, so older built-in functions show v0.7.1.
+
+| Word | First release | Last release (if removed) |
+|---|---|---|
+| `add` | v0.7.1 |  |
+| `addmod` | v0.7.1 |  |
+| `address` | v0.7.1 |  |
+| `and` | v0.7.1 |  |
+| `balance` | v0.7.1 |  |
+| `basefee` | v0.8.7 |  |
+| `blobbasefee` | v0.8.24 |  |
+| `blobhash` | v0.8.24 |  |
+| `blockhash` | v0.7.1 |  |
+| `byte` | v0.7.1 |  |
+| `call` | v0.7.1 |  |
+| `callcode` | v0.7.1 |  |
+| `calldatacopy` | v0.7.1 |  |
+| `calldataload` | v0.7.1 |  |
+| `calldatasize` | v0.7.1 |  |
+| `caller` | v0.7.1 |  |
+| `callvalue` | v0.7.1 |  |
+| `chainid` | v0.7.1 |  |
+| `clz` | v0.8.31 |  |
+| `coinbase` | v0.7.1 |  |
+| `create` | v0.7.1 |  |
+| `create2` | v0.7.1 |  |
+| `delegatecall` | v0.7.1 |  |
+| `difficulty` | v0.7.1 |  |
+| `div` | v0.7.1 |  |
+| `eq` | v0.7.1 |  |
+| `exp` | v0.7.1 |  |
+| `extcodecopy` | v0.7.1 |  |
+| `extcodehash` | v0.7.1 |  |
+| `extcodesize` | v0.7.1 |  |
+| `gas` | v0.7.1 |  |
+| `gaslimit` | v0.7.1 |  |
+| `gasprice` | v0.7.1 |  |
+| `gt` | v0.7.1 |  |
+| `invalid` | v0.7.1 |  |
+| `iszero` | v0.7.1 |  |
+| `keccak256` | v0.7.1 |  |
+| `log0` | v0.7.1 |  |
+| `log1` | v0.7.1 |  |
+| `log2` | v0.7.1 |  |
+| `log3` | v0.7.1 |  |
+| `log4` | v0.7.1 |  |
+| `lt` | v0.7.1 |  |
+| `mcopy` | v0.8.24 |  |
+| `mload` | v0.7.1 |  |
+| `mod` | v0.7.1 |  |
+| `msize` | v0.7.1 |  |
+| `mstore` | v0.7.1 |  |
+| `mstore8` | v0.7.1 |  |
+| `mul` | v0.7.1 |  |
+| `mulmod` | v0.7.1 |  |
+| `not` | v0.7.1 |  |
+| `number` | v0.7.1 |  |
+| `or` | v0.7.1 |  |
+| `origin` | v0.7.1 |  |
+| `pop` | v0.7.1 |  |
+| `prevrandao` | v0.8.18 |  |
+| `return` | v0.7.1 |  |
+| `returndatacopy` | v0.7.1 |  |
+| `returndatasize` | v0.7.1 |  |
+| `revert` | v0.7.1 |  |
+| `sar` | v0.7.1 |  |
+| `sdiv` | v0.7.1 |  |
+| `selfbalance` | v0.7.1 |  |
+| `selfdestruct` | v0.7.1 |  |
+| `sgt` | v0.7.1 |  |
+| `shl` | v0.7.1 |  |
+| `shr` | v0.7.1 |  |
+| `signextend` | v0.7.1 |  |
+| `sload` | v0.7.1 |  |
+| `slotnum` | v0.8.37 |  |
+| `slt` | v0.7.1 |  |
+| `smod` | v0.7.1 |  |
+| `sstore` | v0.7.1 |  |
+| `staticcall` | v0.7.1 |  |
+| `stop` | v0.7.1 |  |
+| `sub` | v0.7.1 |  |
+| `timestamp` | v0.7.1 |  |
+| `tload` | v0.8.24 |  |
+| `tstore` | v0.8.24 |  |
+| `xor` | v0.7.1 |  |
+<!-- generated-yul-builtins:end -->
