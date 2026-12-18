@@ -55,7 +55,7 @@
 36	comment	* `private` function that does the actual work.
 37	comment	*/
 38	keyword	modifier
-38	variable	nonReentrant
+38	functionName	nonReentrant
 38	-	(
 38	-	)
 38	-	{
@@ -79,7 +79,7 @@
 50	comment	* use the standard {nonReentrant} modifier instead.
 51	comment	*/
 52	keyword	modifier
-52	variable	nonReentrantView
+52	functionName	nonReentrantView
 52	-	(
 52	-	)
 52	-	{
