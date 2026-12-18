@@ -10,8 +10,6 @@ A [CodeMirror 5](https://codemirror.net/5/) mode for [Solidity](https://solidity
 * [simple demo](https://alincode.github.io/codemirror-solidity/)
 * [carbon demo](https://carbon.now.sh/kN5PIVd3SAzGLtrfiyyb)
 
-![](demo/demo.png)
-
 ## Supported Solidity versions
 
 The mode highlights the keywords of Solidity 0.9.0, the newest release, and keeps highlighting words that newer versions removed (such as `szabo`, `now`, `throw` and `sha3`), so code written for old compilers looks as it did. Words that are keywords only in one place, such as `error`, `transient`, `global`, `from` and `leave`, are highlighted only there, so they can still be used as names elsewhere.
@@ -97,7 +95,7 @@ Other tests check single cases: keywords that are keywords only in one place, `p
 
 ### Rebuilding solidity.js
 
-`solidity.js` is built from `index.js` and is committed to the repository. After changing `index.js`, rebuild it and commit both files. `npm test` fails if the bundle is out of date.
+`solidity.js` is built from `index.js`. You do not need to rebuild it when you change `index.js`: `npm pack`/`npm publish` build it first (`prepack`), and the Pages workflow builds it for the demo site. The copy in the repository is refreshed in the release PR. To see your changes in `demo/index.html` locally, rebuild it:
 
 ```sh
 npm run build
