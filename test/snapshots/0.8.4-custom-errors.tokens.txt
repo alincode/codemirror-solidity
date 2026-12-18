@@ -7,19 +7,29 @@
 7	keyword	solidity
 7	version	>=0.8.4
 7	-	;
-9	comment	/**
-10	comment	* @dev Standard ERC-20 Errors
-11	comment	* Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC-20 tokens.
-12	comment	*/
+9	doc	/**
+10	doc	* 
+10	docReserve	@dev
+10	doc	Standard ERC-20 Errors
+11	doc	* Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC-20 tokens.
+12	doc	*/
 13	keyword	interface
 13	variable	IERC20Errors
 13	-	{
-14	comment	/**
-15	comment	* @dev Indicates an error related to the current `balance` of a `sender`. Used in transfers.
-16	comment	* @param sender Address whose tokens are being transferred.
-17	comment	* @param balance Current balance for the interacting account.
-18	comment	* @param needed Minimum amount required to perform a transfer.
-19	comment	*/
+14	doc	/**
+15	doc	* 
+15	docReserve	@dev
+15	doc	Indicates an error related to the current `balance` of a `sender`. Used in transfers.
+16	doc	* 
+16	docReserve	@param
+16	doc	sender Address whose tokens are being transferred.
+17	doc	* 
+17	docReserve	@param
+17	doc	balance Current balance for the interacting account.
+18	doc	* 
+18	docReserve	@param
+18	doc	needed Minimum amount required to perform a transfer.
+19	doc	*/
 20	keyword	error
 20	variable	ERC20InsufficientBalance
 20	-	(
@@ -33,10 +43,14 @@
 20	variable	needed
 20	-	)
 20	-	;
-22	comment	/**
-23	comment	* @dev Indicates a failure with the token `sender`. Used in transfers.
-24	comment	* @param sender Address whose tokens are being transferred.
-25	comment	*/
+22	doc	/**
+23	doc	* 
+23	docReserve	@dev
+23	doc	Indicates a failure with the token `sender`. Used in transfers.
+24	doc	* 
+24	docReserve	@param
+24	doc	sender Address whose tokens are being transferred.
+25	doc	*/
 26	keyword	error
 26	variable	ERC20InvalidSender
 26	-	(
@@ -44,10 +58,14 @@
 26	variable	sender
 26	-	)
 26	-	;
-28	comment	/**
-29	comment	* @dev Indicates a failure with the token `receiver`. Used in transfers.
-30	comment	* @param receiver Address to which tokens are being transferred.
-31	comment	*/
+28	doc	/**
+29	doc	* 
+29	docReserve	@dev
+29	doc	Indicates a failure with the token `receiver`. Used in transfers.
+30	doc	* 
+30	docReserve	@param
+30	doc	receiver Address to which tokens are being transferred.
+31	doc	*/
 32	keyword	error
 32	variable	ERC20InvalidReceiver
 32	-	(
@@ -55,12 +73,20 @@
 32	variable	receiver
 32	-	)
 32	-	;
-34	comment	/**
-35	comment	* @dev Indicates a failure with the `spender`’s `allowance`. Used in transfers.
-36	comment	* @param spender Address that may be allowed to operate on tokens without being their owner.
-37	comment	* @param allowance Amount of tokens a `spender` is allowed to operate with.
-38	comment	* @param needed Minimum amount required to perform a transfer.
-39	comment	*/
+34	doc	/**
+35	doc	* 
+35	docReserve	@dev
+35	doc	Indicates a failure with the `spender`’s `allowance`. Used in transfers.
+36	doc	* 
+36	docReserve	@param
+36	doc	spender Address that may be allowed to operate on tokens without being their owner.
+37	doc	* 
+37	docReserve	@param
+37	doc	allowance Amount of tokens a `spender` is allowed to operate with.
+38	doc	* 
+38	docReserve	@param
+38	doc	needed Minimum amount required to perform a transfer.
+39	doc	*/
 40	keyword	error
 40	variable	ERC20InsufficientAllowance
 40	-	(
@@ -74,10 +100,14 @@
 40	variable	needed
 40	-	)
 40	-	;
-42	comment	/**
-43	comment	* @dev Indicates a failure with the `approver` of a token to be approved. Used in approvals.
-44	comment	* @param approver Address initiating an approval operation.
-45	comment	*/
+42	doc	/**
+43	doc	* 
+43	docReserve	@dev
+43	doc	Indicates a failure with the `approver` of a token to be approved. Used in approvals.
+44	doc	* 
+44	docReserve	@param
+44	doc	approver Address initiating an approval operation.
+45	doc	*/
 46	keyword	error
 46	variable	ERC20InvalidApprover
 46	-	(
@@ -85,10 +115,14 @@
 46	variable	approver
 46	-	)
 46	-	;
-48	comment	/**
-49	comment	* @dev Indicates a failure with the `spender` to be approved. Used in approvals.
-50	comment	* @param spender Address that may be allowed to operate on tokens without being their owner.
-51	comment	*/
+48	doc	/**
+49	doc	* 
+49	docReserve	@dev
+49	doc	Indicates a failure with the `spender` to be approved. Used in approvals.
+50	doc	* 
+50	docReserve	@param
+50	doc	spender Address that may be allowed to operate on tokens without being their owner.
+51	doc	*/
 52	keyword	error
 52	variable	ERC20InvalidSpender
 52	-	(
