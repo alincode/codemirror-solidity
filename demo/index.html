@@ -13,93 +13,614 @@
     border: 1px solid #999;
     height: auto;
   }
+  .versions {
+    margin-bottom: 8px;
+  }
+  .versions button {
+    font: inherit;
+    padding: 4px 12px;
+    border: 1px solid #999;
+    background: #fff;
+    cursor: pointer;
+  }
+  .versions button[aria-pressed="true"] {
+    background: #00f;
+    border-color: #00f;
+    color: #fff;
+  }
 </style>
 
 
 <article>
   <h2>Solidity mode</h2>
-  <form><textarea id="code" name="code">
-pragma solidity &gt;=0.4.22 &lt;0.6.0;
-pragma solidity ^0.5.6 ;
-contract Ballot {
-
-    struct Voter {
-        uint weight;
-        bool voted;
-        uint8 vote;
-        address delegate;
-    }
-    struct Proposal {
-        uint voteCount;
-    }
-
-    address chairperson;
-    mapping(address => Voter) voters;
-    Proposal[] proposals;
-
-    /// Create a new ballot with $(_numProposals) different proposals.
-    constructor(uint8 _numProposals) public {
-        chairperson = msg.sender;
-        voters[chairperson].weight = 1;
-        proposals.length = _numProposals;
-    }
-
-    /// Give $(toVoter) the right to vote on this ballot.
-    /// May only be called by $(chairperson).
-    function giveRightToVote(address toVoter) public {
-        if (msg.sender != chairperson || voters[toVoter].voted) return;
-        voters[toVoter].weight = 1;
-    }
-
-    /// Delegate your vote to the voter $(to).
-    function delegate(address to) public {
-        Voter storage sender = voters[msg.sender]; // assigns reference
-        if (sender.voted) return;
-        while (voters[to].delegate != address(0) && voters[to].delegate != msg.sender)
-            to = voters[to].delegate;
-        if (to == msg.sender) return;
-        sender.voted = true;
-        sender.delegate = to;
-        Voter storage delegateTo = voters[to];
-        if (delegateTo.voted)
-            proposals[delegateTo.vote].voteCount += sender.weight;
-        else
-            delegateTo.weight += sender.weight;
-    }
-
-    /// Give a single vote to proposal $(toProposal).
-    function vote(uint8 toProposal) public {
-        Voter storage sender = voters[msg.sender];
-        if (sender.voted || toProposal >= proposals.length) return;
-        sender.voted = true;
-        sender.vote = toProposal;
-        proposals[toProposal].voteCount += sender.weight;
-    }
-
-    function winningProposal() public view returns (uint8 _winningProposal) {
-        uint256 winningVoteCount = 0;
-        for (uint8 prop = 0; prop &lt; proposals.length; prop++) 
-            if (proposals[prop].voteCount> winningVoteCount) {
-                winningVoteCount = proposals[prop].voteCount;
-                _winningProposal = prop;
-            }
-      }
-  }
-
-</textarea></form>
-
-  <script>
-    var editor = CodeMirror.fromTextArea(document.getElementById("code"), {
-      theme: "solidity",
-      matchBrackets: true,
-      indentUnit: 4,
-      lineNumbers: true,
-      tabSize: 8,
-      indentWithTabs: true,
-      mode: "text/x-solidity",
-      viewportMargin: Infinity
-    });
-  </script>
+  <p>Pick a Solidity version to see an example contract written for it:</p>
+  <div class="versions">
+    <button type="button" data-version="0.4">0.4</button>
+    <button type="button" data-version="0.5">0.5</button>
+    <button type="button" data-version="0.6">0.6</button>
+    <button type="button" data-version="0.7">0.7</button>
+    <button type="button" data-version="0.8">0.8</button>
+    <button type="button" data-version="0.9">0.9</button>
+  </div>
+  <form><textarea id="code" name="code"></textarea></form>
 
   <p><strong>MIME type:</strong> <code>text/x-solidity</code></p>
 </article>
+
+<!-- One example per Solidity version. Each compiles with the newest compiler of that version. -->
+<script type="text/plain" class="example" data-version="0.4">
+pragma solidity ^0.4.24;
+
+/// @title Overflow-checked math, the 0.4-era way
+library SafeMath {
+    function add(uint256 a, uint256 b) internal pure returns (uint256 c) {
+        c = a + b;
+        assert(c >= a);
+    }
+
+    function sub(uint256 a, uint256 b) internal pure returns (uint256) {
+        assert(b <= a);
+        return a - b;
+    }
+}
+
+contract Owned {
+    address public owner;
+
+    // Old-style constructor: a function named like the contract (deprecated in 0.4.22).
+    function Owned() public {
+        owner = msg.sender;
+    }
+
+    modifier onlyOwner {
+        if (msg.sender != owner) throw;
+        _;
+    }
+}
+
+contract TokenSale is Owned {
+    using SafeMath for uint256;
+
+    string public constant name = "Sample Token";
+    uint8 public constant decimals = 18;
+    uint256 public price = 10 finney;
+    uint256 public endTime;
+    bytes32 public secretHash;
+
+    mapping (address => uint256) public balanceOf;
+
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Purchase(address buyer, uint256 amount);
+
+    function TokenSale(uint256 durationInDays, bytes32 _secretHash) public {
+        endTime = now + durationInDays * 1 days;
+        secretHash = _secretHash;
+    }
+
+    function () public payable {
+        buy();
+    }
+
+    function buy() public payable {
+        require(now < endTime && msg.value >= price);
+        var amount = msg.value / price;
+        balanceOf[msg.sender] = balanceOf[msg.sender].add(amount);
+        Purchase(msg.sender, amount);
+    }
+
+    function transfer(address to, uint256 value) public returns (bool success) {
+        balanceOf[msg.sender] = balanceOf[msg.sender].sub(value);
+        balanceOf[to] = balanceOf[to].add(value);
+        Transfer(msg.sender, to, value);
+        return true;
+    }
+
+    function timeLeft() public constant returns (uint256) {
+        return now >= endTime ? 0 : endTime - now;
+    }
+
+    function reveal(string secret) public onlyOwner {
+        require(sha3(secret) == secretHash);
+        owner.transfer(this.balance);
+    }
+
+    function close() public onlyOwner {
+        suicide(owner);
+    }
+}
+</script>
+
+<script type="text/plain" class="example" data-version="0.5">
+pragma solidity ^0.5.17;
+
+/// @title A blind auction with sealed bids
+/// @notice Bidders send a hash of their bid first and reveal it later.
+contract BlindAuction {
+    struct Bid {
+        bytes32 blindedBid;
+        uint256 deposit;
+    }
+
+    address payable public beneficiary;
+    uint256 public biddingEnd;
+    uint256 public revealEnd;
+    bool public ended;
+
+    mapping(address => Bid[]) public bids;
+    mapping(address => uint256) private pendingReturns;
+
+    address public highestBidder;
+    uint256 public highestBid;
+
+    event AuctionEnded(address winner, uint256 highestBid);
+
+    modifier onlyBefore(uint256 time) { require(now < time, "too late"); _; }
+    modifier onlyAfter(uint256 time) { require(now > time, "too early"); _; }
+
+    constructor(uint256 biddingTime, uint256 revealTime, address payable _beneficiary) public {
+        beneficiary = _beneficiary;
+        biddingEnd = now + biddingTime;
+        revealEnd = biddingEnd + revealTime;
+    }
+
+    function bid(bytes32 blindedBid) external payable onlyBefore(biddingEnd) {
+        bids[msg.sender].push(Bid({blindedBid: blindedBid, deposit: msg.value}));
+    }
+
+    function reveal(uint256[] calldata values, bytes32[] calldata secrets)
+        external
+        onlyAfter(biddingEnd)
+        onlyBefore(revealEnd)
+    {
+        uint256 refund;
+        for (uint256 i = 0; i < bids[msg.sender].length; i++) {
+            Bid storage bidToCheck = bids[msg.sender][i];
+            if (bidToCheck.blindedBid != keccak256(abi.encodePacked(values[i], secrets[i]))) {
+                continue;
+            }
+            refund += bidToCheck.deposit;
+            if (bidToCheck.deposit >= values[i] && placeBid(msg.sender, values[i])) {
+                refund -= values[i];
+            }
+            bidToCheck.blindedBid = bytes32(0);
+        }
+        msg.sender.transfer(refund);
+    }
+
+    function withdraw() external {
+        uint256 amount = pendingReturns[msg.sender];
+        if (amount > 0) {
+            pendingReturns[msg.sender] = 0;
+            msg.sender.transfer(amount);
+        }
+    }
+
+    function auctionEnd() external onlyAfter(revealEnd) {
+        if (ended) revert("already ended");
+        emit AuctionEnded(highestBidder, highestBid);
+        ended = true;
+        beneficiary.transfer(highestBid);
+    }
+
+    function placeBid(address bidder, uint256 value) internal returns (bool success) {
+        if (value <= highestBid) {
+            return false;
+        }
+        if (highestBidder != address(0)) {
+            pendingReturns[highestBidder] += highestBid;
+        }
+        highestBid = value;
+        highestBidder = bidder;
+        return true;
+    }
+}
+</script>
+
+<script type="text/plain" class="example" data-version="0.6">
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.6.12;
+
+interface IERC20 {
+    function transfer(address to, uint256 amount) external returns (bool);
+}
+
+abstract contract Pausable {
+    bool public paused;
+
+    event Paused(address account);
+
+    modifier whenNotPaused() virtual {
+        require(!paused, "Pausable: paused");
+        _;
+    }
+
+    function _pause() internal virtual {
+        paused = true;
+        emit Paused(msg.sender);
+    }
+
+    function canPause(address account) public view virtual returns (bool);
+}
+
+/// @title Split incoming ether between payees
+contract PaymentSplitter is Pausable {
+    address public immutable admin;
+    uint256 public constant MIN_PAYMENT = 1 gwei;
+
+    address payable[] public payees;
+    mapping(address => uint256) public shares;
+    uint256 public totalShares;
+
+    event PaymentReceived(address from, uint256 amount);
+    event PaymentFailed(address payee, bytes reason);
+
+    constructor(address payable[] memory accounts, uint256[] memory amounts) public {
+        require(accounts.length == amounts.length, "length mismatch");
+        admin = msg.sender;
+        for (uint256 i = 0; i < accounts.length; i++) {
+            payees.push(accounts[i]);
+            shares[accounts[i]] = amounts[i];
+            totalShares += amounts[i];
+        }
+    }
+
+    receive() external payable {
+        require(msg.value >= MIN_PAYMENT, "too small");
+        emit PaymentReceived(msg.sender, msg.value);
+    }
+
+    fallback() external payable {
+        revert("use receive()");
+    }
+
+    function release() external whenNotPaused {
+        uint256 balance = address(this).balance;
+        for (uint256 i = 0; i < payees.length; i++) {
+            address payable payee = payees[i];
+            uint256 amount = balance * shares[payee] / totalShares;
+            (bool ok, bytes memory data) = payee.call{value: amount, gas: 50000}("");
+            if (!ok) emit PaymentFailed(payee, data);
+        }
+    }
+
+    function rescue(IERC20 token, uint256 amount) external {
+        require(msg.sender == admin);
+        try token.transfer(admin, amount) returns (bool ok) {
+            require(ok, "transfer returned false");
+        } catch Error(string memory reason) {
+            revert(reason);
+        } catch (bytes memory) {
+            revert("transfer reverted");
+        }
+    }
+
+    function pause() external {
+        require(canPause(msg.sender));
+        _pause();
+    }
+
+    function canPause(address account) public view override returns (bool) {
+        return account == admin;
+    }
+
+    function maxShares() external pure returns (uint256) {
+        return type(uint256).max;
+    }
+}
+</script>
+
+<script type="text/plain" class="example" data-version="0.7">
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.7.6;
+pragma abicoder v2;
+
+uint256 constant MAX_SUPPLY = 10_000;
+
+/// A free function, defined outside any contract.
+function toTokenURI(string memory base, uint256 id) pure returns (string memory) {
+    return string(abi.encodePacked(base, uint2str(id), ".json"));
+}
+
+function uint2str(uint256 value) pure returns (string memory) {
+    if (value == 0) return "0";
+    uint256 digits;
+    for (uint256 temp = value; temp != 0; temp /= 10) digits++;
+    bytes memory buffer = new bytes(digits);
+    while (value != 0) {
+        buffer[--digits] = bytes1(uint8(48 + value % 10));
+        value /= 10;
+    }
+    return string(buffer);
+}
+
+interface IERC165 {
+    function supportsInterface(bytes4 interfaceId) external view returns (bool);
+}
+
+/// @title A small collectible registry
+contract Collectibles is IERC165 {
+    struct Item {
+        address owner;
+        uint64 mintedAt;
+        string label;
+    }
+
+    string public baseURI = unicode"https://example.com/items/✨/";
+    uint256 public totalSupply;
+    mapping(uint256 => Item) private items;
+
+    event Minted(uint256 indexed id, address indexed to, string label);
+
+    function mint(string calldata label) external payable returns (uint256 id) {
+        require(totalSupply < MAX_SUPPLY, "sold out");
+        require(msg.value == 0.05 ether, "wrong price");
+        id = ++totalSupply;
+        items[id] = Item({owner: msg.sender, mintedAt: uint64(block.timestamp), label: label});
+        emit Minted(id, msg.sender, label);
+    }
+
+    function itemsOf(address owner) external view returns (Item[] memory result) {
+        result = new Item[](totalSupply);
+        uint256 count;
+        for (uint256 id = 1; id <= totalSupply; id++) {
+            if (items[id].owner == owner) result[count++] = items[id];
+        }
+        assembly {
+            mstore(result, count)
+        }
+    }
+
+    function tokenURI(uint256 id) external view returns (string memory) {
+        require(items[id].owner != address(0), "no such item");
+        return toTokenURI(baseURI, id);
+    }
+
+    function supportsInterface(bytes4 interfaceId) external pure override returns (bool) {
+        return interfaceId == type(IERC165).interfaceId;
+    }
+
+    function fingerprint(uint256 id) external view returns (bytes32) {
+        return keccak256(abi.encode(items[id], address(this), hex"c0ffee"));
+    }
+}
+</script>
+
+<script type="text/plain" class="example" data-version="0.8">
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.28;
+
+import {IERC20} from "./IERC20.sol";
+
+/// A user-defined value type, with operators attached everywhere it is used.
+type Shares is uint256;
+
+using {add as +, lt as <} for Shares global;
+
+function add(Shares a, Shares b) pure returns (Shares) {
+    return Shares.wrap(Shares.unwrap(a) + Shares.unwrap(b));
+}
+
+function lt(Shares a, Shares b) pure returns (bool) {
+    return Shares.unwrap(a) < Shares.unwrap(b);
+}
+
+error Unauthorized(address caller);
+error InsufficientShares(Shares requested, Shares available);
+
+library FeeMath {
+    uint256 internal constant BPS = 10_000;
+
+    function applyFee(uint256 amount, uint256 feeBps) internal pure returns (uint256 net) {
+        unchecked {
+            net = amount - (amount * feeBps) / BPS;
+        }
+    }
+}
+
+abstract contract Owned {
+    address public immutable owner;
+
+    modifier onlyOwner() {
+        if (msg.sender != owner) revert Unauthorized(msg.sender);
+        _;
+    }
+
+    constructor(address initialOwner) {
+        owner = initialOwner;
+    }
+
+    function paused() public view virtual returns (bool);
+}
+
+/**
+ * @title SimpleVault
+ * @notice Deposit tokens, receive shares, withdraw them after a lock period.
+ */
+contract SimpleVault is Owned {
+    using FeeMath for uint256;
+
+    enum Status { Open, Paused, Closed }
+
+    struct Position {
+        Shares shares;
+        uint64 unlockAt;
+    }
+
+    uint256 public constant FEE_BPS = 30;
+    uint256 public constant LOCK_PERIOD = 7 days;
+    bytes32 public constant DOMAIN = keccak256("SimpleVault v1");
+
+    IERC20 public immutable asset;
+    Status public status = Status.Open;
+    mapping(address user => Position) public positions;
+    bool transient locked;
+
+    event Deposited(address indexed user, uint256 amount, Shares shares);
+    event Withdrawn(address indexed user, uint256 amount);
+
+    modifier nonReentrant() {
+        require(!locked, "reentrant call");
+        locked = true;
+        _;
+        locked = false;
+    }
+
+    constructor(IERC20 asset_) Owned(msg.sender) {
+        asset = asset_;
+    }
+
+    function deposit(uint256 amount) external nonReentrant returns (Shares minted) {
+        require(status == Status.Open && amount > 0, Unauthorized(msg.sender));
+        asset.transferFrom(msg.sender, address(this), amount);
+
+        minted = Shares.wrap(amount.applyFee(FEE_BPS));
+        Position storage p = positions[msg.sender];
+        p.shares = p.shares + minted;
+        p.unlockAt = uint64(block.timestamp + LOCK_PERIOD);
+        emit Deposited(msg.sender, amount, minted);
+    }
+
+    function withdraw(Shares amount) external nonReentrant {
+        Position memory p = positions[msg.sender];
+        if (p.shares < amount) revert InsufficientShares(amount, p.shares);
+        assert(block.timestamp >= p.unlockAt);
+
+        positions[msg.sender].shares = Shares.wrap(Shares.unwrap(p.shares) - Shares.unwrap(amount));
+        try asset.transfer(msg.sender, Shares.unwrap(amount)) returns (bool ok) {
+            if (ok) emit Withdrawn(msg.sender, Shares.unwrap(amount));
+        } catch Error(string memory reason) {
+            revert(reason);
+        }
+    }
+
+    function setStatus(Status next) external onlyOwner {
+        status = next;
+    }
+
+    function paused() public view override returns (bool) {
+        return status != Status.Open;
+    }
+
+    function chainSalt() external view returns (bytes32 salt) {
+        assembly {
+            mstore(0x00, chainid())
+            salt := keccak256(0x00, 0x20)
+        }
+    }
+
+    receive() external payable {
+        (bool sent, ) = payable(owner).call{value: msg.value}("");
+        require(sent, "forward failed");
+    }
+}
+</script>
+
+<script type="text/plain" class="example" data-version="0.9">
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.9.0;
+
+/// Storage starts at the ERC-7201 slot of "example.counter", not at slot 0.
+contract RateLimitedCounter layout at erc7201("example.counter") {
+    error TooManyCalls(address caller, uint256 limit);
+    error NotOwner();
+
+    event Counted(address indexed caller, uint256 value, uint256 blockNumber);
+
+    uint256 public constant LIMIT_PER_TX = 3;
+    address public immutable owner = msg.sender;
+
+    uint256 public count;
+    mapping(address caller => uint256 calls) public totalCalls;
+
+    // Reset at the end of every transaction (EIP-1153).
+    uint256 transient callsThisTx;
+    bool transient entered;
+
+    // Modifiers can no longer be virtual in 0.9.
+    modifier onlyOwner() {
+        require(msg.sender == owner, NotOwner());
+        _;
+    }
+
+    modifier limited() {
+        require(!entered, "reentrant");
+        entered = true;
+        unchecked { ++callsThisTx; }
+        require(callsThisTx <= LIMIT_PER_TX, TooManyCalls(msg.sender, LIMIT_PER_TX));
+        _;
+        entered = false;
+    }
+
+    function increment() external limited returns (uint256) {
+        totalCalls[msg.sender] += 1;
+        emit Counted(msg.sender, ++count, block.number);
+        return count;
+    }
+
+    function feeQuote() external view returns (uint256 blobFee, uint256 baseFee, uint256 randomness) {
+        blobFee = block.blobbasefee;
+        baseFee = block.basefee;
+        randomness = block.prevrandao;
+    }
+
+    function leadingZeros(uint256 x) external pure returns (uint256 n) {
+        assembly ("memory-safe") {
+            n := clz(x)
+        }
+    }
+
+    function firstBlobHash() external view returns (bytes32) {
+        return blobhash(0);
+    }
+
+    function scratch(uint256 value) external returns (uint256 previous) {
+        assembly {
+            previous := tload(0)
+            tstore(0, value)
+        }
+    }
+
+    function reset() external onlyOwner {
+        delete count;
+    }
+}
+</script>
+
+<script>
+  var examples = {};
+  document.querySelectorAll('script.example').forEach(function (el) {
+    examples[el.dataset.version] = el.textContent.replace(/^\n|\n$/g, "");
+  });
+
+  var editor = CodeMirror.fromTextArea(document.getElementById("code"), {
+    theme: "solidity",
+    matchBrackets: true,
+    indentUnit: 4,
+    lineNumbers: true,
+    tabSize: 8,
+    indentWithTabs: true,
+    mode: "text/x-solidity",
+    viewportMargin: Infinity,
+    lineWrapping: true
+  });
+
+  var buttons = document.querySelectorAll('.versions button');
+
+  function show(version) {
+    if (!examples[version]) version = '0.9';
+    editor.setValue(examples[version]);
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.version === version));
+    });
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      location.hash = button.dataset.version;
+    });
+  });
+  window.addEventListener('hashchange', function () {
+    show(location.hash.slice(1));
+  });
+  show(location.hash.slice(1));
+</script>
