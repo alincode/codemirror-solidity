@@ -24,6 +24,8 @@ const cases = [
   ['transient', 'uint transient locked;', 'uint transient = 1;'],
   ['transient', 'uint256 transient public locked = 1;', 'uint transient;'],
   ['global', 'using L for uint global;', 'x = global;'],
+  ['from', 'import {A} from "a.sol";', 'address from = msg.sender;'],
+  ['from', 'import * as L from "l.sol";', 'function transferFrom(address from, address to) {}'],
   ['leave', 'assembly { function f() { leave } }', 'leave = 1;'],
   ['layout', 'contract C layout at 0x1234 {}', 'uint layout;'],
   ['at', 'contract C layout at 0x1234 {}', 'uint at = 1;'],
