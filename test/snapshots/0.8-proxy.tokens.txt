@@ -39,13 +39,13 @@
 26	comment	// Copy msg.data. We take full control of memory in this inline assembly
 27	comment	// block because it will not return to Solidity code. We overwrite the
 28	comment	// Solidity scratch pad at memory position 0.
-29	variable	calldatacopy
+29	builtin	calldatacopy
 29	-	(
 29	number	0
 29	-	,
 29	number	0
 29	-	,
-29	variable	calldatasize
+29	builtin	calldatasize
 29	-	(
 29	-	)
 29	-	)
@@ -55,9 +55,9 @@
 33	variable	result
 33	-	:
 33	operator	=
-33	variable	delegatecall
+33	builtin	delegatecall
 33	-	(
-33	variable	gas
+33	builtin	gas
 33	-	(
 33	-	)
 33	-	,
@@ -65,7 +65,7 @@
 33	-	,
 33	number	0
 33	-	,
-33	variable	calldatasize
+33	builtin	calldatasize
 33	-	(
 33	-	)
 33	-	,
@@ -74,13 +74,13 @@
 33	number	0
 33	-	)
 35	comment	// Copy the returned data.
-36	variable	returndatacopy
+36	builtin	returndatacopy
 36	-	(
 36	number	0
 36	-	,
 36	number	0
 36	-	,
-36	variable	returndatasize
+36	builtin	returndatasize
 36	-	(
 36	-	)
 36	-	)
@@ -94,7 +94,7 @@
 41	-	(
 41	number	0
 41	-	,
-41	variable	returndatasize
+41	builtin	returndatasize
 41	-	(
 41	-	)
 41	-	)
@@ -105,7 +105,7 @@
 44	-	(
 44	number	0
 44	-	,
-44	variable	returndatasize
+44	builtin	returndatasize
 44	-	(
 44	-	)
 44	-	)
