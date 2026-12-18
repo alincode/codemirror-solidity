@@ -79,8 +79,6 @@ CodeMirror.defineMode('solidity', function (config) {
   let keywordsEtherUnit = {
     wei: true,
     gwei: true,
-    szabo: true,
-    finney: true,
     ether: true,
   }
   let keywordsTimeUnit = {
@@ -104,11 +102,10 @@ CodeMirror.defineMode('solidity', function (config) {
       'slotnum',
       'timestamp',
     ],
-    ['msg']: ['data', 'sender', 'sig', 'value'],
+    ['msg']: ['data', 'gas', 'sender', 'sig', 'value'],
     ['tx']: ['gasprice', 'origin'],
   }
   let keywordsMoreBlockAndTransactionProperties = {
-    now: true,
     gasleft: true,
     blockhash: true,
     blobhash: true,
@@ -174,6 +171,22 @@ CodeMirror.defineMode('solidity', function (config) {
     supports: true,
     typedef: true,
     unchecked: true,
+  }
+
+  // Words that later Solidity versions removed. They are kept, with the style
+  // they would have today, so that code written for old versions highlights
+  // as before. `msg.gas` is in keywordsBlockAndTransactionProperties.
+  let keywordsRemoved = {
+    szabo: 'etherUnit',
+    finney: 'etherUnit',
+    now: 'variable-2',
+    sha3: 'mathematicalAndCryptographic',
+    suicide: 'contractRelated',
+    log0: 'variable-2',
+    log1: 'variable-2',
+    log2: 'variable-2',
+    log3: 'variable-2',
+    log4: 'variable-2',
   }
 
   let keywordsAbiEncodeDecodeFunctions = {
@@ -301,6 +314,7 @@ CodeMirror.defineMode('solidity', function (config) {
     }
 
     if (keywordsEtherUnit.propertyIsEnumerable(cur)) return 'etherUnit'
+    if (keywordsRemoved.hasOwnProperty(cur)) return keywordsRemoved[cur]
     if (keywordsContractRelated.propertyIsEnumerable(cur)) return 'contractRelated'
     if (
       keywordsControlStructures.propertyIsEnumerable(cur) ||

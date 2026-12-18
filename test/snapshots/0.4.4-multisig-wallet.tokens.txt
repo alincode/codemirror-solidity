@@ -82,14 +82,14 @@
 40	-	)
 40	variable	onlymanyowners
 40	-	(
-40	variable	sha3
+40	mathematicalAndCryptographic	sha3
 40	-	(
 40	variable-2	msg.data
 40	-	)
 40	-	)
 40	keyword	external
 40	-	{
-41	variable	suicide
+41	contractRelated	suicide
 41	-	(
 41	variable	_to
 41	-	)
@@ -186,7 +186,7 @@
 65	comment	// determine our operation hash.
 66	variable	_r
 66	operator	=
-66	variable	sha3
+66	mathematicalAndCryptographic	sha3
 66	-	(
 66	variable-2	msg.data
 66	-	,
