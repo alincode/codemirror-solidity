@@ -217,8 +217,9 @@ CodeMirror.defineMode('solidity', function (config) {
   ]
 
   // EVM built-in functions of inline assembly (Yul), from YulEVMBuiltin in
-  // docs/grammar/SolidityLexer.g4. Words that already have a style (return,
-  // revert, keccak256, address, byte, ...) keep it.
+  // docs/grammar/SolidityLexer.g4, plus codecopy and codesize, which that rule
+  // leaves out but docs/yul.rst lists. Words that already have a style
+  // (return, revert, keccak256, address, byte, ...) keep it.
   let yulBuiltins = new Set(
     (
       'stop add sub mul div sdiv mod smod exp not lt gt slt sgt eq iszero and or xor byte ' +
@@ -227,7 +228,8 @@ CodeMirror.defineMode('solidity', function (config) {
       'calldatasize calldatacopy extcodesize extcodecopy returndatasize returndatacopy mcopy ' +
       'extcodehash create create2 call callcode delegatecall staticcall return revert ' +
       'selfdestruct invalid log0 log1 log2 log3 log4 chainid origin gasprice blockhash blobhash ' +
-      'coinbase timestamp number difficulty prevrandao gaslimit basefee blobbasefee slotnum'
+      'coinbase timestamp number difficulty prevrandao gaslimit basefee blobbasefee slotnum ' +
+      'codecopy codesize'
     ).split(' ')
   )
 
