@@ -316,11 +316,6 @@ CodeMirror.defineMode('solidity', function (config) {
     if (cur == 'import') state.importDirective = true
     if (cur == 'assembly') state.assemblyPending = true
 
-    // try ... catch Error(string memory reason) / catch Panic(uint code)
-    let afterCatch = state.lastWord == 'catch'
-    state.lastWord = cur
-    if (afterCatch && (cur == 'Error' || cur == 'Panic') && stream.match(/^\s*\(/, false)) return 'errorHandling'
-
     let contextStyle = contextualKeyword(cur, stream, state)
     if (contextStyle) return contextStyle
 
