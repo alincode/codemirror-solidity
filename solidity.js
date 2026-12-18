@@ -66,6 +66,7 @@ CodeMirror.defineMode('solidity', function (config) {
     address: true,
     contract: true,
     function: true,
+    modifier: true,
     struct: true,
   }
 
@@ -402,6 +403,12 @@ CodeMirror.defineMode('solidity', function (config) {
       }
       //state.parasMode = isNaN(state.parasMode) ? 1 : state.functionLayerCount++;
       state.para += 'functionName'
+      return 'functionName'
+    }
+
+    // modifier onlyOwner() { ... }
+    if (state.lastToken == 'modifier') {
+      state.lastToken = null
       return 'functionName'
     }
 
