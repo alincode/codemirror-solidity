@@ -14,7 +14,6 @@ CodeMirror.defineMode('solidity', function (config) {
 
   let keywords = {
     pragma: true,
-    solidity: true,
     import: true,
     as: true,
     from: true,
@@ -261,8 +260,10 @@ CodeMirror.defineMode('solidity', function (config) {
       return 'doc'
     }
 
+    // `solidity` is only a keyword in `pragma solidity`; anywhere else it is an identifier.
     if (cur === 'solidity' && state.lastToken == 'pragma') {
       state.lastToken = state.lastToken + ' ' + cur
+      return 'keyword'
     }
 
     if (keywords.propertyIsEnumerable(cur)) {

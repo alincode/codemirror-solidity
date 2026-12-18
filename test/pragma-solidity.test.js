@@ -1,0 +1,27 @@
+'use strict'
+
+// `solidity` is a keyword only right after `pragma`. Anywhere else it is an
+// ordinary name, for example a variable or a contract called `solidity`.
+
+const assert = require('node:assert/strict')
+const { test } = require('node:test')
+const { CodeMirror } = require('./helpers/mode')
+
+const MIME = 'text/x-solidity'
+
+function styleOf(source, word) {
+  const styles = []
+  CodeMirror.runMode(source, MIME, (text, style) => {
+    if (text === word) styles.push(style)
+  })
+  return styles
+}
+
+test('solidity is a keyword in a pragma', () => {
+  assert.deepEqual(styleOf('pragma solidity ^0.8.0;', 'solidity'), ['keyword'])
+})
+
+test('solidity used as a name is not a keyword', () => {
+  assert.notEqual(styleOf('uint solidity = 1;', 'solidity')[0], 'keyword')
+  assert.notEqual(styleOf('contract solidity {}', 'solidity')[0], 'keyword')
+})
