@@ -53,7 +53,7 @@
 35	variable	size
 35	-	:
 35	operator	=
-35	variable	extcodesize
+35	builtin	extcodesize
 35	-	(
 35	variable	account
 35	-	)
@@ -595,13 +595,13 @@
 183	variable	returndata_size
 183	-	:
 183	operator	=
-183	variable	mload
+183	builtin	mload
 183	-	(
 183	variable	returndata
 183	-	)
 184	errorHandling	revert
 184	-	(
-184	variable	add
+184	builtin	add
 184	-	(
 184	number	32
 184	-	,
