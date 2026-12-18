@@ -93,9 +93,9 @@ git diff test/snapshots
 
 Other tests check single cases: keywords that are keywords only in one place, `pragma` lines, member names such as `msg.sender`, removed words, and what the npm package contains.
 
-### Building solidity.js
+### Rebuilding solidity.js
 
-`solidity.js` is built from `index.js` and is not committed to the repository. `npm test` and `npm pack`/`npm publish` build it first, and the Pages workflow builds it for the demo site. To open `demo/index.html` locally, build it once:
+`solidity.js` is built from `index.js`. You do not need to rebuild it when you change `index.js`: `npm pack`/`npm publish` build it first (`prepack`), and the Pages workflow builds it for the demo site. The copy in the repository is refreshed in the release PR. To see your changes in `demo/index.html` locally, rebuild it:
 
 ```sh
 npm run build
