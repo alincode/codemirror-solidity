@@ -300,6 +300,12 @@ CodeMirror.defineMode('solidity', function (config) {
       return 'doc'
     }
 
+    if (cur == 'using') state.usingDirective = true
+    if (cur == 'assembly') state.assemblyPending = true
+
+    let contextStyle = contextualKeyword(cur, stream, state)
+    if (contextStyle) return contextStyle
+
     // `solidity` is only a keyword in `pragma solidity`; anywhere else it is an identifier.
     if (cur === 'solidity' && state.lastToken == 'pragma') {
       state.lastToken = state.lastToken + ' ' + cur
@@ -429,6 +435,44 @@ CodeMirror.defineMode('solidity', function (config) {
     return 'comment'
   }
 
+  // Words that are keywords only in one place and ordinary names elsewhere
+  // (SolidityLexer.g4 marks them "not a real keyword"), e.g. `uint error = 1;`
+  // is valid. Each is highlighted only where it has its special meaning.
+  function contextualKeyword(cur, stream, state) {
+    switch (cur) {
+      case 'error': // error Unauthorized(address caller);
+        if (stream.match(/^\s+[A-Za-z_$][\w$]*\s*\(/, false)) return 'keyword'
+        break
+      case 'transient': // uint transient x; / uint transient public x = 1;
+        if (stream.match(/^(\s+[A-Za-z_$][\w$]*)+\s*[;=]/, false)) return 'keyword'
+        break
+      case 'global': // using L for T global;
+        if (state.usingDirective && stream.match(/^\s*;/, false)) return 'keyword'
+        break
+      case 'leave': // only inside an assembly block
+        if (inAssembly(state)) return 'keyword'
+        break
+      case 'layout': // contract C layout at 0x1234 {}
+        if (stream.match(/^\s+at\b/, false)) {
+          state.layoutAt = true
+          return 'keyword'
+        }
+        break
+      case 'at':
+        if (state.layoutAt) {
+          state.layoutAt = false
+          return 'keyword'
+        }
+        break
+    }
+    return null
+  }
+
+  function inAssembly(state) {
+    for (let ctx = state.context; ctx; ctx = ctx.prev) if (ctx.assembly) return true
+    return false
+  }
+
   // Consumes `text` only if it is not the start of a longer word, so that
   // `.balance` does not match inside `.balanceOf`.
   function matchWholeWord(stream, text) {
@@ -531,6 +575,7 @@ CodeMirror.defineMode('solidity', function (config) {
     if (ch == '(' && state.lastToken == 'address') {
       state.lastToken += ch
     }
+    if (ch == ';') state.usingDirective = false
     curPunc = ch
     return null
   }
@@ -593,8 +638,13 @@ CodeMirror.defineMode('solidity', function (config) {
       if (style == 'comment') return style
       if (ctx.align == null) ctx.align = true
 
-      if (curPunc == '{') pushContext(state, stream.column(), '}')
-      else if (curPunc == '[') pushContext(state, stream.column(), ']')
+      if (curPunc == '{') {
+        pushContext(state, stream.column(), '}')
+        if (state.assemblyPending) {
+          state.context.assembly = true
+          state.assemblyPending = false
+        }
+      } else if (curPunc == '[') pushContext(state, stream.column(), ']')
       else if (curPunc == '(') pushContext(state, stream.column(), ')')
       else if (curPunc == 'case') ctx.type = 'case'
       else if (curPunc == '}' && ctx.type == '}') popContext(state)
