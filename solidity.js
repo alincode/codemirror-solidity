@@ -387,17 +387,6 @@ CodeMirror.defineMode('solidity', function (config) {
     let style = updateHexLiterals(cur, stream)
     if (style != null) return style
 
-    // In a parameter list, a name followed by another name is a type:
-    // `Shares amount`, `IERC20 token`, `Position memory p`. This also covers
-    // enums, user-defined value types and imported types, which are not in
-    // contractList.
-    if (
-      (state.lastToken == 'functionName(' || state.lastToken == 'returns(') &&
-      stream.match(/^\s+[A-Za-z_$]/, false)
-    ) {
-      state.lastToken += 'variable'
-      return 'variable'
-    }
     if (
       (state.lastToken == 'functionName(' || state.lastToken == 'returns(') &&
       state.contractList.propertyIsEnumerable(cur)
