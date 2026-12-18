@@ -189,6 +189,12 @@ CodeMirror.defineMode('solidity', function (config) {
     log4: 'variable-2',
   }
 
+  // Pragmas other than `pragma solidity`, with the values they accept.
+  let pragmaValues = {
+    abicoder: ['v1', 'v2'],
+    experimental: ['ABIEncoderV2', 'SMTChecker'],
+  }
+
   let keywordsAbiEncodeDecodeFunctions = {
     ['abi']: ['decode', 'encodePacked', 'encodeWithSelector', 'encodeWithSignature', 'encodeCall', 'encode'],
   }
@@ -310,6 +316,17 @@ CodeMirror.defineMode('solidity', function (config) {
     if (cur === 'solidity' && state.lastToken == 'pragma') {
       state.lastToken = state.lastToken + ' ' + cur
       return 'keyword'
+    }
+
+    // pragma abicoder v2; (0.7.5) and pragma experimental ABIEncoderV2; (old code)
+    if (state.lastToken == 'pragma' && pragmaValues.hasOwnProperty(cur)) {
+      state.lastToken = 'pragma ' + cur
+      return 'keyword'
+    }
+    if (state.lastToken && state.lastToken.startsWith('pragma ') && state.lastToken != 'pragma solidity') {
+      let values = pragmaValues[state.lastToken.substr('pragma '.length)]
+      state.lastToken = null
+      if (values && values.includes(cur)) return 'version'
     }
 
     if (keywords.propertyIsEnumerable(cur)) {
