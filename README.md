@@ -95,7 +95,7 @@ Other tests check single cases: keywords that are keywords only in one place, `p
 
 ### Rebuilding solidity.js
 
-`solidity.js` is built from `index.js` and is committed to the repository. After changing `index.js`, rebuild it and commit both files. `npm test` fails if the bundle is out of date.
+`solidity.js` is built from `index.js`. You do not need to rebuild it when you change `index.js`: `npm pack`/`npm publish` build it first (`prepack`), and the Pages workflow builds it for the demo site. The copy in the repository is refreshed in the release PR. To see your changes in `demo/index.html` locally, rebuild it:
 
 ```sh
 npm run build
