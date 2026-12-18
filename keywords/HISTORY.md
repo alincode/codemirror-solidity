@@ -79,7 +79,7 @@ A word may first appear as a reserved word and become a keyword later (e.g. `pur
 | `case` | v0.1.2 |  |
 | `catch` | v0.1.2 |  |
 | `constant` | v0.1.2 |  |
-| `constructor` | function Object() { [native code] } |  |
+| `constructor` | v0.5.0 |  |
 | `continue` | v0.1.2 |  |
 | `contract` | v0.1.2 |  |
 | `copyof` | v0.5.0 |  |

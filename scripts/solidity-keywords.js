@@ -100,8 +100,10 @@ function writeHistory(repo) {
       const [x, y] = [key(a), key(b)]
       return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]
     })
-  const first = {}
-  const last = {}
+  // No prototype: a plain {} already has a `constructor` property, which
+  // made the `constructor` keyword look as if it had been seen before.
+  const first = Object.create(null)
+  const last = Object.create(null)
   for (const tag of tags) {
     let text = null
     for (const file of TOKEN_H) {
