@@ -19,73 +19,133 @@
 <article>
   <h2>Solidity mode</h2>
   <form><textarea id="code" name="code">
-pragma solidity &gt;=0.4.22 &lt;0.6.0;
-pragma solidity ^0.5.6 ;
-contract Ballot {
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.28;
 
-    struct Voter {
-        uint weight;
-        bool voted;
-        uint8 vote;
-        address delegate;
+import {IERC20} from "./IERC20.sol";
+
+/// A user-defined value type, with operators attached everywhere it is used.
+type Shares is uint256;
+
+using {add as +, lt as &lt;} for Shares global;
+
+function add(Shares a, Shares b) pure returns (Shares) {
+    return Shares.wrap(Shares.unwrap(a) + Shares.unwrap(b));
+}
+
+function lt(Shares a, Shares b) pure returns (bool) {
+    return Shares.unwrap(a) &lt; Shares.unwrap(b);
+}
+
+error Unauthorized(address caller);
+error InsufficientShares(Shares requested, Shares available);
+
+library FeeMath {
+    uint256 internal constant BPS = 10_000;
+
+    function applyFee(uint256 amount, uint256 feeBps) internal pure returns (uint256 net) {
+        unchecked {
+            net = amount - (amount * feeBps) / BPS;
+        }
     }
-    struct Proposal {
-        uint voteCount;
-    }
+}
 
-    address chairperson;
-    mapping(address => Voter) voters;
-    Proposal[] proposals;
+abstract contract Owned {
+    address public immutable owner;
 
-    /// Create a new ballot with $(_numProposals) different proposals.
-    constructor(uint8 _numProposals) public {
-        chairperson = msg.sender;
-        voters[chairperson].weight = 1;
-        proposals.length = _numProposals;
-    }
-
-    /// Give $(toVoter) the right to vote on this ballot.
-    /// May only be called by $(chairperson).
-    function giveRightToVote(address toVoter) public {
-        if (msg.sender != chairperson || voters[toVoter].voted) return;
-        voters[toVoter].weight = 1;
-    }
-
-    /// Delegate your vote to the voter $(to).
-    function delegate(address to) public {
-        Voter storage sender = voters[msg.sender]; // assigns reference
-        if (sender.voted) return;
-        while (voters[to].delegate != address(0) && voters[to].delegate != msg.sender)
-            to = voters[to].delegate;
-        if (to == msg.sender) return;
-        sender.voted = true;
-        sender.delegate = to;
-        Voter storage delegateTo = voters[to];
-        if (delegateTo.voted)
-            proposals[delegateTo.vote].voteCount += sender.weight;
-        else
-            delegateTo.weight += sender.weight;
+    modifier onlyOwner() {
+        if (msg.sender != owner) revert Unauthorized(msg.sender);
+        _;
     }
 
-    /// Give a single vote to proposal $(toProposal).
-    function vote(uint8 toProposal) public {
-        Voter storage sender = voters[msg.sender];
-        if (sender.voted || toProposal >= proposals.length) return;
-        sender.voted = true;
-        sender.vote = toProposal;
-        proposals[toProposal].voteCount += sender.weight;
+    constructor(address initialOwner) {
+        owner = initialOwner;
     }
 
-    function winningProposal() public view returns (uint8 _winningProposal) {
-        uint256 winningVoteCount = 0;
-        for (uint8 prop = 0; prop &lt; proposals.length; prop++) 
-            if (proposals[prop].voteCount> winningVoteCount) {
-                winningVoteCount = proposals[prop].voteCount;
-                _winningProposal = prop;
-            }
-      }
-  }
+    function paused() public view virtual returns (bool);
+}
 
+/**
+ * @title SimpleVault
+ * @notice Deposit tokens, receive shares, withdraw them after a lock period.
+ */
+contract SimpleVault is Owned {
+    using FeeMath for uint256;
+
+    enum Status { Open, Paused, Closed }
+
+    struct Position {
+        Shares shares;
+        uint64 unlockAt;
+    }
+
+    uint256 public constant FEE_BPS = 30;
+    uint256 public constant LOCK_PERIOD = 7 days;
+    bytes32 public constant DOMAIN = keccak256("SimpleVault v1");
+
+    IERC20 public immutable asset;
+    Status public status = Status.Open;
+    mapping(address user =&gt; Position) public positions;
+    bool transient locked;
+
+    event Deposited(address indexed user, uint256 amount, Shares shares);
+    event Withdrawn(address indexed user, uint256 amount);
+
+    modifier nonReentrant() {
+        require(!locked, "reentrant call");
+        locked = true;
+        _;
+        locked = false;
+    }
+
+    constructor(IERC20 asset_) Owned(msg.sender) {
+        asset = asset_;
+    }
+
+    function deposit(uint256 amount) external nonReentrant returns (Shares minted) {
+        require(status == Status.Open &amp;&amp; amount &gt; 0, Unauthorized(msg.sender));
+        asset.transferFrom(msg.sender, address(this), amount);
+
+        minted = Shares.wrap(amount.applyFee(FEE_BPS));
+        Position storage p = positions[msg.sender];
+        p.shares = p.shares + minted;
+        p.unlockAt = uint64(block.timestamp + LOCK_PERIOD);
+        emit Deposited(msg.sender, amount, minted);
+    }
+
+    function withdraw(Shares amount) external nonReentrant {
+        Position memory p = positions[msg.sender];
+        if (p.shares &lt; amount) revert InsufficientShares(amount, p.shares);
+        assert(block.timestamp &gt;= p.unlockAt);
+
+        positions[msg.sender].shares = Shares.wrap(Shares.unwrap(p.shares) - Shares.unwrap(amount));
+        try asset.transfer(msg.sender, Shares.unwrap(amount)) returns (bool ok) {
+            if (ok) emit Withdrawn(msg.sender, Shares.unwrap(amount));
+        } catch Error(string memory reason) {
+            revert(reason);
+        }
+    }
+
+    function setStatus(Status next) external onlyOwner {
+        status = next;
+    }
+
+    function paused() public view override returns (bool) {
+        return status != Status.Open;
+    }
+
+    function chainSalt() external view returns (bytes32 salt) {
+        assembly {
+            mstore(0x00, chainid())
+            salt := keccak256(0x00, 0x20)
+        }
+    }
+
+    receive() external payable {
+        (bool sent, ) = payable(owner).call{value: msg.value}("");
+        require(sent, "forward failed");
+    }
+}
 </textarea></form>
 
   <script>
