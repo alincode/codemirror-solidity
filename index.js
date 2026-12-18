@@ -22,6 +22,10 @@ CodeMirror.defineMode('solidity', function (config) {
     is: true,
     function: true,
     modifier: true,
+    receive: true,
+    fallback: true,
+    virtual: true,
+    unicode: true,
     // modifiers
     pure: true,
     view: true,
@@ -74,6 +78,7 @@ CodeMirror.defineMode('solidity', function (config) {
 
   let keywordsEtherUnit = {
     wei: true,
+    gwei: true,
     szabo: true,
     finney: true,
     ether: true,
@@ -84,9 +89,21 @@ CodeMirror.defineMode('solidity', function (config) {
     hours: true,
     days: true,
     weeks: true,
+    years: true,
   }
   let keywordsBlockAndTransactionProperties = {
-    ['block']: ['coinbase', 'difficulty', 'gaslimit', 'number', 'timestamp'],
+    ['block']: [
+      'basefee',
+      'blobbasefee',
+      'chainid',
+      'coinbase',
+      'difficulty',
+      'gaslimit',
+      'number',
+      'prevrandao',
+      'slotnum',
+      'timestamp',
+    ],
     ['msg']: ['data', 'sender', 'sig', 'value'],
     ['tx']: ['gasprice', 'origin'],
   }
@@ -94,6 +111,7 @@ CodeMirror.defineMode('solidity', function (config) {
     now: true,
     gasleft: true,
     blockhash: true,
+    blobhash: true,
   }
   let keywordsErrorHandling = {
     assert: true,
@@ -159,12 +177,21 @@ CodeMirror.defineMode('solidity', function (config) {
   }
 
   let keywordsAbiEncodeDecodeFunctions = {
-    ['abi']: ['decode', 'encodePacked', 'encodeWithSelector', 'encodeWithSignature', 'encode'],
+    ['abi']: ['decode', 'encodePacked', 'encodeWithSelector', 'encodeWithSignature', 'encodeCall', 'encode'],
   }
 
-  let keywordsMembersOfAddressType = ['transfer', 'send', 'balance', 'call', 'delegatecall', 'staticcall']
+  let keywordsMembersOfAddressType = [
+    'transfer',
+    'send',
+    'balance',
+    'call',
+    'delegatecall',
+    'staticcall',
+    'code',
+    'codehash',
+  ]
 
-  let natSpecTags = ['title', 'author', 'notice', 'dev', 'param', 'return']
+  let natSpecTags = ['title', 'author', 'notice', 'dev', 'param', 'return', 'inheritdoc', 'custom']
 
   // let functionStructureStage = [{
   //   function: ['function', 'returns']
