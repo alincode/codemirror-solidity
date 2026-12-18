@@ -521,9 +521,9 @@ CodeMirror.defineMode('solidity', function (config) {
         // A `.` that is not followed by a digit is a member access, not a number.
         if (!stream.match(/^[0-9]+([eE][\-+]?[0-9]+)?/)) return false
       } else if (ch == '0') {
-        stream.match(/^[xX][0-9a-fA-F]+/) || stream.match(/^0[0-7]+/)
+        stream.match(/^[xX][0-9a-fA-F_]+/) || stream.match(/^0[0-7]+/)
       } else {
-        stream.match(/^[0-9]*\.?[0-9]*([eE][\-+]?[0-9]+)?/)
+        stream.match(/^[0-9_]*\.?[0-9_]*([eE][\-+]?[0-9_]+)?/)
       }
       return true
     }
