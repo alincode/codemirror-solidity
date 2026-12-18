@@ -1,8 +1,4 @@
 (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
-window.CodeMirror = require("codemirror");
-require("./index");
-
-},{"./index":2,"codemirror":3}],2:[function(require,module,exports){
 'use strict'
 
 const CodeMirror = require('codemirror')
@@ -17,17 +13,21 @@ CodeMirror.defineMode('solidity', function (config) {
   // let functionVariableName = 'variable'
   // let keyWordContract = 'contract'
 
+  // Keywords (liblangutil/Token.h). Control structures, types, units and
+  // literals have their own groups below.
   let keywords = {
     pragma: true,
-    solidity: true,
     import: true,
     as: true,
-    from: true,
     contract: true,
     constructor: true,
     is: true,
     function: true,
     modifier: true,
+    receive: true,
+    fallback: true,
+    virtual: true,
+    unicode: true,
     // modifiers
     pure: true,
     view: true,
@@ -53,20 +53,11 @@ CodeMirror.defineMode('solidity', function (config) {
     emit: true,
     assembly: true,
     abstract: true,
-    after: true,
     catch: true,
-    final: true,
-    in: true,
-    inline: true,
-    let: true,
-    match: true,
-    null: true,
-    of: true,
-    relocatable: true,
-    static: true,
     try: true,
-    typeof: true,
-    var: true,
+    immutable: true,
+    override: true,
+    unchecked: true,
   }
 
   let keywordsSpecial = {
@@ -80,8 +71,7 @@ CodeMirror.defineMode('solidity', function (config) {
 
   let keywordsEtherUnit = {
     wei: true,
-    szabo: true,
-    finney: true,
+    gwei: true,
     ether: true,
   }
   let keywordsTimeUnit = {
@@ -90,16 +80,28 @@ CodeMirror.defineMode('solidity', function (config) {
     hours: true,
     days: true,
     weeks: true,
+    years: true,
   }
   let keywordsBlockAndTransactionProperties = {
-    ['block']: ['coinbase', 'difficulty', 'gaslimit', 'number', 'timestamp'],
-    ['msg']: ['data', 'sender', 'sig', 'value'],
+    ['block']: [
+      'basefee',
+      'blobbasefee',
+      'chainid',
+      'coinbase',
+      'difficulty',
+      'gaslimit',
+      'number',
+      'prevrandao',
+      'slotnum',
+      'timestamp',
+    ],
+    ['msg']: ['data', 'gas', 'sender', 'sig', 'value'],
     ['tx']: ['gasprice', 'origin'],
   }
   let keywordsMoreBlockAndTransactionProperties = {
-    now: true,
     gasleft: true,
     blockhash: true,
+    blobhash: true,
   }
   let keywordsErrorHandling = {
     assert: true,
@@ -121,7 +123,6 @@ CodeMirror.defineMode('solidity', function (config) {
     super: true,
   }
   let keywordsTypeInformation = { type: true }
-  let keywordsContractList = {}
 
   let keywordsControlStructures = {
     if: true,
@@ -144,34 +145,78 @@ CodeMirror.defineMode('solidity', function (config) {
     address: true,
   }
 
-  let keywordsV0505NewReserve = {
+  // Reserved for future use (liblangutil/Token.h). `case`, `default`, `switch`
+  // (Yul keywords) and `byte` (a type before 0.8.0) are reserved too, but stay
+  // in their groups: `case`/`default` drive indentation and `byte` is
+  // tokenized as a type.
+  let keywordsReserved = {
+    after: true,
     alias: true,
     apply: true,
     auto: true,
     copyof: true,
     define: true,
-    immutable: true,
+    final: true,
     implements: true,
+    in: true,
+    inline: true,
+    let: true,
     macro: true,
+    match: true,
     mutable: true,
-    override: true,
+    null: true,
+    of: true,
     partial: true,
     promise: true,
     reference: true,
+    relocatable: true,
     sealed: true,
     sizeof: true,
+    static: true,
     supports: true,
     typedef: true,
-    unchecked: true,
+    typeof: true,
+    var: true,
+  }
+
+  // Words that later Solidity versions removed. They are kept, with the style
+  // they would have today, so that code written for old versions highlights
+  // as before. `msg.gas` is in keywordsBlockAndTransactionProperties.
+  let keywordsRemoved = {
+    szabo: 'etherUnit',
+    finney: 'etherUnit',
+    now: 'variable-2',
+    sha3: 'mathematicalAndCryptographic',
+    suicide: 'contractRelated',
+    log0: 'variable-2',
+    log1: 'variable-2',
+    log2: 'variable-2',
+    log3: 'variable-2',
+    log4: 'variable-2',
+  }
+
+  // Pragmas other than `pragma solidity`, with the values they accept.
+  let pragmaValues = {
+    abicoder: ['v1', 'v2'],
+    experimental: ['ABIEncoderV2', 'SMTChecker'],
   }
 
   let keywordsAbiEncodeDecodeFunctions = {
-    ['abi']: ['decode', 'encodePacked', 'encodeWithSelector', 'encodeWithSignature', 'encode'],
+    ['abi']: ['decode', 'encodePacked', 'encodeWithSelector', 'encodeWithSignature', 'encodeCall', 'encode'],
   }
 
-  let keywordsMembersOfAddressType = ['transfer', 'send', 'balance', 'call', 'delegatecall', 'staticcall']
+  let keywordsMembersOfAddressType = [
+    'transfer',
+    'send',
+    'balance',
+    'call',
+    'delegatecall',
+    'staticcall',
+    'code',
+    'codehash',
+  ]
 
-  let natSpecTags = ['title', 'author', 'notice', 'dev', 'param', 'return']
+  let natSpecTags = ['title', 'author', 'notice', 'dev', 'param', 'return', 'inheritdoc', 'custom']
 
   // let functionStructureStage = [{
   //   function: ['function', 'returns']
@@ -211,7 +256,7 @@ CodeMirror.defineMode('solidity', function (config) {
     if (
       ch == '.' &&
       keywordsMembersOfAddressType.some(function (item) {
-        return stream.match(`${item}`)
+        return matchWholeWord(stream, item)
       })
     )
       return 'addressFunction'
@@ -267,8 +312,28 @@ CodeMirror.defineMode('solidity', function (config) {
       return 'doc'
     }
 
+    if (cur == 'using') state.usingDirective = true
+    if (cur == 'import') state.importDirective = true
+    if (cur == 'assembly') state.assemblyPending = true
+
+    let contextStyle = contextualKeyword(cur, stream, state)
+    if (contextStyle) return contextStyle
+
+    // `solidity` is only a keyword in `pragma solidity`; anywhere else it is an identifier.
     if (cur === 'solidity' && state.lastToken == 'pragma') {
       state.lastToken = state.lastToken + ' ' + cur
+      return 'keyword'
+    }
+
+    // pragma abicoder v2; (0.7.5) and pragma experimental ABIEncoderV2; (old code)
+    if (state.lastToken == 'pragma' && pragmaValues.hasOwnProperty(cur)) {
+      state.lastToken = 'pragma ' + cur
+      return 'keyword'
+    }
+    if (state.lastToken && state.lastToken.startsWith('pragma ') && state.lastToken != 'pragma solidity') {
+      let values = pragmaValues[state.lastToken.substr('pragma '.length)]
+      state.lastToken = null
+      if (values && values.includes(cur)) return 'version'
     }
 
     if (keywords.propertyIsEnumerable(cur)) {
@@ -279,11 +344,12 @@ CodeMirror.defineMode('solidity', function (config) {
     }
 
     if (keywordsEtherUnit.propertyIsEnumerable(cur)) return 'etherUnit'
+    if (keywordsRemoved.hasOwnProperty(cur)) return keywordsRemoved[cur]
     if (keywordsContractRelated.propertyIsEnumerable(cur)) return 'contractRelated'
     if (
       keywordsControlStructures.propertyIsEnumerable(cur) ||
       keywordsTypeInformation.propertyIsEnumerable(cur) ||
-      keywordsV0505NewReserve.propertyIsEnumerable(cur)
+      keywordsReserved.propertyIsEnumerable(cur)
     )
       return 'keyword'
     if (
@@ -305,7 +371,7 @@ CodeMirror.defineMode('solidity', function (config) {
       keywordsMoreBlockAndTransactionProperties.propertyIsEnumerable(cur) ||
       (keywordsBlockAndTransactionProperties.hasOwnProperty(cur) &&
         keywordsBlockAndTransactionProperties[cur].some(function (item) {
-          return stream.match(`.${item}`)
+          return matchWholeWord(stream, `.${item}`)
         }))
     )
       return 'variable-2'
@@ -313,7 +379,7 @@ CodeMirror.defineMode('solidity', function (config) {
     if (
       keywordsAbiEncodeDecodeFunctions.hasOwnProperty(cur) &&
       keywordsAbiEncodeDecodeFunctions[cur].some(function (item) {
-        return stream.match(`.${item}`)
+        return matchWholeWord(stream, `.${item}`)
       })
     )
       return 'abi'
@@ -323,7 +389,7 @@ CodeMirror.defineMode('solidity', function (config) {
 
     if (
       (state.lastToken == 'functionName(' || state.lastToken == 'returns(') &&
-      keywordsContractList.propertyIsEnumerable(cur)
+      state.contractList.propertyIsEnumerable(cur)
     ) {
       state.lastToken += 'variable'
       return 'variable'
@@ -353,7 +419,7 @@ CodeMirror.defineMode('solidity', function (config) {
       state.lastToken = 'address payable'
     }
     if (state.lastToken == 'contract' || state.lastToken == 'struct') {
-      keywordsContractList[cur] = true
+      state.contractList[cur] = true
       state.lastToken = null
     }
     if (state.grammar == 'function') {
@@ -391,6 +457,53 @@ CodeMirror.defineMode('solidity', function (config) {
       maybeEnd = ch == '*'
     }
     return 'comment'
+  }
+
+  // Words that are keywords only in one place and ordinary names elsewhere
+  // (SolidityLexer.g4 marks them "not a real keyword"), e.g. `uint error = 1;`
+  // is valid. Each is highlighted only where it has its special meaning.
+  function contextualKeyword(cur, stream, state) {
+    switch (cur) {
+      case 'error': // error Unauthorized(address caller);
+        if (stream.match(/^\s+[A-Za-z_$][\w$]*\s*\(/, false)) return 'keyword'
+        break
+      case 'transient': // uint transient x; / uint transient public x = 1;
+        if (stream.match(/^(\s+[A-Za-z_$][\w$]*)+\s*[;=]/, false)) return 'keyword'
+        break
+      case 'from': // import {A} from "a.sol";
+        if (state.importDirective) return 'keyword'
+        break
+      case 'global': // using L for T global;
+        if (state.usingDirective && stream.match(/^\s*;/, false)) return 'keyword'
+        break
+      case 'leave': // only inside an assembly block
+        if (inAssembly(state)) return 'keyword'
+        break
+      case 'layout': // contract C layout at 0x1234 {}
+        if (stream.match(/^\s+at\b/, false)) {
+          state.layoutAt = true
+          return 'keyword'
+        }
+        break
+      case 'at':
+        if (state.layoutAt) {
+          state.layoutAt = false
+          return 'keyword'
+        }
+        break
+    }
+    return null
+  }
+
+  function inAssembly(state) {
+    for (let ctx = state.context; ctx; ctx = ctx.prev) if (ctx.assembly) return true
+    return false
+  }
+
+  // Consumes `text` only if it is not the start of a longer word, so that
+  // `.balance` does not match inside `.balanceOf`.
+  function matchWholeWord(stream, text) {
+    return stream.match(new RegExp('^' + text.replace('.', '\\.') + '(?![\\w$])'))
   }
 
   function isVersion(stream, state) {
@@ -489,6 +602,7 @@ CodeMirror.defineMode('solidity', function (config) {
     if (ch == '(' && state.lastToken == 'address') {
       state.lastToken += ch
     }
+    if (ch == ';') state.usingDirective = state.importDirective = false
     curPunc = ch
     return null
   }
@@ -518,7 +632,21 @@ CodeMirror.defineMode('solidity', function (config) {
         context: new Context((basecolumn || 0) - indentUnit, 0, 'top', false),
         indented: 0,
         startOfLine: true,
+        contractList: {},
       }
+    },
+
+    // CodeMirror copies the state at the end of every line and resumes from
+    // that copy after an edit. Its default copy is shallow, so the list of
+    // contract names has to be copied here or old and new states would share it.
+    copyState: function (state) {
+      const copy = {}
+      for (const key in state) {
+        const value = state[key]
+        copy[key] = value instanceof Array ? value.concat() : value
+      }
+      copy.contractList = Object.assign({}, state.contractList)
+      return copy
     },
 
     token: function (stream, state) {
@@ -537,8 +665,13 @@ CodeMirror.defineMode('solidity', function (config) {
       if (style == 'comment') return style
       if (ctx.align == null) ctx.align = true
 
-      if (curPunc == '{') pushContext(state, stream.column(), '}')
-      else if (curPunc == '[') pushContext(state, stream.column(), ']')
+      if (curPunc == '{') {
+        pushContext(state, stream.column(), '}')
+        if (state.assemblyPending) {
+          state.context.assembly = true
+          state.assemblyPending = false
+        }
+      } else if (curPunc == '[') pushContext(state, stream.column(), ']')
       else if (curPunc == '(') pushContext(state, stream.column(), ')')
       else if (curPunc == 'case') ctx.type = 'case'
       else if (curPunc == '}' && ctx.type == '}') popContext(state)
@@ -571,11 +704,11 @@ CodeMirror.defineMode('solidity', function (config) {
 
 CodeMirror.defineMIME('text/x-solidity', 'solidity')
 
-},{"codemirror":3}],3:[function(require,module,exports){
+},{"codemirror":2}],2:[function(require,module,exports){
 // CodeMirror, copyright (c) by Marijn Haverbeke and others
-// Distributed under an MIT license: https://codemirror.net/LICENSE
+// Distributed under an MIT license: https://codemirror.net/5/LICENSE
 
-// This is CodeMirror (https://codemirror.net), a code editor
+// This is CodeMirror (https://codemirror.net/5), a code editor
 // implemented in JavaScript on top of the browser's DOM.
 //
 // You can find some technical background for some of the code below
@@ -600,7 +733,8 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   var ie_version = ie && (ie_upto10 ? document.documentMode || 6 : +(edge || ie_11up)[1]);
   var webkit = !edge && /WebKit\//.test(userAgent);
   var qtwebkit = webkit && /Qt\/\d+\.\d+/.test(userAgent);
-  var chrome = !edge && /Chrome\//.test(userAgent);
+  var chrome = !edge && /Chrome\/(\d+)/.exec(userAgent);
+  var chrome_version = chrome && +chrome[1];
   var presto = /Opera\//.test(userAgent);
   var safari = /Apple Computer/.test(navigator.vendor);
   var mac_geMountainLion = /Mac OS X 1\d\D([8-9]|\d\d)\D/.test(userAgent);
@@ -685,15 +819,16 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     } while (child = child.parentNode)
   }
 
-  function activeElt() {
+  function activeElt(rootNode) {
     // IE and Edge may throw an "Unspecified Error" when accessing document.activeElement.
     // IE < 10 will throw when accessed while the page is loading or in an iframe.
     // IE > 9 and Edge will throw when accessed in an iframe if document.body is unavailable.
+    var doc = rootNode.ownerDocument || rootNode;
     var activeElement;
     try {
-      activeElement = document.activeElement;
+      activeElement = rootNode.activeElement;
     } catch(e) {
-      activeElement = document.body || null;
+      activeElement = doc.body || null;
     }
     while (activeElement && activeElement.shadowRoot && activeElement.shadowRoot.activeElement)
       { activeElement = activeElement.shadowRoot.activeElement; }
@@ -717,6 +852,19 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   else if (ie) // Suppress mysterious IE10 errors
     { selectInput = function(node) { try { node.select(); } catch(_e) {} }; }
 
+  function doc(cm) { return cm.display.wrapper.ownerDocument }
+
+  function root(cm) {
+    return rootNode(cm.display.wrapper)
+  }
+
+  function rootNode(element) {
+    // Detect modern browsers (2017+).
+    return element.getRootNode ? element.getRootNode() : element.ownerDocument
+  }
+
+  function win(cm) { return doc(cm).defaultView }
+
   function bind(f) {
     var args = Array.prototype.slice.call(arguments, 1);
     return function(){return f.apply(null, args)}
@@ -725,7 +873,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   function copyObj(obj, target, overwrite) {
     if (!target) { target = {}; }
     for (var prop in obj)
-      { if (obj.hasOwnProperty(prop) && (overwrite !== false || !target.hasOwnProperty(prop)))
+      { if (Object.prototype.hasOwnProperty.call(obj, prop) && (overwrite !== false || !Object.prototype.hasOwnProperty.call(target, prop)))
         { target[prop] = obj[prop]; } }
     return target
   }
@@ -1898,7 +2046,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   // Add a span to a line.
   function addMarkedSpan(line, span, op) {
     var inThisOp = op && window.WeakSet && (op.markedSpans || (op.markedSpans = new WeakSet));
-    if (inThisOp && inThisOp.has(line.markedSpans)) {
+    if (inThisOp && line.markedSpans && inThisOp.has(line.markedSpans)) {
       line.markedSpans.push(span);
     } else {
       line.markedSpans = line.markedSpans ? line.markedSpans.concat([span]) : [span];
@@ -3146,22 +3294,24 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     cm.display.lineNumChars = null;
   }
 
-  function pageScrollX() {
+  function pageScrollX(doc) {
     // Work around https://bugs.chromium.org/p/chromium/issues/detail?id=489206
     // which causes page_Offset and bounding client rects to use
     // different reference viewports and invalidate our calculations.
-    if (chrome && android) { return -(document.body.getBoundingClientRect().left - parseInt(getComputedStyle(document.body).marginLeft)) }
-    return window.pageXOffset || (document.documentElement || document.body).scrollLeft
+    if (chrome && android) { return -(doc.body.getBoundingClientRect().left - parseInt(getComputedStyle(doc.body).marginLeft)) }
+    return doc.defaultView.pageXOffset || (doc.documentElement || doc.body).scrollLeft
   }
-  function pageScrollY() {
-    if (chrome && android) { return -(document.body.getBoundingClientRect().top - parseInt(getComputedStyle(document.body).marginTop)) }
-    return window.pageYOffset || (document.documentElement || document.body).scrollTop
+  function pageScrollY(doc) {
+    if (chrome && android) { return -(doc.body.getBoundingClientRect().top - parseInt(getComputedStyle(doc.body).marginTop)) }
+    return doc.defaultView.pageYOffset || (doc.documentElement || doc.body).scrollTop
   }
 
   function widgetTopHeight(lineObj) {
+    var ref = visualLine(lineObj);
+    var widgets = ref.widgets;
     var height = 0;
-    if (lineObj.widgets) { for (var i = 0; i < lineObj.widgets.length; ++i) { if (lineObj.widgets[i].above)
-      { height += widgetHeight(lineObj.widgets[i]); } } }
+    if (widgets) { for (var i = 0; i < widgets.length; ++i) { if (widgets[i].above)
+      { height += widgetHeight(widgets[i]); } } }
     return height
   }
 
@@ -3181,8 +3331,8 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     else { yOff -= cm.display.viewOffset; }
     if (context == "page" || context == "window") {
       var lOff = cm.display.lineSpace.getBoundingClientRect();
-      yOff += lOff.top + (context == "window" ? 0 : pageScrollY());
-      var xOff = lOff.left + (context == "window" ? 0 : pageScrollX());
+      yOff += lOff.top + (context == "window" ? 0 : pageScrollY(doc(cm)));
+      var xOff = lOff.left + (context == "window" ? 0 : pageScrollX(doc(cm)));
       rect.left += xOff; rect.right += xOff;
     }
     rect.top += yOff; rect.bottom += yOff;
@@ -3196,8 +3346,8 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     var left = coords.left, top = coords.top;
     // First move into "page" coordinate system
     if (context == "page") {
-      left -= pageScrollX();
-      top -= pageScrollY();
+      left -= pageScrollX(doc(cm));
+      top -= pageScrollY(doc(cm));
     } else if (context == "local" || !context) {
       var localBox = cm.display.sizer.getBoundingClientRect();
       left += localBox.left;
@@ -3982,7 +4132,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   }
 
   // Compute the lines that are visible in a given viewport (defaults
-  // the the current scroll position). viewport may contain top,
+  // the current scroll position). viewport may contain top,
   // height, and ensure (see op.scrollToPos) properties.
   function visibleLines(display, doc, viewport) {
     var top = viewport && viewport.top != null ? Math.max(0, viewport.top) : display.scroller.scrollTop;
@@ -4013,8 +4163,9 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     if (signalDOMEvent(cm, "scrollCursorIntoView")) { return }
 
     var display = cm.display, box = display.sizer.getBoundingClientRect(), doScroll = null;
+    var doc = display.wrapper.ownerDocument;
     if (rect.top + box.top < 0) { doScroll = true; }
-    else if (rect.bottom + box.top > (window.innerHeight || document.documentElement.clientHeight)) { doScroll = false; }
+    else if (rect.bottom + box.top > (doc.defaultView.innerHeight || doc.documentElement.clientHeight)) { doScroll = false; }
     if (doScroll != null && !phantom) {
       var scrollNode = elt("div", "\u200b", null, ("position: absolute;\n                         top: " + (rect.top - display.viewOffset - paddingTop(cm.display)) + "px;\n                         height: " + (rect.bottom - rect.top + scrollGap(cm) + display.barHeight) + "px;\n                         left: " + (rect.left) + "px; width: " + (Math.max(2, rect.right - rect.left)) + "px;"));
       cm.display.lineSpace.appendChild(scrollNode);
@@ -4268,13 +4419,13 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   NativeScrollbars.prototype.zeroWidthHack = function () {
     var w = mac && !mac_geMountainLion ? "12px" : "18px";
     this.horiz.style.height = this.vert.style.width = w;
-    this.horiz.style.pointerEvents = this.vert.style.pointerEvents = "none";
+    this.horiz.style.visibility = this.vert.style.visibility = "hidden";
     this.disableHoriz = new Delayed;
     this.disableVert = new Delayed;
   };
 
   NativeScrollbars.prototype.enableZeroWidthBar = function (bar, delay, type) {
-    bar.style.pointerEvents = "auto";
+    bar.style.visibility = "";
     function maybeDisable() {
       // To find out whether the scrollbar is still visible, we
       // check whether the element under the pixel in the bottom
@@ -4285,7 +4436,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
       var box = bar.getBoundingClientRect();
       var elt = type == "vert" ? document.elementFromPoint(box.right - 1, (box.top + box.bottom) / 2)
           : document.elementFromPoint((box.right + box.left) / 2, box.bottom - 1);
-      if (elt != bar) { bar.style.pointerEvents = "none"; }
+      if (elt != bar) { bar.style.visibility = "hidden"; }
       else { delay.set(1000, maybeDisable); }
     }
     delay.set(1000, maybeDisable);
@@ -4466,7 +4617,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
       cm.display.maxLineChanged = false;
     }
 
-    var takeFocus = op.focus && op.focus == activeElt();
+    var takeFocus = op.focus && op.focus == activeElt(root(cm));
     if (op.preparedSelection)
       { cm.display.input.showSelection(op.preparedSelection, takeFocus); }
     if (op.updatedDisplay || op.startHeight != cm.doc.height)
@@ -4643,11 +4794,11 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
 
   function selectionSnapshot(cm) {
     if (cm.hasFocus()) { return null }
-    var active = activeElt();
+    var active = activeElt(root(cm));
     if (!active || !contains(cm.display.lineDiv, active)) { return null }
     var result = {activeElt: active};
     if (window.getSelection) {
-      var sel = window.getSelection();
+      var sel = win(cm).getSelection();
       if (sel.anchorNode && sel.extend && contains(cm.display.lineDiv, sel.anchorNode)) {
         result.anchorNode = sel.anchorNode;
         result.anchorOffset = sel.anchorOffset;
@@ -4659,11 +4810,12 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   }
 
   function restoreSelection(snapshot) {
-    if (!snapshot || !snapshot.activeElt || snapshot.activeElt == activeElt()) { return }
+    if (!snapshot || !snapshot.activeElt || snapshot.activeElt == activeElt(rootNode(snapshot.activeElt))) { return }
     snapshot.activeElt.focus();
     if (!/^(INPUT|TEXTAREA)$/.test(snapshot.activeElt.nodeName) &&
         snapshot.anchorNode && contains(document.body, snapshot.anchorNode) && contains(document.body, snapshot.focusNode)) {
-      var sel = window.getSelection(), range = document.createRange();
+      var doc = snapshot.activeElt.ownerDocument;
+      var sel = doc.defaultView.getSelection(), range = doc.createRange();
       range.setEnd(snapshot.anchorNode, snapshot.anchorOffset);
       range.collapse(false);
       sel.removeAllRanges();
@@ -4980,6 +5132,8 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     d.scroller.setAttribute("tabIndex", "-1");
     // The element in which the editor lives.
     d.wrapper = elt("div", [d.scrollbarFiller, d.gutterFiller, d.scroller], "CodeMirror");
+    // See #6982. FIXME remove when this has been fixed for a while in Chrome
+    if (chrome && chrome_version === 105) { d.wrapper.style.clipPath = "inset(0px)"; }
 
     // This attribute is respected by automatic translation systems such as Google Translate,
     // and may also be respected by tools used by human translators.
@@ -5081,6 +5235,17 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   }
 
   function onScrollWheel(cm, e) {
+    // On Chrome 102, viewport updates somehow stop wheel-based
+    // scrolling. Turning off pointer events during the scroll seems
+    // to avoid the issue.
+    if (chrome && chrome_version == 102) {
+      if (cm.display.chromeScrollHack == null) { cm.display.sizer.style.pointerEvents = "none"; }
+      else { clearTimeout(cm.display.chromeScrollHack); }
+      cm.display.chromeScrollHack = setTimeout(function () {
+        cm.display.chromeScrollHack = null;
+        cm.display.sizer.style.pointerEvents = "";
+      }, 100);
+    }
     var delta = wheelEventDelta(e), dx = delta.x, dy = delta.y;
     var pixelsPerUnit = wheelPixelsPerUnit;
     if (e.deltaMode === 0) {
@@ -5764,7 +5929,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
       var range = sel.ranges[i];
       var old = sel.ranges.length == doc.sel.ranges.length && doc.sel.ranges[i];
       var newAnchor = skipAtomic(doc, range.anchor, old && old.anchor, bias, mayClear);
-      var newHead = skipAtomic(doc, range.head, old && old.head, bias, mayClear);
+      var newHead = range.head == range.anchor ? newAnchor : skipAtomic(doc, range.head, old && old.head, bias, mayClear);
       if (out || newAnchor != range.anchor || newHead != range.head) {
         if (!out) { out = sel.ranges.slice(0, i); }
         out[i] = new Range(newAnchor, newHead);
@@ -7816,7 +7981,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   function onKeyDown(e) {
     var cm = this;
     if (e.target && e.target != cm.display.input.getField()) { return }
-    cm.curOp.focus = activeElt();
+    cm.curOp.focus = activeElt(root(cm));
     if (signalDOMEvent(cm, e)) { return }
     // IE does strange things with escape.
     if (ie && ie_version < 11 && e.keyCode == 27) { e.returnValue = false; }
@@ -7923,7 +8088,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     }
     if (clickInGutter(cm, e)) { return }
     var pos = posFromMouse(cm, e), button = e_button(e), repeat = pos ? clickRepeat(pos, button) : "single";
-    window.focus();
+    win(cm).focus();
 
     // #3261: make sure, that we're not starting a second selection
     if (button == 1 && cm.state.selectingText)
@@ -7978,7 +8143,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
 
   function leftButtonDown(cm, pos, repeat, event) {
     if (ie) { setTimeout(bind(ensureFocus, cm), 0); }
-    else { cm.curOp.focus = activeElt(); }
+    else { cm.curOp.focus = activeElt(root(cm)); }
 
     var behavior = configureMouse(cm, repeat, event);
 
@@ -8142,7 +8307,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
       var cur = posFromMouse(cm, e, true, behavior.unit == "rectangle");
       if (!cur) { return }
       if (cmp(cur, lastPos) != 0) {
-        cm.curOp.focus = activeElt();
+        cm.curOp.focus = activeElt(root(cm));
         extendTo(cur);
         var visible = visibleLines(display, doc);
         if (cur.line >= visible.to || cur.line < visible.from)
@@ -8326,7 +8491,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
       for (var i = newBreaks.length - 1; i >= 0; i--)
         { replaceRange(cm.doc, val, newBreaks[i], Pos(newBreaks[i].line, newBreaks[i].ch + val.length)); }
     });
-    option("specialChars", /[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u200b\u200e\u200f\u2028\u2029\ufeff\ufff9-\ufffc]/g, function (cm, val, old) {
+    option("specialChars", /[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u200b\u200e\u200f\u2028\u2029\u202d\u202e\u2066\u2067\u2069\ufeff\ufff9-\ufffc]/g, function (cm, val, old) {
       cm.state.specialChars = new RegExp(val.source + (val.test("\t") ? "" : "|\t"), "g");
       if (old != Init) { cm.refresh(); }
     });
@@ -8769,7 +8934,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     var pasted = e.clipboardData && e.clipboardData.getData("Text");
     if (pasted) {
       e.preventDefault();
-      if (!cm.isReadOnly() && !cm.options.disableInput)
+      if (!cm.isReadOnly() && !cm.options.disableInput && cm.hasFocus())
         { runInOp(cm, function () { return applyTextInput(cm, pasted, 0, null, "paste"); }); }
       return true
     }
@@ -8811,8 +8976,8 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   }
 
   function disableBrowserMagic(field, spellcheck, autocorrect, autocapitalize) {
-    field.setAttribute("autocorrect", autocorrect ? "" : "off");
-    field.setAttribute("autocapitalize", autocapitalize ? "" : "off");
+    field.setAttribute("autocorrect", autocorrect ? "on" : "off");
+    field.setAttribute("autocapitalize", autocapitalize ? "on" : "off");
     field.setAttribute("spellcheck", !!spellcheck);
   }
 
@@ -8827,7 +8992,6 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     else { te.setAttribute("wrap", "off"); }
     // If border: 0; -- iOS fails to open keyboard (issue #1287)
     if (ios) { te.style.border = "1px solid black"; }
-    disableBrowserMagic(te);
     return div
   }
 
@@ -8846,7 +9010,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
 
     CodeMirror.prototype = {
       constructor: CodeMirror,
-      focus: function(){window.focus(); this.display.input.focus();},
+      focus: function(){win(this).focus(); this.display.input.focus();},
 
       setOption: function(option, value) {
         var options = this.options, old = options[option];
@@ -9170,7 +9334,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
 
         signal(this, "overwriteToggle", this, this.state.overwrite);
       },
-      hasFocus: function() { return this.display.input.getField() == activeElt() },
+      hasFocus: function() { return this.display.input.getField() == activeElt(root(this)) },
       isReadOnly: function() { return !!(this.options.readOnly || this.doc.cantEdit) },
 
       scrollTo: methodOp(function (x, y) { scrollToCoords(this, x, y); }),
@@ -9351,7 +9515,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   function findPosV(cm, pos, dir, unit) {
     var doc = cm.doc, x = pos.left, y;
     if (unit == "page") {
-      var pageSize = Math.min(cm.display.wrapper.clientHeight, window.innerHeight || document.documentElement.clientHeight);
+      var pageSize = Math.min(cm.display.wrapper.clientHeight, win(cm).innerHeight || doc(cm).documentElement.clientHeight);
       var moveAmount = Math.max(pageSize - .5 * textHeight(cm.display), 3);
       y = (dir > 0 ? pos.bottom : pos.top) + dir * moveAmount;
 
@@ -9449,9 +9613,10 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
       }
       // Old-fashioned briefly-focus-a-textarea hack
       var kludge = hiddenTextarea(), te = kludge.firstChild;
+      disableBrowserMagic(te);
       cm.display.lineSpace.insertBefore(kludge, cm.display.lineSpace.firstChild);
       te.value = lastCopied.text.join("\n");
-      var hadFocus = activeElt();
+      var hadFocus = activeElt(rootNode(div));
       selectInput(te);
       setTimeout(function () {
         cm.display.lineSpace.removeChild(kludge);
@@ -9474,7 +9639,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
 
   ContentEditableInput.prototype.prepareSelection = function () {
     var result = prepareSelection(this.cm, false);
-    result.focus = activeElt() == this.div;
+    result.focus = activeElt(rootNode(this.div)) == this.div;
     return result
   };
 
@@ -9570,7 +9735,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
 
   ContentEditableInput.prototype.focus = function () {
     if (this.cm.options.readOnly != "nocursor") {
-      if (!this.selectionInEditor() || activeElt() != this.div)
+      if (!this.selectionInEditor() || activeElt(rootNode(this.div)) != this.div)
         { this.showSelection(this.prepareSelection(), true); }
       this.div.focus();
     }
@@ -9922,6 +10087,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     // Used to work around IE issue with selection being forgotten when focus moves away from textarea
     this.hasSelection = false;
     this.composing = null;
+    this.resetting = false;
   };
 
   TextareaInput.prototype.init = function (display) {
@@ -10012,6 +10178,8 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     // The semihidden textarea that is focused when the editor is
     // focused, and receives input.
     this.textarea = this.wrapper.firstChild;
+    var opts = this.cm.options;
+    disableBrowserMagic(this.textarea, opts.spellcheck, opts.autocorrect, opts.autocapitalize);
   };
 
   TextareaInput.prototype.screenReaderLabelChanged = function (label) {
@@ -10054,8 +10222,9 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   // Reset the input to correspond to the selection (or to be empty,
   // when not typing and nothing is selected)
   TextareaInput.prototype.reset = function (typing) {
-    if (this.contextMenuPending || this.composing) { return }
+    if (this.contextMenuPending || this.composing && typing) { return }
     var cm = this.cm;
+    this.resetting = true;
     if (cm.somethingSelected()) {
       this.prevInput = "";
       var content = cm.getSelection();
@@ -10066,6 +10235,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
       this.prevInput = this.textarea.value = "";
       if (ie && ie_version >= 9) { this.hasSelection = null; }
     }
+    this.resetting = false;
   };
 
   TextareaInput.prototype.getField = function () { return this.textarea };
@@ -10073,7 +10243,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
   TextareaInput.prototype.supportsTouch = function () { return false };
 
   TextareaInput.prototype.focus = function () {
-    if (this.cm.options.readOnly != "nocursor" && (!mobile || activeElt() != this.textarea)) {
+    if (this.cm.options.readOnly != "nocursor" && (!mobile || activeElt(rootNode(this.textarea)) != this.textarea)) {
       try { this.textarea.focus(); }
       catch (e) {} // IE8 will throw if the textarea is display: none or not in DOM
     }
@@ -10127,7 +10297,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     // possible when it is clear that nothing happened. hasSelection
     // will be the case when there is a lot of text in the textarea,
     // in which case reading its value would be expensive.
-    if (this.contextMenuPending || !cm.state.focused ||
+    if (this.contextMenuPending || this.resetting || !cm.state.focused ||
         (hasSelection(input) && !prevInput && !this.composing) ||
         cm.isReadOnly() || cm.options.disableInput || cm.state.keySeq)
       { return false }
@@ -10196,9 +10366,9 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     input.wrapper.style.cssText = "position: static";
     te.style.cssText = "position: absolute; width: 30px; height: 30px;\n      top: " + (e.clientY - wrapperBox.top - 5) + "px; left: " + (e.clientX - wrapperBox.left - 5) + "px;\n      z-index: 1000; background: " + (ie ? "rgba(255, 255, 255, .05)" : "transparent") + ";\n      outline: none; border-width: 0; outline: none; overflow: hidden; opacity: .05; filter: alpha(opacity=5);";
     var oldScrollY;
-    if (webkit) { oldScrollY = window.scrollY; } // Work around Chrome issue (#2712)
+    if (webkit) { oldScrollY = te.ownerDocument.defaultView.scrollY; } // Work around Chrome issue (#2712)
     display.input.focus();
-    if (webkit) { window.scrollTo(null, oldScrollY); }
+    if (webkit) { te.ownerDocument.defaultView.scrollTo(null, oldScrollY); }
     display.input.reset();
     // Adds "Select all" to context menu in FF
     if (!cm.somethingSelected()) { te.value = input.prevInput = " "; }
@@ -10280,7 +10450,7 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
     // Set autofocus to true if this textarea is focused, or if it has
     // autofocus and no other element is focused.
     if (options.autofocus == null) {
-      var hasFocus = activeElt();
+      var hasFocus = activeElt(rootNode(textarea));
       options.autofocus = hasFocus == textarea ||
         textarea.getAttribute("autofocus") != null && hasFocus == document.body;
     }
@@ -10414,10 +10584,14 @@ CodeMirror.defineMIME('text/x-solidity', 'solidity')
 
   addLegacyProps(CodeMirror);
 
-  CodeMirror.version = "5.65.0";
+  CodeMirror.version = "5.65.21";
 
   return CodeMirror;
 
 })));
 
-},{}]},{},[1]);
+},{}],3:[function(require,module,exports){
+window.CodeMirror = require("codemirror");
+require("../index");
+
+},{"../index":1,"codemirror":2}]},{},[3]);
