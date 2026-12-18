@@ -581,7 +581,7 @@
 178	keyword	if
 178	-	(
 178	variable	returndata
-178	number	.
+178	-	.
 178	variable	length
 178	operator	>
 178	number	0

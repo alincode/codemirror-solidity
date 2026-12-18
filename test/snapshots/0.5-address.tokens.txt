@@ -156,7 +156,7 @@
 69	operator	=
 69	variable	recipient
 69	addressFunction	.call
-69	number	.
+69	-	.
 69	variable	value
 69	-	(
 69	variable	amount

@@ -19,9 +19,9 @@ function tokens(source) {
 }
 
 test('a method that starts with an address member name is not split', () => {
-  assert.deepEqual(tokens('token.balanceOf(a)').slice(0, 3), ['token:variable', '.:number', 'balanceOf:variable'])
-  assert.deepEqual(tokens('token.transferFrom(a)').slice(0, 3), ['token:variable', '.:number', 'transferFrom:variable'])
-  assert.deepEqual(tokens('x.callcode(a)').slice(0, 3), ['x:variable', '.:number', 'callcode:variable'])
+  assert.deepEqual(tokens('token.balanceOf(a)').slice(0, 3), ['token:variable', '.:-', 'balanceOf:variable'])
+  assert.deepEqual(tokens('token.transferFrom(a)').slice(0, 3), ['token:variable', '.:-', 'transferFrom:variable'])
+  assert.deepEqual(tokens('x.callcode(a)').slice(0, 3), ['x:variable', '.:-', 'callcode:variable'])
 })
 
 test('address members are still highlighted', () => {
@@ -31,8 +31,8 @@ test('address members are still highlighted', () => {
 })
 
 test('a name that starts with a global member name is not highlighted as that member', () => {
-  assert.deepEqual(tokens('msg.senderX'), ['msg:variable', '.:number', 'senderX:variable'])
-  assert.deepEqual(tokens('abi.encodeAll(f)').slice(0, 3), ['abi:variable', '.:number', 'encodeAll:variable'])
+  assert.deepEqual(tokens('msg.senderX'), ['msg:variable', '.:-', 'senderX:variable'])
+  assert.deepEqual(tokens('abi.encodeAll(f)').slice(0, 3), ['abi:variable', '.:-', 'encodeAll:variable'])
 })
 
 test('global members are still highlighted', () => {

@@ -200,7 +200,7 @@
 94	variable	weiRaised
 94	operator	=
 94	variable	weiRaised
-94	number	.
+94	-	.
 94	variable	add
 94	-	(
 94	variable	weiAmount
@@ -319,7 +319,7 @@
 155	keyword	internal
 156	-	{
 157	variable	token
-157	number	.
+157	-	.
 157	variable	safeTransfer
 157	-	(
 157	variable	_beneficiary
@@ -390,7 +390,7 @@
 195	-	{
 196	keyword	return
 196	variable	_weiAmount
-196	number	.
+196	-	.
 196	variable	mul
 196	-	(
 196	variable	rate
