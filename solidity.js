@@ -242,7 +242,6 @@ CodeMirror.defineMode('solidity', function (config) {
   let isNegativeChar = /[-]/
 
   let curPunc
-  let curComment
 
   function tokenBase(stream, state) {
     let ch = stream.next()
@@ -270,11 +269,6 @@ CodeMirror.defineMode('solidity', function (config) {
 
     if (ch == '/') {
       if (stream.eat('*')) {
-        // `/**` starts a NatSpec comment, but `/**/` and `/***` do not (solc scanner).
-        if (stream.match(/^\*(?![*\/])/)) {
-          state.tokenize = tokenDocComment
-          return tokenDocComment(stream, state)
-        }
         state.tokenize = tokenComment
         return tokenComment(stream, state)
       }
@@ -463,26 +457,6 @@ CodeMirror.defineMode('solidity', function (config) {
       maybeEnd = ch == '*'
     }
     return 'comment'
-  }
-
-  // The inside of a /** ... */ NatSpec comment: tags such as @notice get the
-  // docReserve style, the rest the doc style (like a /// comment).
-  function tokenDocComment(stream, state) {
-    curComment = true
-    if (stream.match(/^@\w+/) && natSpecTags.includes(stream.current().substr(1))) return 'docReserve'
-    let maybeEnd = false,
-      ch
-    while ((ch = stream.peek()) != null) {
-      if (ch == '/' && maybeEnd) {
-        stream.next()
-        state.tokenize = tokenBase
-        break
-      }
-      if (ch == '@' && stream.pos > stream.start) break
-      maybeEnd = ch == '*'
-      stream.next()
-    }
-    return 'doc'
   }
 
   // Words that are keywords only in one place and ordinary names elsewhere
@@ -686,10 +660,9 @@ CodeMirror.defineMode('solidity', function (config) {
       }
       if (stream.eatSpace()) return null
       curPunc = null
-      curComment = false
       let style = (state.tokenize || tokenBase)(stream, state)
 
-      if (style == 'comment' || curComment) return style
+      if (style == 'comment') return style
       if (ctx.align == null) ctx.align = true
 
       if (curPunc == '{') {
