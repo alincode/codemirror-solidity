@@ -25,7 +25,9 @@ function tokenizeLine(mode, state, line) {
 }
 
 const declaration = 'contract Wallet {}'
-const usage = 'function pay(Wallet w) public {}'
+// An unnamed parameter: with a name after it (`Wallet w`), `Wallet` is
+// recognized as a type without the contract list.
+const usage = 'function pay(Wallet) public {}'
 
 test('a contract name from an earlier document is forgotten', () => {
   const mode = CodeMirror.getMode({ indentUnit: 4 }, MIME)
