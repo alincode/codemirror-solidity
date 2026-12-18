@@ -6,25 +6,29 @@
 6	keyword	solidity
 6	version	^0.8.0
 6	-	;
-8	comment	/**
-9	comment	* @dev This abstract contract provides a fallback function that delegates all calls to another contract using the EVM
-10	comment	* instruction `delegatecall`. We refer to the second contract as the _implementation_ behind the proxy, and it has to
-11	comment	* be specified by overriding the virtual {_implementation} function.
-12	comment	*
-13	comment	* Additionally, delegation to the implementation can be triggered manually through the {_fallback} function, or to a
-14	comment	* different contract through the {_delegate} function.
-15	comment	*
-16	comment	* The success and return data of the delegated call will be returned back to the caller of the proxy.
-17	comment	*/
+8	doc	/**
+9	doc	* 
+9	docReserve	@dev
+9	doc	This abstract contract provides a fallback function that delegates all calls to another contract using the EVM
+10	doc	* instruction `delegatecall`. We refer to the second contract as the _implementation_ behind the proxy, and it has to
+11	doc	* be specified by overriding the virtual {_implementation} function.
+12	doc	*
+13	doc	* Additionally, delegation to the implementation can be triggered manually through the {_fallback} function, or to a
+14	doc	* different contract through the {_delegate} function.
+15	doc	*
+16	doc	* The success and return data of the delegated call will be returned back to the caller of the proxy.
+17	doc	*/
 18	keyword	abstract
 18	keyword	contract
 18	variable	Proxy
 18	-	{
-19	comment	/**
-20	comment	* @dev Delegates the current call to `implementation`.
-21	comment	*
-22	comment	* This function does not return to its internal call site, it will return directly to the external caller.
-23	comment	*/
+19	doc	/**
+20	doc	* 
+20	docReserve	@dev
+20	doc	Delegates the current call to `implementation`.
+21	doc	*
+22	doc	* This function does not return to its internal call site, it will return directly to the external caller.
+23	doc	*/
 24	keyword	function
 24	functionName	_delegate
 24	-	(
@@ -112,10 +116,12 @@
 45	-	}
 46	-	}
 47	-	}
-49	comment	/**
-50	comment	* @dev This is a virtual function that should be overridden so it returns the address to which the fallback function
-51	comment	* and {_fallback} should delegate.
-52	comment	*/
+49	doc	/**
+50	doc	* 
+50	docReserve	@dev
+50	doc	This is a virtual function that should be overridden so it returns the address to which the fallback function
+51	doc	* and {_fallback} should delegate.
+52	doc	*/
 53	keyword	function
 53	functionName	_implementation
 53	-	(
@@ -128,11 +134,13 @@
 53	keyword	address
 53	-	)
 53	-	;
-55	comment	/**
-56	comment	* @dev Delegates the current call to the address returned by `_implementation()`.
-57	comment	*
-58	comment	* This function does not return to its internal call site, it will return directly to the external caller.
-59	comment	*/
+55	doc	/**
+56	doc	* 
+56	docReserve	@dev
+56	doc	Delegates the current call to the address returned by `_implementation()`.
+57	doc	*
+58	doc	* This function does not return to its internal call site, it will return directly to the external caller.
+59	doc	*/
 60	keyword	function
 60	functionName	_fallback
 60	-	(
@@ -152,10 +160,12 @@
 62	-	)
 62	-	;
 63	-	}
-65	comment	/**
-66	comment	* @dev Fallback function that delegates calls to the address returned by `_implementation()`. Will run if no other
-67	comment	* function in the contract matches the call data.
-68	comment	*/
+65	doc	/**
+66	doc	* 
+66	docReserve	@dev
+66	doc	Fallback function that delegates calls to the address returned by `_implementation()`. Will run if no other
+67	doc	* function in the contract matches the call data.
+68	doc	*/
 69	keyword	fallback
 69	-	(
 69	-	)
@@ -168,10 +178,12 @@
 70	-	)
 70	-	;
 71	-	}
-73	comment	/**
-74	comment	* @dev Fallback function that delegates calls to the address returned by `_implementation()`. Will run if call data
-75	comment	* is empty.
-76	comment	*/
+73	doc	/**
+74	doc	* 
+74	docReserve	@dev
+74	doc	Fallback function that delegates calls to the address returned by `_implementation()`. Will run if call data
+75	doc	* is empty.
+76	doc	*/
 77	keyword	receive
 77	-	(
 77	-	)
@@ -184,12 +196,14 @@
 78	-	)
 78	-	;
 79	-	}
-81	comment	/**
-82	comment	* @dev Hook that is called before falling back to the implementation. Can happen as part of a manual `_fallback`
-83	comment	* call, or as part of the Solidity `fallback` or `receive` functions.
-84	comment	*
-85	comment	* If overridden should call `super._beforeFallback()`.
-86	comment	*/
+81	doc	/**
+82	doc	* 
+82	docReserve	@dev
+82	doc	Hook that is called before falling back to the implementation. Can happen as part of a manual `_fallback`
+83	doc	* call, or as part of the Solidity `fallback` or `receive` functions.
+84	doc	*
+85	doc	* If overridden should call `super._beforeFallback()`.
+86	doc	*/
 87	keyword	function
 87	functionName	_beforeFallback
 87	-	(
