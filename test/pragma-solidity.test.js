@@ -25,3 +25,14 @@ test('solidity used as a name is not a keyword', () => {
   assert.notEqual(styleOf('uint solidity = 1;', 'solidity')[0], 'keyword')
   assert.notEqual(styleOf('contract solidity {}', 'solidity')[0], 'keyword')
 })
+
+test('abicoder and experimental pragmas are highlighted with their values', () => {
+  assert.deepEqual(styleOf('pragma abicoder v2;', 'abicoder'), ['keyword'])
+  assert.deepEqual(styleOf('pragma abicoder v2;', 'v2'), ['version'])
+  assert.deepEqual(styleOf('pragma experimental ABIEncoderV2;', 'experimental'), ['keyword'])
+  assert.deepEqual(styleOf('pragma experimental ABIEncoderV2;', 'ABIEncoderV2'), ['version'])
+})
+
+test('abicoder used as a name is not a keyword', () => {
+  assert.notEqual(styleOf('uint abicoder = 1;', 'abicoder')[0], 'keyword')
+})
