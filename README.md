@@ -10,8 +10,6 @@ A [CodeMirror 5](https://codemirror.net/5/) mode for [Solidity](https://solidity
 * [simple demo](https://alincode.github.io/codemirror-solidity/)
 * [carbon demo](https://carbon.now.sh/kN5PIVd3SAzGLtrfiyyb)
 
-![](demo/demo.png)
-
 ## Supported Solidity versions
 
 The mode highlights the keywords of Solidity 0.9.0, the newest release, and keeps highlighting words that newer versions removed (such as `szabo`, `now`, `throw` and `sha3`), so code written for old compilers looks as it did. Words that are keywords only in one place, such as `error`, `transient`, `global`, `from` and `leave`, are highlighted only there, so they can still be used as names elsewhere.
