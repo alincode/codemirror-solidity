@@ -51,6 +51,14 @@ These have no machine-readable source; versions are from `Changelog.md` and the 
 | `@inheritdoc` | 0.6.12 | |
 | `@custom:...` | 0.8.2 | |
 
+Inside inline assembly only (before `SolidityLexer.g4` existed, so not in the generated table below):
+
+| Word | Added | Removed |
+|---|---|---|
+| `jump`, `jumpi`, `dup1` to `dup16`, `swap1` to `swap16` | | 0.5.0 (no more "loose assembly") |
+| `sha3`, `suicide` | | 0.5.0 (use `keccak256`, `selfdestruct`) |
+| `pc` | | 0.7.0 |
+
 Deprecated but still valid: `block.difficulty` (an alias of `block.prevrandao` since 0.8.18) and `selfdestruct` (warns since 0.8.18).
 
 ## Words in Token.h (generated)

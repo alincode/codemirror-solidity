@@ -231,6 +231,16 @@ CodeMirror.defineMode('solidity', function (config) {
     ).split(' ')
   )
 
+  // Instructions that inline assembly no longer accepts: jumps and stack
+  // instructions ("loose assembly", removed in 0.5.0) and pc (removed in
+  // 0.7.0). Kept so that code written for old versions highlights as before.
+  // sha3 and suicide are in keywordsRemoved.
+  let yulBuiltinsRemoved = new Set(['jump', 'jumpi', 'pc'])
+  for (let i = 1; i <= 16; i++) {
+    yulBuiltinsRemoved.add(`dup${i}`)
+    yulBuiltinsRemoved.add(`swap${i}`)
+  }
+
   let natSpecTags = ['title', 'author', 'notice', 'dev', 'param', 'return', 'inheritdoc', 'custom']
 
   // let functionStructureStage = [{
@@ -410,7 +420,7 @@ CodeMirror.defineMode('solidity', function (config) {
     )
       return 'abi'
 
-    if (yulBuiltins.has(cur) && inAssembly(state)) return 'builtin'
+    if ((yulBuiltins.has(cur) || yulBuiltinsRemoved.has(cur)) && inAssembly(state)) return 'builtin'
 
     let style = updateHexLiterals(cur, stream)
     if (style != null) return style
