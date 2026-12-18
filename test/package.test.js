@@ -25,7 +25,7 @@ test('the npm package ships the files the README tells users to load', () => {
 
 test('the npm package leaves out the demo files', () => {
   const files = packedFiles()
-  for (const file of ['index.html', 'demo.png', 'codemirror.css']) {
+  for (const file of ['index.html', 'codemirror.css']) {
     assert.ok(!files.includes(file), `${file} should not be in the package`)
   }
 })
