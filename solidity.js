@@ -8563,7 +8563,10 @@
 			}
 			addKeywordCategory("directive", "pragma solidity abicoder experimental import as from using global");
 			addKeywordCategory("declaration", "contract interface library abstract is function modifier constructor receive fallback event error struct enum returns layout at");
-			addKeywordCategory("specifier", "public private internal external pure view payable constant immutable virtual override anonymous indexed storage memory calldata transient");
+			addKeywordCategory("visibility", "public private internal external");
+			addKeywordCategory("stateMutability", "pure view payable");
+			addKeywordCategory("dataLocation", "memory storage calldata transient");
+			addKeywordCategory("specifier", "constant immutable virtual override anonymous indexed");
 			addKeywordCategory("typeName", "address bool string byte mapping");
 			addKeywordCategory("control", "if else while do for break continue return try catch switch case default emit unchecked assembly leave");
 			function keywordStyle(word, state) {

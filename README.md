@@ -77,15 +77,18 @@ The `demo/index.html` file in this project is a simple example of the script tag
 
 Every keyword has the `cm-keyword` class, so a theme that colors keywords keeps working. Most keywords also get a second class that says what kind of keyword they are, so a theme can color each kind differently:
 
-| Class            | Keywords (examples)                                                                                                                                                  |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `cm-directive`   | `pragma`, `import`, `as`, `from`, `using`, `global`, and `for` in `using ... for`                                                                                    |
-| `cm-declaration` | `contract`, `interface`, `library`, `abstract`, `is`, `function`, `modifier`, `constructor`, `event`, `error`, `struct`, `enum`, `returns`                           |
-| `cm-specifier`   | `public`, `private`, `internal`, `external`, `pure`, `view`, `payable`, `constant`, `immutable`, `virtual`, `override`, `memory`, `storage`, `calldata`, `transient` |
-| `cm-typeName`    | `address`, `bool`, `string`, `mapping`, `uint256` and the other `int`, `uint`, `bytes` and `fixed` types                                                             |
-| `cm-control`     | `if`, `else`, `for`, `while`, `do`, `break`, `continue`, `return`, `try`, `catch`, `emit`, `unchecked`, `assembly`                                                   |
+| Class                | Keywords (examples)                                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `cm-directive`       | `pragma`, `import`, `as`, `from`, `using`, `global`, and `for` in `using ... for`                                                          |
+| `cm-declaration`     | `contract`, `interface`, `library`, `abstract`, `is`, `function`, `modifier`, `constructor`, `event`, `error`, `struct`, `enum`, `returns` |
+| `cm-visibility`      | `public`, `private`, `internal`, `external`                                                                                                |
+| `cm-stateMutability` | `pure`, `view`, `payable`                                                                                                                  |
+| `cm-dataLocation`    | `memory`, `storage`, `calldata`, `transient`                                                                                               |
+| `cm-specifier`       | `constant`, `immutable`, `virtual`, `override`, `anonymous`, `indexed`                                                                     |
+| `cm-typeName`        | `address`, `bool`, `string`, `mapping`, `uint256` and the other `int`, `uint`, `bytes` and `fixed` types                                   |
+| `cm-control`         | `if`, `else`, `for`, `while`, `do`, `break`, `continue`, `return`, `try`, `catch`, `emit`, `unchecked`, `assembly`                         |
 
-The kinds follow the [Solidity grammar](https://docs.soliditylang.org/en/latest/grammar.html): directives are `pragmaDirective`, `importDirective` and `usingDirective`; specifiers are `visibility`, `stateMutability`, `dataLocation` and the other words that modify a definition.
+The kinds follow the [Solidity grammar](https://docs.soliditylang.org/en/latest/grammar.html): directives are `pragmaDirective`, `importDirective` and `usingDirective`; `visibility`, `stateMutability` and `dataLocation` are grammar rules of the same names; `specifier` holds the other words that modify a definition.
 
 ```css
 .cm-s-solidity span.cm-keyword.cm-typeName {

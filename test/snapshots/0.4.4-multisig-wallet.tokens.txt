@@ -87,7 +87,7 @@
 40	variable-2	msg.data
 40	-	)
 40	-	)
-40	keyword specifier	external
+40	keyword visibility	external
 40	-	{
 41	contractRelated	suicide
 41	-	(
@@ -99,7 +99,7 @@
 45	keyword declaration	function
 45	-	(
 45	-	)
-45	keyword specifier	payable
+45	keyword stateMutability	payable
 45	-	{
 46	comment	// just being sent some cash?
 47	keyword control	if
@@ -132,7 +132,7 @@
 55	keyword typeName	bytes
 55	parameterValue	_data
 55	-	)
-55	keyword specifier	external
+55	keyword visibility	external
 55	variable	onlyOwner
 55	keyword declaration	returns
 55	-	(
@@ -359,7 +359,7 @@
 91	functionName	clearPending
 91	-	(
 91	-	)
-91	keyword specifier	internal
+91	keyword visibility	internal
 91	-	{
 92	keyword typeName	uint
 92	variable	length

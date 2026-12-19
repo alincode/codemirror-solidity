@@ -35,7 +35,7 @@
 24	keyword typeName	address
 24	parameterValue	implementation
 24	-	)
-24	keyword specifier	internal
+24	keyword visibility	internal
 24	keyword specifier	virtual
 24	-	{
 25	keyword control	assembly
@@ -126,8 +126,8 @@
 53	functionName	_implementation
 53	-	(
 53	-	)
-53	keyword specifier	internal
-53	keyword specifier	view
+53	keyword visibility	internal
+53	keyword stateMutability	view
 53	keyword specifier	virtual
 53	keyword declaration	returns
 53	-	(
@@ -145,7 +145,7 @@
 60	functionName	_fallback
 60	-	(
 60	-	)
-60	keyword specifier	internal
+60	keyword visibility	internal
 60	keyword specifier	virtual
 60	-	{
 61	variable	_beforeFallback
@@ -169,8 +169,8 @@
 69	keyword declaration	fallback
 69	-	(
 69	-	)
-69	keyword specifier	external
-69	keyword specifier	payable
+69	keyword visibility	external
+69	keyword stateMutability	payable
 69	keyword specifier	virtual
 69	-	{
 70	variable	_fallback
@@ -187,8 +187,8 @@
 77	keyword declaration	receive
 77	-	(
 77	-	)
-77	keyword specifier	external
-77	keyword specifier	payable
+77	keyword visibility	external
+77	keyword stateMutability	payable
 77	keyword specifier	virtual
 77	-	{
 78	variable	_fallback
@@ -208,7 +208,7 @@
 87	functionName	_beforeFallback
 87	-	(
 87	-	)
-87	keyword specifier	internal
+87	keyword visibility	internal
 87	keyword specifier	virtual
 87	-	{
 87	-	}

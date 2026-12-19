@@ -37,7 +37,7 @@
 20	-	;
 22	comment	// keccak256(abi.encode(uint256(keccak256("openzeppelin.storage.ReentrancyGuard")) - 1)) & ~bytes32(uint256(0xff))
 23	keyword typeName	bytes32
-23	keyword specifier	private
+23	keyword visibility	private
 23	keyword specifier	constant
 23	variable	REENTRANCY_GUARD_STORAGE
 23	operator	=
@@ -104,8 +104,8 @@
 57	functionName	_nonReentrantBeforeView
 57	-	(
 57	-	)
-57	keyword specifier	private
-57	keyword specifier	view
+57	keyword visibility	private
+57	keyword stateMutability	view
 57	-	{
 58	keyword control	if
 58	-	(
@@ -125,7 +125,7 @@
 63	functionName	_nonReentrantBefore
 63	-	(
 63	-	)
-63	keyword specifier	private
+63	keyword visibility	private
 63	-	{
 64	comment	// On the first call to nonReentrant, REENTRANCY_GUARD_STORAGE.asBoolean().tload() will be false
 65	variable	_nonReentrantBeforeView
@@ -151,7 +151,7 @@
 71	functionName	_nonReentrantAfter
 71	-	(
 71	-	)
-71	keyword specifier	private
+71	keyword visibility	private
 71	-	{
 72	variable	_reentrancyGuardStorageSlot
 72	-	(
@@ -177,8 +177,8 @@
 79	functionName	_reentrancyGuardEntered
 79	-	(
 79	-	)
-79	keyword specifier	internal
-79	keyword specifier	view
+79	keyword visibility	internal
+79	keyword stateMutability	view
 79	keyword declaration	returns
 79	-	(
 79	keyword typeName	bool
@@ -202,8 +202,8 @@
 83	functionName	_reentrancyGuardStorageSlot
 83	-	(
 83	-	)
-83	keyword specifier	internal
-83	keyword specifier	pure
+83	keyword visibility	internal
+83	keyword stateMutability	pure
 83	keyword specifier	virtual
 83	keyword declaration	returns
 83	-	(

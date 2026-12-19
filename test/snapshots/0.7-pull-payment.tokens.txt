@@ -33,7 +33,7 @@
 27	variable	PullPayment
 27	-	{
 28	variable	Escrow
-28	keyword specifier	private
+28	keyword visibility	private
 28	variable	_escrow
 28	-	;
 30	keyword declaration	constructor
@@ -70,10 +70,10 @@
 48	functionName	withdrawPayments
 48	-	(
 48	keyword typeName	address
-48	keyword specifier	payable
+48	keyword stateMutability	payable
 48	parameterValue	payee
 48	-	)
-48	keyword specifier	public
+48	keyword visibility	public
 48	keyword specifier	virtual
 48	-	{
 49	variable	_escrow
@@ -98,8 +98,8 @@
 56	keyword typeName	address
 56	parameterValue	dest
 56	-	)
-56	keyword specifier	public
-56	keyword specifier	view
+56	keyword visibility	public
+56	keyword stateMutability	view
 56	keyword declaration	returns
 56	-	(
 56	keyword typeName	uint256
@@ -137,7 +137,7 @@
 68	keyword typeName	uint256
 68	parameterValue	amount
 68	-	)
-68	keyword specifier	internal
+68	keyword visibility	internal
 68	keyword specifier	virtual
 68	-	{
 69	variable	_escrow

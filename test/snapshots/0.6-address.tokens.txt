@@ -38,8 +38,8 @@
 28	keyword typeName	address
 28	parameterValue	account
 28	-	)
-28	keyword specifier	internal
-28	keyword specifier	view
+28	keyword visibility	internal
+28	keyword stateMutability	view
 28	keyword declaration	returns
 28	-	(
 28	keyword typeName	bool
@@ -90,13 +90,13 @@
 55	functionName	sendValue
 55	-	(
 55	keyword typeName	address
-55	keyword specifier	payable
+55	keyword stateMutability	payable
 55	parameterValue	recipient
 55	-	,
 55	keyword typeName	uint256
 55	parameterValue	amount
 55	-	)
-55	keyword specifier	internal
+55	keyword visibility	internal
 55	-	{
 56	errorHandling	require
 56	-	(
@@ -164,14 +164,14 @@
 81	parameterValue	target
 81	-	,
 81	keyword typeName	bytes
-81	keyword specifier	memory
+81	keyword dataLocation	memory
 81	parameterValue	data
 81	-	)
-81	keyword specifier	internal
+81	keyword visibility	internal
 81	keyword declaration	returns
 81	-	(
 81	keyword typeName	bytes
-81	keyword specifier	memory
+81	keyword dataLocation	memory
 81	-	)
 81	-	{
 82	keyword control	return
@@ -200,18 +200,18 @@
 91	parameterValue	target
 91	-	,
 91	keyword typeName	bytes
-91	keyword specifier	memory
+91	keyword dataLocation	memory
 91	parameterValue	data
 91	-	,
 91	keyword typeName	string
-91	keyword specifier	memory
+91	keyword dataLocation	memory
 91	parameterValue	errorMessage
 91	-	)
-91	keyword specifier	internal
+91	keyword visibility	internal
 91	keyword declaration	returns
 91	-	(
 91	keyword typeName	bytes
-91	keyword specifier	memory
+91	keyword dataLocation	memory
 91	-	)
 91	-	{
 92	keyword control	return
@@ -247,17 +247,17 @@
 106	parameterValue	target
 106	-	,
 106	keyword typeName	bytes
-106	keyword specifier	memory
+106	keyword dataLocation	memory
 106	parameterValue	data
 106	-	,
 106	keyword typeName	uint256
 106	parameterValue	value
 106	-	)
-106	keyword specifier	internal
+106	keyword visibility	internal
 106	keyword declaration	returns
 106	-	(
 106	keyword typeName	bytes
-106	keyword specifier	memory
+106	keyword dataLocation	memory
 106	-	)
 106	-	{
 107	keyword control	return
@@ -288,21 +288,21 @@
 116	parameterValue	target
 116	-	,
 116	keyword typeName	bytes
-116	keyword specifier	memory
+116	keyword dataLocation	memory
 116	parameterValue	data
 116	-	,
 116	keyword typeName	uint256
 116	parameterValue	value
 116	-	,
 116	keyword typeName	string
-116	keyword specifier	memory
+116	keyword dataLocation	memory
 116	parameterValue	errorMessage
 116	-	)
-116	keyword specifier	internal
+116	keyword visibility	internal
 116	keyword declaration	returns
 116	-	(
 116	keyword typeName	bytes
-116	keyword specifier	memory
+116	keyword dataLocation	memory
 116	-	)
 116	-	{
 117	errorHandling	require
@@ -334,7 +334,7 @@
 121	variable	success
 121	-	,
 121	keyword typeName	bytes
-121	keyword specifier	memory
+121	keyword dataLocation	memory
 121	variable	returndata
 121	-	)
 121	operator	=
@@ -375,15 +375,15 @@
 131	parameterValue	target
 131	-	,
 131	keyword typeName	bytes
-131	keyword specifier	memory
+131	keyword dataLocation	memory
 131	parameterValue	data
 131	-	)
-131	keyword specifier	internal
-131	keyword specifier	view
+131	keyword visibility	internal
+131	keyword stateMutability	view
 131	keyword declaration	returns
 131	-	(
 131	keyword typeName	bytes
-131	keyword specifier	memory
+131	keyword dataLocation	memory
 131	-	)
 131	-	{
 132	keyword control	return
@@ -412,19 +412,19 @@
 141	parameterValue	target
 141	-	,
 141	keyword typeName	bytes
-141	keyword specifier	memory
+141	keyword dataLocation	memory
 141	parameterValue	data
 141	-	,
 141	keyword typeName	string
-141	keyword specifier	memory
+141	keyword dataLocation	memory
 141	parameterValue	errorMessage
 141	-	)
-141	keyword specifier	internal
-141	keyword specifier	view
+141	keyword visibility	internal
+141	keyword stateMutability	view
 141	keyword declaration	returns
 141	-	(
 141	keyword typeName	bytes
-141	keyword specifier	memory
+141	keyword dataLocation	memory
 141	-	)
 141	-	{
 142	errorHandling	require
@@ -443,7 +443,7 @@
 145	variable	success
 145	-	,
 145	keyword typeName	bytes
-145	keyword specifier	memory
+145	keyword dataLocation	memory
 145	variable	returndata
 145	-	)
 145	operator	=
@@ -479,14 +479,14 @@
 155	parameterValue	target
 155	-	,
 155	keyword typeName	bytes
-155	keyword specifier	memory
+155	keyword dataLocation	memory
 155	parameterValue	data
 155	-	)
-155	keyword specifier	internal
+155	keyword visibility	internal
 155	keyword declaration	returns
 155	-	(
 155	keyword typeName	bytes
-155	keyword specifier	memory
+155	keyword dataLocation	memory
 155	-	)
 155	-	{
 156	keyword control	return
@@ -515,18 +515,18 @@
 165	parameterValue	target
 165	-	,
 165	keyword typeName	bytes
-165	keyword specifier	memory
+165	keyword dataLocation	memory
 165	parameterValue	data
 165	-	,
 165	keyword typeName	string
-165	keyword specifier	memory
+165	keyword dataLocation	memory
 165	parameterValue	errorMessage
 165	-	)
-165	keyword specifier	internal
+165	keyword visibility	internal
 165	keyword declaration	returns
 165	-	(
 165	keyword typeName	bytes
-165	keyword specifier	memory
+165	keyword dataLocation	memory
 165	-	)
 165	-	{
 166	errorHandling	require
@@ -545,7 +545,7 @@
 169	variable	success
 169	-	,
 169	keyword typeName	bytes
-169	keyword specifier	memory
+169	keyword dataLocation	memory
 169	variable	returndata
 169	-	)
 169	operator	=
@@ -573,19 +573,19 @@
 173	parameterValue	success
 173	-	,
 173	keyword typeName	bytes
-173	keyword specifier	memory
+173	keyword dataLocation	memory
 173	parameterValue	returndata
 173	-	,
 173	keyword typeName	string
-173	keyword specifier	memory
+173	keyword dataLocation	memory
 173	parameterValue	errorMessage
 173	-	)
-173	keyword specifier	private
-173	keyword specifier	pure
+173	keyword visibility	private
+173	keyword stateMutability	pure
 173	keyword declaration	returns
 173	-	(
 173	keyword typeName	bytes
-173	keyword specifier	memory
+173	keyword dataLocation	memory
 173	-	)
 173	-	{
 174	keyword control	if

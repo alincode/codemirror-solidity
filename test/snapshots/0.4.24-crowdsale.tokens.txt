@@ -44,12 +44,12 @@
 24	-	;
 26	comment	// The token being sold
 27	variable	ERC20
-27	keyword specifier	public
+27	keyword visibility	public
 27	variable	token
 27	-	;
 29	comment	// Address where funds are collected
 30	keyword typeName	address
-30	keyword specifier	public
+30	keyword visibility	public
 30	variable	wallet
 30	-	;
 32	comment	// How many token units a buyer gets per wei.
@@ -57,12 +57,12 @@
 34	comment	// So, if you are using a rate of 1 with a DetailedERC20 token with 3 decimals called TOK
 35	comment	// 1 wei will give you 1 unit, or 0.001 TOK.
 36	keyword typeName	uint256
-36	keyword specifier	public
+36	keyword visibility	public
 36	variable	rate
 36	-	;
 38	comment	// Amount of wei raised
 39	keyword typeName	uint256
-39	keyword specifier	public
+39	keyword visibility	public
 39	variable	weiRaised
 39	-	;
 41	doc	/**
@@ -120,7 +120,7 @@
 60	variable	ERC20
 60	variable	_token
 60	-	)
-60	keyword specifier	public
+60	keyword visibility	public
 60	-	{
 61	errorHandling	require
 61	-	(
@@ -173,8 +173,8 @@
 77	keyword declaration	function
 77	-	(
 77	-	)
-77	keyword specifier	external
-77	keyword specifier	payable
+77	keyword visibility	external
+77	keyword stateMutability	payable
 77	-	{
 78	functionName	buyTokens
 78	-	(
@@ -196,8 +196,8 @@
 85	keyword typeName	address
 85	parameterValue	_beneficiary
 85	-	)
-85	keyword specifier	public
-85	keyword specifier	payable
+85	keyword visibility	public
+85	keyword stateMutability	payable
 85	-	{
 87	keyword typeName	uint256
 87	variable	weiAmount
@@ -294,7 +294,7 @@
 124	keyword typeName	uint256
 124	parameterValue	_weiAmount
 125	-	)
-126	keyword specifier	internal
+126	keyword visibility	internal
 127	-	{
 128	errorHandling	require
 128	-	(
@@ -334,7 +334,7 @@
 139	keyword typeName	uint256
 139	parameterValue	_weiAmount
 140	-	)
-141	keyword specifier	internal
+141	keyword visibility	internal
 142	-	{
 143	comment	// optional override
 144	-	}
@@ -358,7 +358,7 @@
 153	keyword typeName	uint256
 153	parameterValue	_tokenAmount
 154	-	)
-155	keyword specifier	internal
+155	keyword visibility	internal
 156	-	{
 157	variable	token
 157	-	.
@@ -390,7 +390,7 @@
 167	keyword typeName	uint256
 167	parameterValue	_tokenAmount
 168	-	)
-169	keyword specifier	internal
+169	keyword visibility	internal
 170	-	{
 171	variable	_deliverTokens
 171	-	(
@@ -420,7 +420,7 @@
 181	keyword typeName	uint256
 181	parameterValue	_weiAmount
 182	-	)
-183	keyword specifier	internal
+183	keyword visibility	internal
 184	-	{
 185	comment	// optional override
 186	-	}
@@ -441,8 +441,8 @@
 193	keyword typeName	uint256
 193	parameterValue	_weiAmount
 193	-	)
-194	keyword specifier	internal
-194	keyword specifier	view
+194	keyword visibility	internal
+194	keyword stateMutability	view
 194	keyword declaration	returns
 194	-	(
 194	keyword typeName	uint256
@@ -466,7 +466,7 @@
 202	functionName	_forwardFunds
 202	-	(
 202	-	)
-202	keyword specifier	internal
+202	keyword visibility	internal
 202	-	{
 203	variable	wallet
 203	addressFunction	.transfer

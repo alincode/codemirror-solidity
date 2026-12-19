@@ -7,6 +7,7 @@ const standardTags = {
   addressFunction: tags.function(tags.propertyName),
   contractRelated: tags.standard(tags.variableName),
   control: tags.controlKeyword,
+  dataLocation: tags.modifier,
   declaration: tags.definitionKeyword,
   directive: tags.moduleKeyword,
   doc: tags.docComment,
@@ -17,8 +18,10 @@ const standardTags = {
   mathematicalAndCryptographic: tags.standard(tags.variableName),
   parameterValue: tags.local(tags.variableName),
   specifier: tags.modifier,
+  stateMutability: tags.modifier,
   typeName: tags.keyword,
   version: tags.special(tags.string),
+  visibility: tags.modifier,
 }
 
 export const solidityTags = Object.fromEntries(Object.keys(standardTags).map((name) => [name, Tag.define()]))

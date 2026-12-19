@@ -18,7 +18,7 @@
 12	variable	PullPaymentCapable
 12	-	{
 14	keyword typeName	bool
-14	keyword specifier	public
+14	keyword visibility	public
 14	variable	claimed
 14	-	;
 15	keyword typeName	mapping
@@ -27,7 +27,7 @@
 15	operator	=>
 15	keyword typeName	address
 15	-	)
-15	keyword specifier	public
+15	keyword visibility	public
 15	variable	researchers
 15	-	;
 17	keyword declaration	function

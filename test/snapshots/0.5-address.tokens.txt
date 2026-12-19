@@ -37,8 +37,8 @@
 26	keyword typeName	address
 26	parameterValue	account
 26	-	)
-26	keyword specifier	internal
-26	keyword specifier	view
+26	keyword visibility	internal
+26	keyword stateMutability	view
 26	keyword declaration	returns
 26	-	(
 26	keyword typeName	bool
@@ -92,12 +92,12 @@
 43	keyword typeName	address
 43	parameterValue	account
 43	-	)
-43	keyword specifier	internal
-43	keyword specifier	pure
+43	keyword visibility	internal
+43	keyword stateMutability	pure
 43	keyword declaration	returns
 43	-	(
 43	keyword typeName	address
-43	keyword specifier	payable
+43	keyword stateMutability	payable
 43	-	)
 43	-	{
 44	keyword control	return
@@ -134,13 +134,13 @@
 65	functionName	sendValue
 65	-	(
 65	keyword typeName	address
-65	keyword specifier	payable
+65	keyword stateMutability	payable
 65	parameterValue	recipient
 65	-	,
 65	keyword typeName	uint256
 65	parameterValue	amount
 65	-	)
-65	keyword specifier	internal
+65	keyword visibility	internal
 65	-	{
 66	errorHandling	require
 66	-	(
