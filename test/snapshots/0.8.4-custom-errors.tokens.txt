@@ -3,8 +3,8 @@
 3	comment	// Excerpt: first interface (IERC20Errors) only.
 4	comment	// SPDX-License-Identifier: MIT
 5	comment	// OpenZeppelin Contracts (last updated v5.5.0) (interfaces/draft-IERC6093.sol)
-7	keyword	pragma
-7	keyword	solidity
+7	keyword declaration	pragma
+7	keyword declaration	solidity
 7	version	>=0.8.4
 7	-	;
 9	doc	/**
@@ -13,7 +13,7 @@
 10	doc	Standard ERC-20 Errors
 11	doc	* Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC-20 tokens.
 12	doc	*/
-13	keyword	interface
+13	keyword declaration	interface
 13	variable	IERC20Errors
 13	-	{
 14	doc	/**
@@ -30,16 +30,16 @@
 18	docReserve	@param
 18	doc	needed Minimum amount required to perform a transfer.
 19	doc	*/
-20	keyword	error
+20	keyword declaration	error
 20	variable	ERC20InsufficientBalance
 20	-	(
-20	keyword	address
+20	keyword typeName	address
 20	variable	sender
 20	-	,
-20	keyword	uint256
+20	keyword typeName	uint256
 20	variable	balance
 20	-	,
-20	keyword	uint256
+20	keyword typeName	uint256
 20	variable	needed
 20	-	)
 20	-	;
@@ -51,10 +51,10 @@
 24	docReserve	@param
 24	doc	sender Address whose tokens are being transferred.
 25	doc	*/
-26	keyword	error
+26	keyword declaration	error
 26	variable	ERC20InvalidSender
 26	-	(
-26	keyword	address
+26	keyword typeName	address
 26	variable	sender
 26	-	)
 26	-	;
@@ -66,10 +66,10 @@
 30	docReserve	@param
 30	doc	receiver Address to which tokens are being transferred.
 31	doc	*/
-32	keyword	error
+32	keyword declaration	error
 32	variable	ERC20InvalidReceiver
 32	-	(
-32	keyword	address
+32	keyword typeName	address
 32	variable	receiver
 32	-	)
 32	-	;
@@ -87,16 +87,16 @@
 38	docReserve	@param
 38	doc	needed Minimum amount required to perform a transfer.
 39	doc	*/
-40	keyword	error
+40	keyword declaration	error
 40	variable	ERC20InsufficientAllowance
 40	-	(
-40	keyword	address
+40	keyword typeName	address
 40	variable	spender
 40	-	,
-40	keyword	uint256
+40	keyword typeName	uint256
 40	variable	allowance
 40	-	,
-40	keyword	uint256
+40	keyword typeName	uint256
 40	variable	needed
 40	-	)
 40	-	;
@@ -108,10 +108,10 @@
 44	docReserve	@param
 44	doc	approver Address initiating an approval operation.
 45	doc	*/
-46	keyword	error
+46	keyword declaration	error
 46	variable	ERC20InvalidApprover
 46	-	(
-46	keyword	address
+46	keyword typeName	address
 46	variable	approver
 46	-	)
 46	-	;
@@ -123,10 +123,10 @@
 50	docReserve	@param
 50	doc	spender Address that may be allowed to operate on tokens without being their owner.
 51	doc	*/
-52	keyword	error
+52	keyword declaration	error
 52	variable	ERC20InvalidSpender
 52	-	(
-52	keyword	address
+52	keyword typeName	address
 52	variable	spender
 52	-	)
 52	-	;

@@ -40,6 +40,7 @@ function styleNameResolver({ tags, solidityTags }) {
   const customStyles = new Map(Object.entries(solidityTags).map(([name, tag]) => [tag, name]))
   return (styleTags) => {
     const custom = styleTags.find((tag) => customStyles.has(tag))
+    if (custom && styleTags.includes(tags.keyword)) return `keyword ${customStyles.get(custom)}`
     if (custom) return customStyles.get(custom)
     return styleTags.map((tag) => plainStyles.get(tag)).find(Boolean)
   }

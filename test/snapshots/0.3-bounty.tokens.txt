@@ -1,9 +1,9 @@
 1	comment	// Copied from OpenZeppelin Contracts at commit 570d6cb9 (2016-10-05, before Solidity 0.4; MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/570d6cb94024a15fa8fcc1c9d994795ec6ef0819/contracts/Bounty.sol
-3	keyword	import
+3	keyword declaration	import
 3	string	'./PullPaymentCapable.sol'
 3	-	;
-4	keyword	import
+4	keyword declaration	import
 4	string	'./Token.sol'
 4	-	;
 6	comment	/*
@@ -12,40 +12,40 @@
 9	comment	* to be lower than its totalSupply, which would mean that it doesn't 
 10	comment	* have sufficient ether for everyone to withdraw.
 11	comment	*/
-12	keyword	contract
+12	keyword declaration	contract
 12	variable	Bounty
-12	keyword	is
+12	keyword declaration	is
 12	variable	PullPaymentCapable
 12	-	{
-14	keyword	bool
-14	keyword	public
+14	keyword typeName	bool
+14	keyword specifier	public
 14	variable	claimed
 14	-	;
-15	keyword	mapping
+15	keyword typeName	mapping
 15	-	(
-15	keyword	address
+15	keyword typeName	address
 15	operator	=>
-15	keyword	address
+15	keyword typeName	address
 15	-	)
-15	keyword	public
+15	keyword specifier	public
 15	variable	researchers
 15	-	;
-17	keyword	function
+17	keyword declaration	function
 17	-	(
 17	-	)
 17	-	{
-18	keyword	if
+18	keyword control	if
 18	-	(
 18	functionName	claimed
 18	-	)
 18	errorHandling	throw
 18	-	;
 19	-	}
-21	keyword	function
+21	keyword declaration	function
 21	functionName	createTarget
 21	-	(
 21	-	)
-21	keyword	returns
+21	keyword declaration	returns
 21	-	(
 21	parameterValue	Token
 21	-	)
@@ -66,18 +66,18 @@
 23	operator	=
 23	variable-2	msg.sender
 23	-	;
-24	keyword	return
+24	keyword control	return
 24	parameterValue	target
 24	-	;
 25	-	}
-27	keyword	function
+27	keyword declaration	function
 27	functionName	claim
 27	-	(
 27	variable	Token
 27	parameterValue	target
 27	-	)
 27	-	{
-28	keyword	address
+28	keyword typeName	address
 28	parameterValue	researcher
 28	operator	=
 28	parameterValue	researchers
@@ -85,7 +85,7 @@
 28	parameterValue	target
 28	-	]
 28	-	;
-29	keyword	if
+29	keyword control	if
 29	-	(
 29	parameterValue	researcher
 29	operator	==
@@ -94,7 +94,7 @@
 29	errorHandling	throw
 29	-	;
 30	comment	// check Token contract invariants
-31	keyword	if
+31	keyword control	if
 31	-	(
 31	parameterValue	target
 31	-	.

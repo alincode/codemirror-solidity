@@ -1,11 +1,11 @@
 1	comment	// Copied from OpenZeppelin Contracts v3.4.2-solc-0.7 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.4.2-solc-0.7/contracts/payment/PullPayment.sol
 3	comment	// SPDX-License-Identifier: MIT
-5	keyword	pragma
-5	keyword	solidity
+5	keyword declaration	pragma
+5	keyword declaration	solidity
 5	version	^0.7.0
 5	-	;
-7	keyword	import
+7	keyword declaration	import
 7	string	"./escrow/Escrow.sol"
 7	-	;
 9	doc	/**
@@ -28,15 +28,15 @@
 24	doc	* instead of Solidity's `transfer` function. Payees can query their due
 25	doc	* payments with {payments}, and retrieve them with {withdrawPayments}.
 26	doc	*/
-27	keyword	abstract
-27	keyword	contract
+27	keyword declaration	abstract
+27	keyword declaration	contract
 27	variable	PullPayment
 27	-	{
 28	variable	Escrow
-28	keyword	private
+28	keyword specifier	private
 28	variable	_escrow
 28	-	;
-30	keyword	constructor
+30	keyword declaration	constructor
 30	-	(
 30	-	)
 30	-	{
@@ -66,15 +66,15 @@
 46	docReserve	@param
 46	doc	payee Whose payments will be withdrawn.
 47	doc	*/
-48	keyword	function
+48	keyword declaration	function
 48	functionName	withdrawPayments
 48	-	(
-48	keyword	address
-48	keyword	payable
+48	keyword typeName	address
+48	keyword specifier	payable
 48	parameterValue	payee
 48	-	)
-48	keyword	public
-48	keyword	virtual
+48	keyword specifier	public
+48	keyword specifier	virtual
 48	-	{
 49	variable	_escrow
 49	-	.
@@ -92,20 +92,20 @@
 54	docReserve	@param
 54	doc	dest The creditor's address.
 55	doc	*/
-56	keyword	function
+56	keyword declaration	function
 56	functionName	payments
 56	-	(
-56	keyword	address
+56	keyword typeName	address
 56	parameterValue	dest
 56	-	)
-56	keyword	public
-56	keyword	view
-56	keyword	returns
+56	keyword specifier	public
+56	keyword specifier	view
+56	keyword declaration	returns
 56	-	(
-56	keyword	uint256
+56	keyword typeName	uint256
 56	-	)
 56	-	{
-57	keyword	return
+57	keyword control	return
 57	variable	_escrow
 57	-	.
 57	variable	depositsOf
@@ -128,17 +128,17 @@
 66	docReserve	@param
 66	doc	amount The amount to transfer.
 67	doc	*/
-68	keyword	function
+68	keyword declaration	function
 68	functionName	_asyncTransfer
 68	-	(
-68	keyword	address
+68	keyword typeName	address
 68	parameterValue	dest
 68	-	,
-68	keyword	uint256
+68	keyword typeName	uint256
 68	parameterValue	amount
 68	-	)
-68	keyword	internal
-68	keyword	virtual
+68	keyword specifier	internal
+68	keyword specifier	virtual
 68	-	{
 69	variable	_escrow
 69	-	.

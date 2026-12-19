@@ -38,7 +38,7 @@ test('an unknown tag and the next line are handled', () => {
     '///:doc',
     '@foo:doc',
     '1:doc',
-    'uint:keyword',
+    'uint:keyword typeName',
     'a:variable',
     '=:operator',
     '1:number',

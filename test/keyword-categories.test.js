@@ -1,0 +1,46 @@
+'use strict'
+
+const assert = require('node:assert/strict')
+const { test } = require('node:test')
+const { CodeMirror } = require('./helpers/mode')
+
+const MIME = 'text/x-solidity'
+
+function styleOf(source, word) {
+  let found
+  CodeMirror.runMode(source, MIME, (text, style) => {
+    if (found === undefined && text === word) found = style
+  })
+  return found
+}
+
+const cases = [
+  // [source, word, style]
+  ['contract C {}', 'contract', 'keyword declaration'],
+  ['function f() public {}', 'function', 'keyword declaration'],
+  ['function f() public {}', 'public', 'keyword specifier'],
+  ['function f() external view returns (uint) {}', 'view', 'keyword specifier'],
+  ['function f() external view returns (uint) {}', 'returns', 'keyword declaration'],
+  ['function f(string memory s) {}', 'memory', 'keyword specifier'],
+  ['uint256 x;', 'uint256', 'keyword typeName'],
+  ['bytes32 x;', 'bytes32', 'keyword typeName'],
+  ['mapping(address => bool) m;', 'mapping', 'keyword typeName'],
+  ['mapping(address => bool) m;', 'address', 'keyword typeName'],
+  ['if (a) { return; }', 'if', 'keyword control'],
+  ['if (a) { return; }', 'return', 'keyword control'],
+  ['emit E();', 'emit', 'keyword control'],
+  ['assembly { function f() { leave } }', 'leave', 'keyword control'],
+  ['error Unauthorized(address caller);', 'error', 'keyword declaration'],
+  ['uint transient locked;', 'transient', 'keyword specifier'],
+  ['using L for uint global;', 'global', 'keyword specifier'],
+  ['import {A} from "a.sol";', 'from', 'keyword declaration'],
+  ['uint x = 1 days;', 'days', 'keyword'],
+  ['type(C).name', 'type', 'keyword'],
+  ['var x = 1;', 'var', 'keyword'],
+]
+
+for (const [source, word, style] of cases) {
+  test(`${word} in "${source}" is styled ${style}`, () => {
+    assert.equal(styleOf(source, word), style)
+  })
+}

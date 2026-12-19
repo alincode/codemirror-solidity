@@ -33,13 +33,13 @@ const cases = [
 
 for (const [word, keyword, name] of cases) {
   test(`${word} is a keyword in: ${keyword}`, () => {
-    assert.equal(styleOf(keyword, word), 'keyword')
+    assert.match(styleOf(keyword, word), /^keyword\b/)
   })
   test(`${word} is a name in: ${name}`, () => {
-    assert.notEqual(styleOf(name, word), 'keyword')
+    assert.doesNotMatch(styleOf(name, word) ?? '', /\bkeyword\b/)
   })
 }
 
 test('global after a finished using directive is a name', () => {
-  assert.notEqual(styleOf('using L for uint;\nx = global;', 'global'), 'keyword')
+  assert.doesNotMatch(styleOf('using L for uint;\nx = global;', 'global') ?? '', /\bkeyword\b/)
 })

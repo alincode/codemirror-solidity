@@ -2,15 +2,15 @@
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.7.0/contracts/utils/ReentrancyGuardTransient.sol
 3	comment	// SPDX-License-Identifier: MIT
 4	comment	// OpenZeppelin Contracts (last updated v5.5.0) (utils/ReentrancyGuardTransient.sol)
-6	keyword	pragma
-6	keyword	solidity
+6	keyword declaration	pragma
+6	keyword declaration	solidity
 6	version	^0.8.24
 6	-	;
-8	keyword	import
+8	keyword declaration	import
 8	-	{
 8	variable	TransientSlot
 8	-	}
-8	keyword	from
+8	keyword declaration	from
 8	string	"./TransientSlot.sol"
 8	-	;
 10	doc	/**
@@ -26,19 +26,19 @@
 17	docReserve	@custom
 17	doc	:stateless
 18	doc	*/
-19	keyword	abstract
-19	keyword	contract
+19	keyword declaration	abstract
+19	keyword declaration	contract
 19	variable	ReentrancyGuardTransient
 19	-	{
-20	keyword	using
+20	keyword declaration	using
 20	variable	TransientSlot
-20	keyword	for
+20	keyword control	for
 20	operator	*
 20	-	;
 22	comment	// keccak256(abi.encode(uint256(keccak256("openzeppelin.storage.ReentrancyGuard")) - 1)) & ~bytes32(uint256(0xff))
-23	keyword	bytes32
-23	keyword	private
-23	keyword	constant
+23	keyword typeName	bytes32
+23	keyword specifier	private
+23	keyword specifier	constant
 23	variable	REENTRANCY_GUARD_STORAGE
 23	operator	=
 24	number	0x9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00
@@ -48,7 +48,7 @@
 27	docReserve	@dev
 27	doc	Unauthorized reentrant call.
 28	doc	*/
-29	keyword	error
+29	keyword declaration	error
 29	variable	ReentrancyGuardReentrantCall
 29	-	(
 29	-	)
@@ -62,7 +62,7 @@
 35	doc	* by making the `nonReentrant` function external, and making it call a
 36	doc	* `private` function that does the actual work.
 37	doc	*/
-38	keyword	modifier
+38	keyword declaration	modifier
 38	functionName	nonReentrant
 38	-	(
 38	-	)
@@ -88,7 +88,7 @@
 49	doc	* status. Use it only on view functions. For payable or non-payable functions,
 50	doc	* use the standard {nonReentrant} modifier instead.
 51	doc	*/
-52	keyword	modifier
+52	keyword declaration	modifier
 52	functionName	nonReentrantView
 52	-	(
 52	-	)
@@ -100,14 +100,14 @@
 54	variable	_
 54	-	;
 55	-	}
-57	keyword	function
+57	keyword declaration	function
 57	functionName	_nonReentrantBeforeView
 57	-	(
 57	-	)
-57	keyword	private
-57	keyword	view
+57	keyword specifier	private
+57	keyword specifier	view
 57	-	{
-58	keyword	if
+58	keyword control	if
 58	-	(
 58	variable	_reentrancyGuardEntered
 58	-	(
@@ -121,11 +121,11 @@
 59	-	;
 60	-	}
 61	-	}
-63	keyword	function
+63	keyword declaration	function
 63	functionName	_nonReentrantBefore
 63	-	(
 63	-	)
-63	keyword	private
+63	keyword specifier	private
 63	-	{
 64	comment	// On the first call to nonReentrant, REENTRANCY_GUARD_STORAGE.asBoolean().tload() will be false
 65	variable	_nonReentrantBeforeView
@@ -147,11 +147,11 @@
 68	-	)
 68	-	;
 69	-	}
-71	keyword	function
+71	keyword declaration	function
 71	functionName	_nonReentrantAfter
 71	-	(
 71	-	)
-71	keyword	private
+71	keyword specifier	private
 71	-	{
 72	variable	_reentrancyGuardStorageSlot
 72	-	(
@@ -173,18 +173,18 @@
 76	doc	Returns true if the reentrancy guard is currently set to "entered", which indicates there is a
 77	doc	* `nonReentrant` function in the call stack.
 78	doc	*/
-79	keyword	function
+79	keyword declaration	function
 79	functionName	_reentrancyGuardEntered
 79	-	(
 79	-	)
-79	keyword	internal
-79	keyword	view
-79	keyword	returns
+79	keyword specifier	internal
+79	keyword specifier	view
+79	keyword declaration	returns
 79	-	(
-79	keyword	bool
+79	keyword typeName	bool
 79	-	)
 79	-	{
-80	keyword	return
+80	keyword control	return
 80	variable	_reentrancyGuardStorageSlot
 80	-	(
 80	-	)
@@ -198,19 +198,19 @@
 80	-	)
 80	-	;
 81	-	}
-83	keyword	function
+83	keyword declaration	function
 83	functionName	_reentrancyGuardStorageSlot
 83	-	(
 83	-	)
-83	keyword	internal
-83	keyword	pure
-83	keyword	virtual
-83	keyword	returns
+83	keyword specifier	internal
+83	keyword specifier	pure
+83	keyword specifier	virtual
+83	keyword declaration	returns
 83	-	(
-83	keyword	bytes32
+83	keyword typeName	bytes32
 83	-	)
 83	-	{
-84	keyword	return
+84	keyword control	return
 84	variable	REENTRANCY_GUARD_STORAGE
 84	-	;
 85	-	}

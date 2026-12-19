@@ -6,6 +6,8 @@ const standardTags = {
   abi: tags.standard(tags.variableName),
   addressFunction: tags.function(tags.propertyName),
   contractRelated: tags.standard(tags.variableName),
+  control: tags.controlKeyword,
+  declaration: tags.definitionKeyword,
   doc: tags.docComment,
   docReserve: tags.docComment,
   errorHandling: tags.standard(tags.variableName),
@@ -13,6 +15,8 @@ const standardTags = {
   functionName: tags.function(tags.definition(tags.variableName)),
   mathematicalAndCryptographic: tags.standard(tags.variableName),
   parameterValue: tags.local(tags.variableName),
+  specifier: tags.modifier,
+  typeName: tags.keyword,
   version: tags.special(tags.string),
 }
 

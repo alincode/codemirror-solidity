@@ -73,6 +73,23 @@ const editor = CodeMirror.fromTextArea(document.getElementById('code'), {
 
 The `demo/index.html` file in this project is a simple example of the script tag setup.
 
+### Styling keywords by kind
+
+Every keyword has the `cm-keyword` class, so a theme that colors keywords keeps working. Most keywords also get a second class that says what kind of keyword they are, so a theme can color each kind differently:
+
+| Class            | Keywords (examples)                                                                                                                                                  |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cm-declaration` | `pragma`, `import`, `contract`, `interface`, `library`, `function`, `modifier`, `event`, `error`, `struct`, `enum`, `using`, `returns`                               |
+| `cm-specifier`   | `public`, `private`, `internal`, `external`, `pure`, `view`, `payable`, `constant`, `immutable`, `virtual`, `override`, `memory`, `storage`, `calldata`, `transient` |
+| `cm-typeName`    | `address`, `bool`, `string`, `mapping`, `uint256` and the other `int`, `uint`, `bytes` and `fixed` types                                                             |
+| `cm-control`     | `if`, `else`, `for`, `while`, `do`, `break`, `continue`, `return`, `try`, `catch`, `emit`, `unchecked`, `assembly`                                                   |
+
+```css
+.cm-s-solidity span.cm-keyword.cm-typeName {
+  color: #267f99;
+}
+```
+
 ## Development
 
 Run the tests:

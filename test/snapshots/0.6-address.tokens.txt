@@ -1,8 +1,8 @@
 1	comment	// Copied from OpenZeppelin Contracts v3.4.2 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.4.2/contracts/utils/Address.sol
 3	comment	// SPDX-License-Identifier: MIT
-5	keyword	pragma
-5	keyword	solidity
+5	keyword declaration	pragma
+5	keyword declaration	solidity
 5	version	>=0.6.2 <0.8.0
 5	-	;
 7	doc	/**
@@ -10,7 +10,7 @@
 8	docReserve	@dev
 8	doc	Collection of functions related to the address type
 9	doc	*/
-10	keyword	library
+10	keyword declaration	library
 10	variable	Address
 10	-	{
 11	doc	/**
@@ -32,27 +32,27 @@
 25	doc	*  - an address where a contract lived, but was destroyed
 26	doc	* ====
 27	doc	*/
-28	keyword	function
+28	keyword declaration	function
 28	functionName	isContract
 28	-	(
-28	keyword	address
+28	keyword typeName	address
 28	parameterValue	account
 28	-	)
-28	keyword	internal
-28	keyword	view
-28	keyword	returns
+28	keyword specifier	internal
+28	keyword specifier	view
+28	keyword declaration	returns
 28	-	(
-28	keyword	bool
+28	keyword typeName	bool
 28	-	)
 28	-	{
 29	comment	// This method relies on extcodesize, which returns 0 for contracts in
 30	comment	// construction, since the code is only stored at the end of the
 31	comment	// constructor execution.
-33	keyword	uint256
+33	keyword typeName	uint256
 33	variable	size
 33	-	;
 34	comment	// solhint-disable-next-line no-inline-assembly
-35	keyword	assembly
+35	keyword control	assembly
 35	-	{
 35	variable	size
 35	-	:
@@ -62,7 +62,7 @@
 35	variable	account
 35	-	)
 35	-	}
-36	keyword	return
+36	keyword control	return
 36	variable	size
 36	operator	>
 36	number	0
@@ -86,21 +86,21 @@
 52	doc	* {ReentrancyGuard} or the
 53	doc	* https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].
 54	doc	*/
-55	keyword	function
+55	keyword declaration	function
 55	functionName	sendValue
 55	-	(
-55	keyword	address
-55	keyword	payable
+55	keyword typeName	address
+55	keyword specifier	payable
 55	parameterValue	recipient
 55	-	,
-55	keyword	uint256
+55	keyword typeName	uint256
 55	parameterValue	amount
 55	-	)
-55	keyword	internal
+55	keyword specifier	internal
 55	-	{
 56	errorHandling	require
 56	-	(
-56	keyword	address
+56	keyword typeName	address
 56	-	(
 56	contractRelated	this
 56	-	)
@@ -113,7 +113,7 @@
 56	-	;
 58	comment	// solhint-disable-next-line avoid-low-level-calls, avoid-call-value
 59	-	(
-59	keyword	bool
+59	keyword typeName	bool
 59	variable	success
 59	-	,
 59	-	)
@@ -157,24 +157,24 @@
 78	doc	*
 79	doc	* _Available since v3.1._
 80	doc	*/
-81	keyword	function
+81	keyword declaration	function
 81	functionName	functionCall
 81	-	(
-81	keyword	address
+81	keyword typeName	address
 81	parameterValue	target
 81	-	,
-81	keyword	bytes
-81	keyword	memory
+81	keyword typeName	bytes
+81	keyword specifier	memory
 81	parameterValue	data
 81	-	)
-81	keyword	internal
-81	keyword	returns
+81	keyword specifier	internal
+81	keyword declaration	returns
 81	-	(
-81	keyword	bytes
-81	keyword	memory
+81	keyword typeName	bytes
+81	keyword specifier	memory
 81	-	)
 81	-	{
-82	keyword	return
+82	keyword control	return
 82	variable	functionCall
 82	-	(
 82	variable	target
@@ -193,28 +193,28 @@
 88	doc	*
 89	doc	* _Available since v3.1._
 90	doc	*/
-91	keyword	function
+91	keyword declaration	function
 91	functionName	functionCall
 91	-	(
-91	keyword	address
+91	keyword typeName	address
 91	parameterValue	target
 91	-	,
-91	keyword	bytes
-91	keyword	memory
+91	keyword typeName	bytes
+91	keyword specifier	memory
 91	parameterValue	data
 91	-	,
-91	keyword	string
-91	keyword	memory
+91	keyword typeName	string
+91	keyword specifier	memory
 91	parameterValue	errorMessage
 91	-	)
-91	keyword	internal
-91	keyword	returns
+91	keyword specifier	internal
+91	keyword declaration	returns
 91	-	(
-91	keyword	bytes
-91	keyword	memory
+91	keyword typeName	bytes
+91	keyword specifier	memory
 91	-	)
 91	-	{
-92	keyword	return
+92	keyword control	return
 92	variable	functionCallWithValue
 92	-	(
 92	variable	target
@@ -240,27 +240,27 @@
 103	doc	*
 104	doc	* _Available since v3.1._
 105	doc	*/
-106	keyword	function
+106	keyword declaration	function
 106	functionName	functionCallWithValue
 106	-	(
-106	keyword	address
+106	keyword typeName	address
 106	parameterValue	target
 106	-	,
-106	keyword	bytes
-106	keyword	memory
+106	keyword typeName	bytes
+106	keyword specifier	memory
 106	parameterValue	data
 106	-	,
-106	keyword	uint256
+106	keyword typeName	uint256
 106	parameterValue	value
 106	-	)
-106	keyword	internal
-106	keyword	returns
+106	keyword specifier	internal
+106	keyword declaration	returns
 106	-	(
-106	keyword	bytes
-106	keyword	memory
+106	keyword typeName	bytes
+106	keyword specifier	memory
 106	-	)
 106	-	{
-107	keyword	return
+107	keyword control	return
 107	variable	functionCallWithValue
 107	-	(
 107	variable	target
@@ -281,33 +281,33 @@
 113	doc	*
 114	doc	* _Available since v3.1._
 115	doc	*/
-116	keyword	function
+116	keyword declaration	function
 116	functionName	functionCallWithValue
 116	-	(
-116	keyword	address
+116	keyword typeName	address
 116	parameterValue	target
 116	-	,
-116	keyword	bytes
-116	keyword	memory
+116	keyword typeName	bytes
+116	keyword specifier	memory
 116	parameterValue	data
 116	-	,
-116	keyword	uint256
+116	keyword typeName	uint256
 116	parameterValue	value
 116	-	,
-116	keyword	string
-116	keyword	memory
+116	keyword typeName	string
+116	keyword specifier	memory
 116	parameterValue	errorMessage
 116	-	)
-116	keyword	internal
-116	keyword	returns
+116	keyword specifier	internal
+116	keyword declaration	returns
 116	-	(
-116	keyword	bytes
-116	keyword	memory
+116	keyword typeName	bytes
+116	keyword specifier	memory
 116	-	)
 116	-	{
 117	errorHandling	require
 117	-	(
-117	keyword	address
+117	keyword typeName	address
 117	-	(
 117	contractRelated	this
 117	-	)
@@ -330,11 +330,11 @@
 118	-	;
 120	comment	// solhint-disable-next-line avoid-low-level-calls
 121	-	(
-121	keyword	bool
+121	keyword typeName	bool
 121	variable	success
 121	-	,
-121	keyword	bytes
-121	keyword	memory
+121	keyword typeName	bytes
+121	keyword specifier	memory
 121	variable	returndata
 121	-	)
 121	operator	=
@@ -349,7 +349,7 @@
 121	variable	data
 121	-	)
 121	-	;
-122	keyword	return
+122	keyword control	return
 122	variable	_verifyCallResult
 122	-	(
 122	variable	success
@@ -368,25 +368,25 @@
 128	doc	*
 129	doc	* _Available since v3.3._
 130	doc	*/
-131	keyword	function
+131	keyword declaration	function
 131	functionName	functionStaticCall
 131	-	(
-131	keyword	address
+131	keyword typeName	address
 131	parameterValue	target
 131	-	,
-131	keyword	bytes
-131	keyword	memory
+131	keyword typeName	bytes
+131	keyword specifier	memory
 131	parameterValue	data
 131	-	)
-131	keyword	internal
-131	keyword	view
-131	keyword	returns
+131	keyword specifier	internal
+131	keyword specifier	view
+131	keyword declaration	returns
 131	-	(
-131	keyword	bytes
-131	keyword	memory
+131	keyword typeName	bytes
+131	keyword specifier	memory
 131	-	)
 131	-	{
-132	keyword	return
+132	keyword control	return
 132	variable	functionStaticCall
 132	-	(
 132	variable	target
@@ -405,26 +405,26 @@
 138	doc	*
 139	doc	* _Available since v3.3._
 140	doc	*/
-141	keyword	function
+141	keyword declaration	function
 141	functionName	functionStaticCall
 141	-	(
-141	keyword	address
+141	keyword typeName	address
 141	parameterValue	target
 141	-	,
-141	keyword	bytes
-141	keyword	memory
+141	keyword typeName	bytes
+141	keyword specifier	memory
 141	parameterValue	data
 141	-	,
-141	keyword	string
-141	keyword	memory
+141	keyword typeName	string
+141	keyword specifier	memory
 141	parameterValue	errorMessage
 141	-	)
-141	keyword	internal
-141	keyword	view
-141	keyword	returns
+141	keyword specifier	internal
+141	keyword specifier	view
+141	keyword declaration	returns
 141	-	(
-141	keyword	bytes
-141	keyword	memory
+141	keyword typeName	bytes
+141	keyword specifier	memory
 141	-	)
 141	-	{
 142	errorHandling	require
@@ -439,11 +439,11 @@
 142	-	;
 144	comment	// solhint-disable-next-line avoid-low-level-calls
 145	-	(
-145	keyword	bool
+145	keyword typeName	bool
 145	variable	success
 145	-	,
-145	keyword	bytes
-145	keyword	memory
+145	keyword typeName	bytes
+145	keyword specifier	memory
 145	variable	returndata
 145	-	)
 145	operator	=
@@ -453,7 +453,7 @@
 145	variable	data
 145	-	)
 145	-	;
-146	keyword	return
+146	keyword control	return
 146	variable	_verifyCallResult
 146	-	(
 146	variable	success
@@ -472,24 +472,24 @@
 152	doc	*
 153	doc	* _Available since v3.4._
 154	doc	*/
-155	keyword	function
+155	keyword declaration	function
 155	functionName	functionDelegateCall
 155	-	(
-155	keyword	address
+155	keyword typeName	address
 155	parameterValue	target
 155	-	,
-155	keyword	bytes
-155	keyword	memory
+155	keyword typeName	bytes
+155	keyword specifier	memory
 155	parameterValue	data
 155	-	)
-155	keyword	internal
-155	keyword	returns
+155	keyword specifier	internal
+155	keyword declaration	returns
 155	-	(
-155	keyword	bytes
-155	keyword	memory
+155	keyword typeName	bytes
+155	keyword specifier	memory
 155	-	)
 155	-	{
-156	keyword	return
+156	keyword control	return
 156	variable	functionDelegateCall
 156	-	(
 156	variable	target
@@ -508,25 +508,25 @@
 162	doc	*
 163	doc	* _Available since v3.4._
 164	doc	*/
-165	keyword	function
+165	keyword declaration	function
 165	functionName	functionDelegateCall
 165	-	(
-165	keyword	address
+165	keyword typeName	address
 165	parameterValue	target
 165	-	,
-165	keyword	bytes
-165	keyword	memory
+165	keyword typeName	bytes
+165	keyword specifier	memory
 165	parameterValue	data
 165	-	,
-165	keyword	string
-165	keyword	memory
+165	keyword typeName	string
+165	keyword specifier	memory
 165	parameterValue	errorMessage
 165	-	)
-165	keyword	internal
-165	keyword	returns
+165	keyword specifier	internal
+165	keyword declaration	returns
 165	-	(
-165	keyword	bytes
-165	keyword	memory
+165	keyword typeName	bytes
+165	keyword specifier	memory
 165	-	)
 165	-	{
 166	errorHandling	require
@@ -541,11 +541,11 @@
 166	-	;
 168	comment	// solhint-disable-next-line avoid-low-level-calls
 169	-	(
-169	keyword	bool
+169	keyword typeName	bool
 169	variable	success
 169	-	,
-169	keyword	bytes
-169	keyword	memory
+169	keyword typeName	bytes
+169	keyword specifier	memory
 169	variable	returndata
 169	-	)
 169	operator	=
@@ -555,7 +555,7 @@
 169	variable	data
 169	-	)
 169	-	;
-170	keyword	return
+170	keyword control	return
 170	variable	_verifyCallResult
 170	-	(
 170	variable	success
@@ -566,41 +566,41 @@
 170	-	)
 170	-	;
 171	-	}
-173	keyword	function
+173	keyword declaration	function
 173	functionName	_verifyCallResult
 173	-	(
-173	keyword	bool
+173	keyword typeName	bool
 173	parameterValue	success
 173	-	,
-173	keyword	bytes
-173	keyword	memory
+173	keyword typeName	bytes
+173	keyword specifier	memory
 173	parameterValue	returndata
 173	-	,
-173	keyword	string
-173	keyword	memory
+173	keyword typeName	string
+173	keyword specifier	memory
 173	parameterValue	errorMessage
 173	-	)
-173	keyword	private
-173	keyword	pure
-173	keyword	returns
+173	keyword specifier	private
+173	keyword specifier	pure
+173	keyword declaration	returns
 173	-	(
-173	keyword	bytes
-173	keyword	memory
+173	keyword typeName	bytes
+173	keyword specifier	memory
 173	-	)
 173	-	{
-174	keyword	if
+174	keyword control	if
 174	-	(
 174	variable	success
 174	-	)
 174	-	{
-175	keyword	return
+175	keyword control	return
 175	variable	returndata
 175	-	;
 176	-	}
-176	keyword	else
+176	keyword control	else
 176	-	{
 177	comment	// Look for revert reason and bubble it up if present
-178	keyword	if
+178	keyword control	if
 178	-	(
 178	variable	returndata
 178	-	.
@@ -611,7 +611,7 @@
 178	-	{
 179	comment	// The easiest way to bubble the revert reason is using memory via assembly
 181	comment	// solhint-disable-next-line no-inline-assembly
-182	keyword	assembly
+182	keyword control	assembly
 182	-	{
 183	keyword	let
 183	variable	returndata_size
@@ -634,7 +634,7 @@
 184	-	)
 185	-	}
 186	-	}
-186	keyword	else
+186	keyword control	else
 186	-	{
 187	errorHandling	revert
 187	-	(

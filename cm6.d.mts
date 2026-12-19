@@ -7,6 +7,8 @@ export const solidityTags: {
   abi: Tag
   addressFunction: Tag
   contractRelated: Tag
+  control: Tag
+  declaration: Tag
   doc: Tag
   docReserve: Tag
   errorHandling: Tag
@@ -14,6 +16,8 @@ export const solidityTags: {
   functionName: Tag
   mathematicalAndCryptographic: Tag
   parameterValue: Tag
+  specifier: Tag
+  typeName: Tag
   version: Tag
 }
 
