@@ -8,6 +8,7 @@ const standardTags = {
   contractRelated: tags.standard(tags.variableName),
   control: tags.controlKeyword,
   declaration: tags.definitionKeyword,
+  directive: tags.moduleKeyword,
   doc: tags.docComment,
   docReserve: tags.docComment,
   errorHandling: tags.standard(tags.variableName),

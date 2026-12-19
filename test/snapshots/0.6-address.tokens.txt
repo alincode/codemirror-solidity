@@ -1,8 +1,8 @@
 1	comment	// Copied from OpenZeppelin Contracts v3.4.2 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.4.2/contracts/utils/Address.sol
 3	comment	// SPDX-License-Identifier: MIT
-5	keyword declaration	pragma
-5	keyword declaration	solidity
+5	keyword directive	pragma
+5	keyword directive	solidity
 5	version	>=0.6.2 <0.8.0
 5	-	;
 7	doc	/**

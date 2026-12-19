@@ -1,9 +1,9 @@
 1	comment	// Copied from OpenZeppelin Contracts at commit 570d6cb9 (2016-10-05, before Solidity 0.4; MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/570d6cb94024a15fa8fcc1c9d994795ec6ef0819/contracts/Bounty.sol
-3	keyword declaration	import
+3	keyword directive	import
 3	string	'./PullPaymentCapable.sol'
 3	-	;
-4	keyword declaration	import
+4	keyword directive	import
 4	string	'./Token.sol'
 4	-	;
 6	comment	/*

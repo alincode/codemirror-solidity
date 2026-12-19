@@ -3,8 +3,8 @@
 3	comment	// Excerpt: first interface (IERC20Errors) only.
 4	comment	// SPDX-License-Identifier: MIT
 5	comment	// OpenZeppelin Contracts (last updated v5.5.0) (interfaces/draft-IERC6093.sol)
-7	keyword declaration	pragma
-7	keyword declaration	solidity
+7	keyword directive	pragma
+7	keyword directive	solidity
 7	version	>=0.8.4
 7	-	;
 9	doc	/**

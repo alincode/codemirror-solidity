@@ -1,16 +1,16 @@
 1	comment	// Copied from OpenZeppelin Contracts v1.0.0 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v1.0.0/contracts/MultisigWallet.sol
-3	keyword declaration	pragma
-3	keyword declaration	solidity
+3	keyword directive	pragma
+3	keyword directive	solidity
 3	version	^0.4.4
 3	-	;
-6	keyword declaration	import
+6	keyword directive	import
 6	string	"./Multisig.sol"
 6	-	;
-7	keyword declaration	import
+7	keyword directive	import
 7	string	"./Shareable.sol"
 7	-	;
-8	keyword declaration	import
+8	keyword directive	import
 8	string	"./DayLimit.sol"
 8	-	;
 11	comment	/*

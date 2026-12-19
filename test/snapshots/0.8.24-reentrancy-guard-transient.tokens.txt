@@ -2,15 +2,15 @@
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.7.0/contracts/utils/ReentrancyGuardTransient.sol
 3	comment	// SPDX-License-Identifier: MIT
 4	comment	// OpenZeppelin Contracts (last updated v5.5.0) (utils/ReentrancyGuardTransient.sol)
-6	keyword declaration	pragma
-6	keyword declaration	solidity
+6	keyword directive	pragma
+6	keyword directive	solidity
 6	version	^0.8.24
 6	-	;
-8	keyword declaration	import
+8	keyword directive	import
 8	-	{
 8	variable	TransientSlot
 8	-	}
-8	keyword declaration	from
+8	keyword directive	from
 8	string	"./TransientSlot.sol"
 8	-	;
 10	doc	/**
@@ -30,9 +30,9 @@
 19	keyword declaration	contract
 19	variable	ReentrancyGuardTransient
 19	-	{
-20	keyword declaration	using
+20	keyword directive	using
 20	variable	TransientSlot
-20	keyword control	for
+20	keyword directive	for
 20	operator	*
 20	-	;
 22	comment	// keccak256(abi.encode(uint256(keccak256("openzeppelin.storage.ReentrancyGuard")) - 1)) & ~bytes32(uint256(0xff))

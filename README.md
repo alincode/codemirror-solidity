@@ -79,10 +79,13 @@ Every keyword has the `cm-keyword` class, so a theme that colors keywords keeps 
 
 | Class            | Keywords (examples)                                                                                                                                                  |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `cm-declaration` | `pragma`, `import`, `contract`, `interface`, `library`, `function`, `modifier`, `event`, `error`, `struct`, `enum`, `using`, `returns`                               |
+| `cm-directive`   | `pragma`, `import`, `as`, `from`, `using`, `global`, and `for` in `using ... for`                                                                                    |
+| `cm-declaration` | `contract`, `interface`, `library`, `abstract`, `is`, `function`, `modifier`, `constructor`, `event`, `error`, `struct`, `enum`, `returns`                           |
 | `cm-specifier`   | `public`, `private`, `internal`, `external`, `pure`, `view`, `payable`, `constant`, `immutable`, `virtual`, `override`, `memory`, `storage`, `calldata`, `transient` |
 | `cm-typeName`    | `address`, `bool`, `string`, `mapping`, `uint256` and the other `int`, `uint`, `bytes` and `fixed` types                                                             |
 | `cm-control`     | `if`, `else`, `for`, `while`, `do`, `break`, `continue`, `return`, `try`, `catch`, `emit`, `unchecked`, `assembly`                                                   |
+
+The kinds follow the [Solidity grammar](https://docs.soliditylang.org/en/latest/grammar.html): directives are `pragmaDirective`, `importDirective` and `usingDirective`; specifiers are `visibility`, `stateMutability`, `dataLocation` and the other words that modify a definition.
 
 ```css
 .cm-s-solidity span.cm-keyword.cm-typeName {

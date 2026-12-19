@@ -1,11 +1,11 @@
 1	comment	// Copied from OpenZeppelin Contracts v3.4.2-solc-0.7 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.4.2-solc-0.7/contracts/payment/PullPayment.sol
 3	comment	// SPDX-License-Identifier: MIT
-5	keyword declaration	pragma
-5	keyword declaration	solidity
+5	keyword directive	pragma
+5	keyword directive	solidity
 5	version	^0.7.0
 5	-	;
-7	keyword declaration	import
+7	keyword directive	import
 7	string	"./escrow/Escrow.sol"
 7	-	;
 9	doc	/**

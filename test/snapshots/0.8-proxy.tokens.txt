@@ -2,8 +2,8 @@
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.9.6/contracts/proxy/Proxy.sol
 3	comment	// SPDX-License-Identifier: MIT
 4	comment	// OpenZeppelin Contracts (last updated v4.6.0) (proxy/Proxy.sol)
-6	keyword declaration	pragma
-6	keyword declaration	solidity
+6	keyword directive	pragma
+6	keyword directive	solidity
 6	version	^0.8.0
 6	-	;
 8	doc	/**

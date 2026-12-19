@@ -9,6 +9,7 @@ export const solidityTags: {
   contractRelated: Tag
   control: Tag
   declaration: Tag
+  directive: Tag
   doc: Tag
   docReserve: Tag
   errorHandling: Tag

@@ -1,7 +1,7 @@
 1	comment	// Copied from OpenZeppelin Contracts v2.5.1 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v2.5.1/contracts/utils/Address.sol
-3	keyword declaration	pragma
-3	keyword declaration	solidity
+3	keyword directive	pragma
+3	keyword directive	solidity
 3	version	^0.5.5
 3	-	;
 5	doc	/**
