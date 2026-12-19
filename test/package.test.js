@@ -18,7 +18,8 @@ test('the npm package ships the files the README tells users to load', () => {
   // index.js: the CommonJS mode (package.json "main").
   // solidity.js: browser bundle loaded with a <script> tag.
   // solidity.css: the "solidity" theme used in the README example.
-  for (const file of ['index.js', 'solidity.js', 'solidity.css']) {
+  // src/parser.js: the tokenizer that index.js loads.
+  for (const file of ['index.js', 'src/parser.js', 'solidity.js', 'solidity.css']) {
     assert.ok(files.includes(file), `${file} is missing from the package`)
   }
 })
