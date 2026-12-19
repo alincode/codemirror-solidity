@@ -185,6 +185,8 @@ A word may first appear as a reserved word and become a keyword later (e.g. `pur
 
 Highlighted only inside an `assembly { ... }` block; elsewhere these are ordinary names.
 
+`codecopy` and `codesize` are built-in functions too (listed in `docs/yul.rst` since before v0.7.1), but the `YulEVMBuiltin` rule leaves them out, so they are missing from this table and from `keywords/solidity.json`. The mode highlights them anyway.
+
 <!-- generated-yul-builtins:start -->
 Generated from YulEVMBuiltin in docs/grammar/SolidityLexer.g4 of every release from v0.7.1 to v0.9.0.
 v0.7.1 is the oldest release that has this list, so older built-in functions show v0.7.1.
