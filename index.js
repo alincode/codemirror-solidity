@@ -306,13 +306,8 @@ CodeMirror.defineMode('solidity', function (config) {
         return tokenComment(stream, state)
       }
       if (stream.match(/\/{2}/)) {
-        while ((ch = stream.next())) {
-          if (ch == '@') {
-            stream.backUp(1)
-            state.grammar = 'doc'
-            break
-          }
-        }
+        if (stream.eol()) return 'doc'
+        state.tokenize = tokenLineDocComment
         return 'doc'
       }
 
@@ -514,6 +509,24 @@ CodeMirror.defineMode('solidity', function (config) {
       maybeEnd = ch == '*'
     }
     return 'comment'
+  }
+
+  // The rest of a /// NatSpec line: tags such as @notice get the docReserve
+  // style (a whole @custom:name too), everything else the doc style, even
+  // numbers, `-` and `...` that would be code elsewhere.
+  function tokenLineDocComment(stream, state) {
+    if (stream.match(/^@[\w-]+(?::[\w-]+)?/)) {
+      if (stream.eol()) state.tokenize = tokenBase
+      let tag = stream.current().substr(1)
+      return natSpecTags.includes(tag.split(':')[0]) ? 'docReserve' : 'doc'
+    }
+    let ch
+    while ((ch = stream.peek()) != null) {
+      if (ch == '@' && stream.pos > stream.start) break
+      stream.next()
+    }
+    if (stream.eol()) state.tokenize = tokenBase
+    return 'doc'
   }
 
   // The inside of a /** ... */ NatSpec comment: tags such as @notice get the
