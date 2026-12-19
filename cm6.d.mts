@@ -7,6 +7,10 @@ export const solidityTags: {
   abi: Tag
   addressFunction: Tag
   contractRelated: Tag
+  control: Tag
+  dataLocation: Tag
+  declaration: Tag
+  directive: Tag
   doc: Tag
   docReserve: Tag
   errorHandling: Tag
@@ -14,7 +18,11 @@ export const solidityTags: {
   functionName: Tag
   mathematicalAndCryptographic: Tag
   parameterValue: Tag
+  specifier: Tag
+  stateMutability: Tag
+  typeName: Tag
   version: Tag
+  visibility: Tag
 }
 
 export function solidity(): LanguageSupport

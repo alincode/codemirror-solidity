@@ -1,16 +1,16 @@
 1	comment	// Copied from OpenZeppelin Contracts v1.12.0 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v1.12.0/contracts/crowdsale/Crowdsale.sol
-3	keyword	pragma
-3	keyword	solidity
+3	keyword directive	pragma
+3	keyword directive	solidity
 3	version	^0.4.24
 3	-	;
-5	keyword	import
+5	keyword directive	import
 5	string	"../token/ERC20/ERC20.sol"
 5	-	;
-6	keyword	import
+6	keyword directive	import
 6	string	"../math/SafeMath.sol"
 6	-	;
-7	keyword	import
+7	keyword directive	import
 7	string	"../token/ERC20/SafeERC20.sol"
 7	-	;
 10	doc	/**
@@ -29,40 +29,40 @@
 19	doc	* the methods to add functionality. Consider using 'super' where appropriate to concatenate
 20	doc	* behavior.
 21	doc	*/
-22	keyword	contract
+22	keyword declaration	contract
 22	variable	Crowdsale
 22	-	{
-23	keyword	using
+23	keyword directive	using
 23	variable	SafeMath
-23	keyword	for
-23	keyword	uint256
+23	keyword directive	for
+23	keyword typeName	uint256
 23	-	;
-24	keyword	using
+24	keyword directive	using
 24	variable	SafeERC20
-24	keyword	for
+24	keyword directive	for
 24	variable	ERC20
 24	-	;
 26	comment	// The token being sold
 27	variable	ERC20
-27	keyword	public
+27	keyword visibility	public
 27	variable	token
 27	-	;
 29	comment	// Address where funds are collected
-30	keyword	address
-30	keyword	public
+30	keyword typeName	address
+30	keyword visibility	public
 30	variable	wallet
 30	-	;
 32	comment	// How many token units a buyer gets per wei.
 33	comment	// The rate is the conversion between wei and the smallest and indivisible token unit.
 34	comment	// So, if you are using a rate of 1 with a DetailedERC20 token with 3 decimals called TOK
 35	comment	// 1 wei will give you 1 unit, or 0.001 TOK.
-36	keyword	uint256
-36	keyword	public
+36	keyword typeName	uint256
+36	keyword visibility	public
 36	variable	rate
 36	-	;
 38	comment	// Amount of wei raised
-39	keyword	uint256
-39	keyword	public
+39	keyword typeName	uint256
+39	keyword visibility	public
 39	variable	weiRaised
 39	-	;
 41	doc	/**
@@ -80,21 +80,21 @@
 46	docReserve	@param
 46	doc	amount amount of tokens purchased
 47	doc	*/
-48	keyword	event
+48	keyword declaration	event
 48	variable	TokenPurchase
 48	-	(
-49	keyword	address
-49	keyword	indexed
+49	keyword typeName	address
+49	keyword specifier	indexed
 49	variable	purchaser
 49	-	,
-50	keyword	address
-50	keyword	indexed
+50	keyword typeName	address
+50	keyword specifier	indexed
 50	variable	beneficiary
 50	-	,
-51	keyword	uint256
+51	keyword typeName	uint256
 51	variable	value
 51	-	,
-52	keyword	uint256
+52	keyword typeName	uint256
 52	variable	amount
 53	-	)
 53	-	;
@@ -109,18 +109,18 @@
 58	docReserve	@param
 58	doc	_token Address of the token being sold
 59	doc	*/
-60	keyword	constructor
+60	keyword declaration	constructor
 60	-	(
-60	keyword	uint256
+60	keyword typeName	uint256
 60	variable	_rate
 60	-	,
-60	keyword	address
+60	keyword typeName	address
 60	variable	_wallet
 60	-	,
 60	variable	ERC20
 60	variable	_token
 60	-	)
-60	keyword	public
+60	keyword visibility	public
 60	-	{
 61	errorHandling	require
 61	-	(
@@ -133,7 +133,7 @@
 62	-	(
 62	variable	_wallet
 62	operator	!=
-62	keyword	address
+62	keyword typeName	address
 62	-	(
 62	number	0
 62	-	)
@@ -143,7 +143,7 @@
 63	-	(
 63	variable	_token
 63	operator	!=
-63	keyword	address
+63	keyword typeName	address
 63	-	(
 63	number	0
 63	-	)
@@ -170,11 +170,11 @@
 75	docReserve	@dev
 75	doc	fallback function ***DO NOT OVERRIDE***
 76	doc	*/
-77	keyword	function
+77	keyword declaration	function
 77	-	(
 77	-	)
-77	keyword	external
-77	keyword	payable
+77	keyword visibility	external
+77	keyword stateMutability	payable
 77	-	{
 78	functionName	buyTokens
 78	-	(
@@ -190,16 +190,16 @@
 83	docReserve	@param
 83	doc	_beneficiary Address performing the token purchase
 84	doc	*/
-85	keyword	function
+85	keyword declaration	function
 85	functionName	buyTokens
 85	-	(
-85	keyword	address
+85	keyword typeName	address
 85	parameterValue	_beneficiary
 85	-	)
-85	keyword	public
-85	keyword	payable
+85	keyword visibility	public
+85	keyword stateMutability	payable
 85	-	{
-87	keyword	uint256
+87	keyword typeName	uint256
 87	variable	weiAmount
 87	operator	=
 87	variable-2	msg.value
@@ -212,7 +212,7 @@
 88	-	)
 88	-	;
 90	comment	// calculate token amount to be created
-91	keyword	uint256
+91	keyword typeName	uint256
 91	variable	tokens
 91	operator	=
 91	variable	_getTokenAmount
@@ -237,7 +237,7 @@
 96	variable	tokens
 96	-	)
 96	-	;
-97	keyword	emit
+97	keyword control	emit
 97	variable	TokenPurchase
 97	-	(
 98	variable-2	msg.sender
@@ -285,22 +285,22 @@
 120	docReserve	@param
 120	doc	_weiAmount Value in wei involved in the purchase
 121	doc	*/
-122	keyword	function
+122	keyword declaration	function
 122	functionName	_preValidatePurchase
 122	-	(
-123	keyword	address
+123	keyword typeName	address
 123	parameterValue	_beneficiary
 123	-	,
-124	keyword	uint256
+124	keyword typeName	uint256
 124	parameterValue	_weiAmount
 125	-	)
-126	keyword	internal
+126	keyword visibility	internal
 127	-	{
 128	errorHandling	require
 128	-	(
 128	variable	_beneficiary
 128	operator	!=
-128	keyword	address
+128	keyword typeName	address
 128	-	(
 128	number	0
 128	-	)
@@ -325,16 +325,16 @@
 135	docReserve	@param
 135	doc	_weiAmount Value in wei involved in the purchase
 136	doc	*/
-137	keyword	function
+137	keyword declaration	function
 137	functionName	_postValidatePurchase
 137	-	(
-138	keyword	address
+138	keyword typeName	address
 138	parameterValue	_beneficiary
 138	-	,
-139	keyword	uint256
+139	keyword typeName	uint256
 139	parameterValue	_weiAmount
 140	-	)
-141	keyword	internal
+141	keyword visibility	internal
 142	-	{
 143	comment	// optional override
 144	-	}
@@ -349,16 +349,16 @@
 149	docReserve	@param
 149	doc	_tokenAmount Number of tokens to be emitted
 150	doc	*/
-151	keyword	function
+151	keyword declaration	function
 151	functionName	_deliverTokens
 151	-	(
-152	keyword	address
+152	keyword typeName	address
 152	parameterValue	_beneficiary
 152	-	,
-153	keyword	uint256
+153	keyword typeName	uint256
 153	parameterValue	_tokenAmount
 154	-	)
-155	keyword	internal
+155	keyword visibility	internal
 156	-	{
 157	variable	token
 157	-	.
@@ -381,16 +381,16 @@
 163	docReserve	@param
 163	doc	_tokenAmount Number of tokens to be purchased
 164	doc	*/
-165	keyword	function
+165	keyword declaration	function
 165	functionName	_processPurchase
 165	-	(
-166	keyword	address
+166	keyword typeName	address
 166	parameterValue	_beneficiary
 166	-	,
-167	keyword	uint256
+167	keyword typeName	uint256
 167	parameterValue	_tokenAmount
 168	-	)
-169	keyword	internal
+169	keyword visibility	internal
 170	-	{
 171	variable	_deliverTokens
 171	-	(
@@ -411,16 +411,16 @@
 177	docReserve	@param
 177	doc	_weiAmount Value in wei involved in the purchase
 178	doc	*/
-179	keyword	function
+179	keyword declaration	function
 179	functionName	_updatePurchasingState
 179	-	(
-180	keyword	address
+180	keyword typeName	address
 180	parameterValue	_beneficiary
 180	-	,
-181	keyword	uint256
+181	keyword typeName	uint256
 181	parameterValue	_weiAmount
 182	-	)
-183	keyword	internal
+183	keyword visibility	internal
 184	-	{
 185	comment	// optional override
 186	-	}
@@ -435,20 +435,20 @@
 191	docReserve	@return
 191	doc	Number of tokens that can be purchased with the specified _weiAmount
 192	doc	*/
-193	keyword	function
+193	keyword declaration	function
 193	functionName	_getTokenAmount
 193	-	(
-193	keyword	uint256
+193	keyword typeName	uint256
 193	parameterValue	_weiAmount
 193	-	)
-194	keyword	internal
-194	keyword	view
-194	keyword	returns
+194	keyword visibility	internal
+194	keyword stateMutability	view
+194	keyword declaration	returns
 194	-	(
-194	keyword	uint256
+194	keyword typeName	uint256
 194	-	)
 195	-	{
-196	keyword	return
+196	keyword control	return
 196	variable	_weiAmount
 196	-	.
 196	variable	mul
@@ -462,11 +462,11 @@
 200	docReserve	@dev
 200	doc	Determines how ETH is stored/forwarded on purchases.
 201	doc	*/
-202	keyword	function
+202	keyword declaration	function
 202	functionName	_forwardFunds
 202	-	(
 202	-	)
-202	keyword	internal
+202	keyword visibility	internal
 202	-	{
 203	variable	wallet
 203	addressFunction	.transfer

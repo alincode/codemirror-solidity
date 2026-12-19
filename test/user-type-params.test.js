@@ -49,9 +49,9 @@ test('parameters with a user-defined type are styled like built-in ones', () => 
   assert.deepEqual(params(source, 'setAsset'), ['IERC20:variable', 'token:parameterValue'])
   assert.deepEqual(params(source, 'store'), [
     'Position:variable',
-    'memory:keyword',
+    'memory:keyword dataLocation',
     'p:parameterValue',
-    'uint256:keyword',
+    'uint256:keyword typeName',
     'n:parameterValue',
   ])
 })

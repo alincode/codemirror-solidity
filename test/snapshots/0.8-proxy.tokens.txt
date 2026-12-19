@@ -2,8 +2,8 @@
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.9.6/contracts/proxy/Proxy.sol
 3	comment	// SPDX-License-Identifier: MIT
 4	comment	// OpenZeppelin Contracts (last updated v4.6.0) (proxy/Proxy.sol)
-6	keyword	pragma
-6	keyword	solidity
+6	keyword directive	pragma
+6	keyword directive	solidity
 6	version	^0.8.0
 6	-	;
 8	doc	/**
@@ -18,8 +18,8 @@
 15	doc	*
 16	doc	* The success and return data of the delegated call will be returned back to the caller of the proxy.
 17	doc	*/
-18	keyword	abstract
-18	keyword	contract
+18	keyword declaration	abstract
+18	keyword declaration	contract
 18	variable	Proxy
 18	-	{
 19	doc	/**
@@ -29,16 +29,16 @@
 21	doc	*
 22	doc	* This function does not return to its internal call site, it will return directly to the external caller.
 23	doc	*/
-24	keyword	function
+24	keyword declaration	function
 24	functionName	_delegate
 24	-	(
-24	keyword	address
+24	keyword typeName	address
 24	parameterValue	implementation
 24	-	)
-24	keyword	internal
-24	keyword	virtual
+24	keyword visibility	internal
+24	keyword specifier	virtual
 24	-	{
-25	keyword	assembly
+25	keyword control	assembly
 25	-	{
 26	comment	// Copy msg.data. We take full control of memory in this inline assembly
 27	comment	// block because it will not return to Solidity code. We overwrite the
@@ -88,10 +88,10 @@
 36	-	(
 36	-	)
 36	-	)
-38	keyword	switch
+38	keyword control	switch
 38	variable	result
 39	comment	// delegatecall returns 0 on error.
-40	keyword	case
+40	keyword control	case
 40	number	0
 40	-	{
 41	errorHandling	revert
@@ -103,9 +103,9 @@
 41	-	)
 41	-	)
 42	-	}
-43	keyword	default
+43	keyword control	default
 43	-	{
-44	keyword	return
+44	keyword control	return
 44	-	(
 44	number	0
 44	-	,
@@ -122,16 +122,16 @@
 50	doc	This is a virtual function that should be overridden so it returns the address to which the fallback function
 51	doc	* and {_fallback} should delegate.
 52	doc	*/
-53	keyword	function
+53	keyword declaration	function
 53	functionName	_implementation
 53	-	(
 53	-	)
-53	keyword	internal
-53	keyword	view
-53	keyword	virtual
-53	keyword	returns
+53	keyword visibility	internal
+53	keyword stateMutability	view
+53	keyword specifier	virtual
+53	keyword declaration	returns
 53	-	(
-53	keyword	address
+53	keyword typeName	address
 53	-	)
 53	-	;
 55	doc	/**
@@ -141,12 +141,12 @@
 57	doc	*
 58	doc	* This function does not return to its internal call site, it will return directly to the external caller.
 59	doc	*/
-60	keyword	function
+60	keyword declaration	function
 60	functionName	_fallback
 60	-	(
 60	-	)
-60	keyword	internal
-60	keyword	virtual
+60	keyword visibility	internal
+60	keyword specifier	virtual
 60	-	{
 61	variable	_beforeFallback
 61	-	(
@@ -166,12 +166,12 @@
 66	doc	Fallback function that delegates calls to the address returned by `_implementation()`. Will run if no other
 67	doc	* function in the contract matches the call data.
 68	doc	*/
-69	keyword	fallback
+69	keyword declaration	fallback
 69	-	(
 69	-	)
-69	keyword	external
-69	keyword	payable
-69	keyword	virtual
+69	keyword visibility	external
+69	keyword stateMutability	payable
+69	keyword specifier	virtual
 69	-	{
 70	variable	_fallback
 70	-	(
@@ -184,12 +184,12 @@
 74	doc	Fallback function that delegates calls to the address returned by `_implementation()`. Will run if call data
 75	doc	* is empty.
 76	doc	*/
-77	keyword	receive
+77	keyword declaration	receive
 77	-	(
 77	-	)
-77	keyword	external
-77	keyword	payable
-77	keyword	virtual
+77	keyword visibility	external
+77	keyword stateMutability	payable
+77	keyword specifier	virtual
 77	-	{
 78	variable	_fallback
 78	-	(
@@ -204,12 +204,12 @@
 84	doc	*
 85	doc	* If overridden should call `super._beforeFallback()`.
 86	doc	*/
-87	keyword	function
+87	keyword declaration	function
 87	functionName	_beforeFallback
 87	-	(
 87	-	)
-87	keyword	internal
-87	keyword	virtual
+87	keyword visibility	internal
+87	keyword specifier	virtual
 87	-	{
 87	-	}
 88	-	}

@@ -1,7 +1,7 @@
 1	comment	// Copied from OpenZeppelin Contracts v2.5.1 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v2.5.1/contracts/utils/Address.sol
-3	keyword	pragma
-3	keyword	solidity
+3	keyword directive	pragma
+3	keyword directive	solidity
 3	version	^0.5.5
 3	-	;
 5	doc	/**
@@ -9,7 +9,7 @@
 6	docReserve	@dev
 6	doc	Collection of functions related to the address type
 7	doc	*/
-8	keyword	library
+8	keyword declaration	library
 8	variable	Address
 8	-	{
 9	doc	/**
@@ -31,32 +31,32 @@
 23	doc	*  - an address where a contract lived, but was destroyed
 24	doc	* ====
 25	doc	*/
-26	keyword	function
+26	keyword declaration	function
 26	functionName	isContract
 26	-	(
-26	keyword	address
+26	keyword typeName	address
 26	parameterValue	account
 26	-	)
-26	keyword	internal
-26	keyword	view
-26	keyword	returns
+26	keyword visibility	internal
+26	keyword stateMutability	view
+26	keyword declaration	returns
 26	-	(
-26	keyword	bool
+26	keyword typeName	bool
 26	-	)
 26	-	{
 27	comment	// According to EIP-1052, 0x0 is the value returned for not-yet created accounts
 28	comment	// and 0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470 is returned
 29	comment	// for accounts without code, i.e. `keccak256('')`
-30	keyword	bytes32
+30	keyword typeName	bytes32
 30	variable	codehash
 30	-	;
-31	keyword	bytes32
+31	keyword typeName	bytes32
 31	variable	accountHash
 31	operator	=
 31	number	0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470
 31	-	;
 32	comment	// solhint-disable-next-line no-inline-assembly
-33	keyword	assembly
+33	keyword control	assembly
 33	-	{
 33	variable	codehash
 33	-	:
@@ -66,7 +66,7 @@
 33	variable	account
 33	-	)
 33	-	}
-34	keyword	return
+34	keyword control	return
 34	-	(
 34	variable	codehash
 34	operator	!=
@@ -86,24 +86,24 @@
 40	doc	*
 41	doc	* _Available since v2.4.0._
 42	doc	*/
-43	keyword	function
+43	keyword declaration	function
 43	functionName	toPayable
 43	-	(
-43	keyword	address
+43	keyword typeName	address
 43	parameterValue	account
 43	-	)
-43	keyword	internal
-43	keyword	pure
-43	keyword	returns
+43	keyword visibility	internal
+43	keyword stateMutability	pure
+43	keyword declaration	returns
 43	-	(
-43	keyword	address
-43	keyword	payable
+43	keyword typeName	address
+43	keyword stateMutability	payable
 43	-	)
 43	-	{
-44	keyword	return
-44	keyword	address
+44	keyword control	return
+44	keyword typeName	address
 44	-	(
-44	keyword	uint160
+44	keyword typeName	uint160
 44	-	(
 44	variable	account
 44	-	)
@@ -130,21 +130,21 @@
 62	doc	*
 63	doc	* _Available since v2.4.0._
 64	doc	*/
-65	keyword	function
+65	keyword declaration	function
 65	functionName	sendValue
 65	-	(
-65	keyword	address
-65	keyword	payable
+65	keyword typeName	address
+65	keyword stateMutability	payable
 65	parameterValue	recipient
 65	-	,
-65	keyword	uint256
+65	keyword typeName	uint256
 65	parameterValue	amount
 65	-	)
-65	keyword	internal
+65	keyword visibility	internal
 65	-	{
 66	errorHandling	require
 66	-	(
-66	keyword	address
+66	keyword typeName	address
 66	-	(
 66	contractRelated	this
 66	-	)
@@ -157,7 +157,7 @@
 66	-	;
 68	comment	// solhint-disable-next-line avoid-call-value
 69	-	(
-69	keyword	bool
+69	keyword typeName	bool
 69	variable	success
 69	-	,
 69	-	)

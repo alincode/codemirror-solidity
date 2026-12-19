@@ -29,11 +29,18 @@ test('a /** */ comment is a NatSpec comment', () => {
     '@notice:docReserve',
     'Deposit tokens.:doc',
   ])
-  assert.deepEqual(tokens(source).slice(7, 9), ['*/:doc', 'contract:keyword'])
+  assert.deepEqual(tokens(source).slice(7, 9), ['*/:doc', 'contract:keyword declaration'])
 })
 
 test('code after a one-line /** */ comment is highlighted as code', () => {
-  assert.deepEqual(tokens('/** @dev x */ uint a;'), ['/**:doc', '@dev:docReserve', 'x */:doc', 'uint:keyword', 'a:variable', ';:-'])
+  assert.deepEqual(tokens('/** @dev x */ uint a;'), [
+    '/**:doc',
+    '@dev:docReserve',
+    'x */:doc',
+    'uint:keyword typeName',
+    'a:variable',
+    ';:-',
+  ])
 })
 
 test('other block comments stay ordinary comments', () => {

@@ -33,7 +33,7 @@ const removed = [
   ['log4(x, t, t, t, t)', 'log4', 'variable-2'],
   ['throw;', 'throw', 'errorHandling'],
   ['var x = 1;', 'var', 'keyword'],
-  ['byte b;', 'byte', 'keyword'],
+  ['byte b;', 'byte', 'keyword typeName'],
   ['1 years', 'years', 'keyword'],
 ]
 

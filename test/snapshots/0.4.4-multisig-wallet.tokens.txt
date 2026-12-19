@@ -1,16 +1,16 @@
 1	comment	// Copied from OpenZeppelin Contracts v1.0.0 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v1.0.0/contracts/MultisigWallet.sol
-3	keyword	pragma
-3	keyword	solidity
+3	keyword directive	pragma
+3	keyword directive	solidity
 3	version	^0.4.4
 3	-	;
-6	keyword	import
+6	keyword directive	import
 6	string	"./Multisig.sol"
 6	-	;
-7	keyword	import
+7	keyword directive	import
 7	string	"./Shareable.sol"
 7	-	;
-8	keyword	import
+8	keyword directive	import
 8	string	"./DayLimit.sol"
 8	-	;
 11	comment	/*
@@ -19,9 +19,9 @@
 14	comment	* bytes32 h = Wallet(w).from(oneOwner).execute(to, value, data);
 15	comment	* Wallet(w).from(anotherOwner).confirm(h);
 16	comment	*/
-17	keyword	contract
+17	keyword declaration	contract
 17	variable	MultisigWallet
-17	keyword	is
+17	keyword declaration	is
 17	variable	Multisig
 17	-	,
 17	variable	Shareable
@@ -30,34 +30,34 @@
 17	-	{
 18	comment	// TYPES
 20	comment	// Transaction structure to remember details of transaction lest it need be saved for a later call.
-21	keyword	struct
+21	keyword declaration	struct
 21	variable	Transaction
 21	-	{
-22	keyword	address
+22	keyword typeName	address
 22	variable	to
 22	-	;
-23	keyword	uint
+23	keyword typeName	uint
 23	variable	value
 23	-	;
-24	keyword	bytes
+24	keyword typeName	bytes
 24	variable	data
 24	-	;
 25	-	}
 28	comment	// CONSTRUCTOR
 30	comment	// just pass on the owner array to the multiowned and
 31	comment	// the limit to daylimit
-32	keyword	function
+32	keyword declaration	function
 32	functionName	MultisigWallet
 32	-	(
-32	keyword	address
+32	keyword typeName	address
 32	-	[
 32	-	]
 32	parameterValue	_owners
 32	-	,
-32	keyword	uint
+32	keyword typeName	uint
 32	parameterValue	_required
 32	-	,
-32	keyword	uint
+32	keyword typeName	uint
 32	parameterValue	_daylimit
 32	-	)
 33	variable	Shareable
@@ -74,10 +74,10 @@
 34	-	}
 37	comment	// METHODS
 39	comment	// kills the contract sending everything to `_to`.
-40	keyword	function
+40	keyword declaration	function
 40	functionName	kill
 40	-	(
-40	keyword	address
+40	keyword typeName	address
 40	parameterValue	_to
 40	-	)
 40	variable	onlymanyowners
@@ -87,7 +87,7 @@
 40	variable-2	msg.data
 40	-	)
 40	-	)
-40	keyword	external
+40	keyword visibility	external
 40	-	{
 41	contractRelated	suicide
 41	-	(
@@ -96,13 +96,13 @@
 41	-	;
 42	-	}
 44	comment	// gets called when no other function matches
-45	keyword	function
+45	keyword declaration	function
 45	-	(
 45	-	)
-45	keyword	payable
+45	keyword stateMutability	payable
 45	-	{
 46	comment	// just being sent some cash?
-47	keyword	if
+47	keyword control	if
 47	-	(
 47	variable-2	msg.value
 47	operator	>
@@ -120,28 +120,28 @@
 52	comment	// If not, goes into multisig process. We provide a hash on return to allow the sender to provide
 53	comment	// shortcuts for the other confirmations (allowing them to avoid replicating the _to, _value
 54	comment	// and _data arguments). They still get the option of using them if they want, anyways.
-55	keyword	function
+55	keyword declaration	function
 55	functionName	execute
 55	-	(
-55	keyword	address
+55	keyword typeName	address
 55	parameterValue	_to
 55	-	,
-55	keyword	uint
+55	keyword typeName	uint
 55	parameterValue	_value
 55	-	,
-55	keyword	bytes
+55	keyword typeName	bytes
 55	parameterValue	_data
 55	-	)
-55	keyword	external
+55	keyword visibility	external
 55	variable	onlyOwner
-55	keyword	returns
+55	keyword declaration	returns
 55	-	(
-55	keyword	bytes32
+55	keyword typeName	bytes32
 55	parameterValue	_r
 55	-	)
 55	-	{
 56	comment	// first, take the opportunity to check that we're under the daily limit.
-57	keyword	if
+57	keyword control	if
 57	-	(
 57	variable	underLimit
 57	-	(
@@ -161,7 +161,7 @@
 58	-	)
 58	-	;
 59	comment	// yes - just execute the call.
-60	keyword	if
+60	keyword control	if
 60	-	(
 60	operator	!
 60	variable	_to
@@ -179,7 +179,7 @@
 61	errorHandling	throw
 61	-	;
 62	-	}
-63	keyword	return
+63	keyword control	return
 63	number	0
 63	-	;
 64	-	}
@@ -193,7 +193,7 @@
 66	variable-2	block.number
 66	-	)
 66	-	;
-67	keyword	if
+67	keyword control	if
 67	-	(
 67	operator	!
 67	variable	confirm
@@ -255,22 +255,22 @@
 73	-	}
 75	comment	// confirm a transaction through just the hash. we use the previous transactions map, txs, in order
 76	comment	// to determine the body of the transaction from the hash provided.
-77	keyword	function
+77	keyword declaration	function
 77	functionName	confirm
 77	-	(
-77	keyword	bytes32
+77	keyword typeName	bytes32
 77	parameterValue	_h
 77	-	)
 77	variable	onlymanyowners
 77	-	(
 77	variable	_h
 77	-	)
-77	keyword	returns
+77	keyword declaration	returns
 77	-	(
-77	keyword	bool
+77	keyword typeName	bool
 77	-	)
 77	-	{
-78	keyword	if
+78	keyword control	if
 78	-	(
 78	variable	txs
 78	-	[
@@ -282,7 +282,7 @@
 78	number	0
 78	-	)
 78	-	{
-79	keyword	if
+79	keyword control	if
 79	-	(
 79	operator	!
 79	variable	txs
@@ -349,28 +349,28 @@
 83	variable	_h
 83	-	]
 83	-	;
-84	keyword	return
+84	keyword control	return
 84	atom	true
 84	-	;
 85	-	}
 86	-	}
 89	comment	// INTERNAL METHODS
-91	keyword	function
+91	keyword declaration	function
 91	functionName	clearPending
 91	-	(
 91	-	)
-91	keyword	internal
+91	keyword visibility	internal
 91	-	{
-92	keyword	uint
+92	keyword typeName	uint
 92	variable	length
 92	operator	=
 92	variable	pendingsIndex
 92	-	.
 92	variable	length
 92	-	;
-93	keyword	for
+93	keyword control	for
 93	-	(
-93	keyword	uint
+93	keyword typeName	uint
 93	variable	i
 93	operator	=
 93	number	0
@@ -402,9 +402,9 @@
 97	-	}
 100	comment	// FIELDS
 102	comment	// pending transactions we have at present.
-103	keyword	mapping
+103	keyword typeName	mapping
 103	-	(
-103	keyword	bytes32
+103	keyword typeName	bytes32
 103	operator	=>
 103	variable	Transaction
 103	-	)
