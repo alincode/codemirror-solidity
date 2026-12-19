@@ -12,11 +12,12 @@
 // - docs/grammar/SolidityLexer.g4: words marked "not a real keyword"
 //   (keywords only in one place), the EVM built-in functions of inline
 //   assembly (YulEVMBuiltin), and the reserved words, as a cross-check
+// - docs/natspec-format.rst: the NatSpec tags (@title, @notice, ...)
 //
 // With --history <path to a local clone of ethereum/solidity>, it also
 // rewrites the generated parts of keywords/HISTORY.md: for each word in
-// Token.h and each Yul built-in function, the first and last release that
-// has it.
+// Token.h, each Yul built-in function and each NatSpec tag, the first and
+// last release that has it.
 
 const fs = require('node:fs')
 const path = require('node:path')
@@ -26,6 +27,7 @@ const ROOT = path.join(__dirname, '..')
 const RAW = 'https://raw.githubusercontent.com/ethereum/solidity'
 const TOKEN_H = ['liblangutil/Token.h', 'libsolidity/parsing/Token.h', 'libsolidity/Token.h']
 const LEXER = 'docs/grammar/SolidityLexer.g4'
+const NATSPEC = 'docs/natspec-format.rst'
 
 function parseTokenH(text) {
   const result = { keywords: [], reserved: [], yul: [] }
@@ -51,6 +53,11 @@ function parseLexer(text) {
   return { contextual, reserved, yulBuiltins }
 }
 
+// The tag table of natspec-format.rst: rows start with ``@title``, ``@custom:...``.
+function parseNatspec(text) {
+  return [...text.matchAll(/^``@(\w+)[^`]*``/gm)].map((m) => m[1])
+}
+
 const sorted = (list) => [...new Set(list)].sort()
 
 async function fetchText(tag, file) {
@@ -63,19 +70,26 @@ async function writeList(tag) {
   let tokenH = null
   for (const file of TOKEN_H) if ((tokenH = await fetchText(tag, file))) break
   const lexer = await fetchText(tag, LEXER)
-  if (!tokenH || !lexer) throw new Error(`Could not download Token.h or SolidityLexer.g4 for ${tag}`)
+  const natspec = await fetchText(tag, NATSPEC)
+  if (!tokenH || !lexer || !natspec) {
+    throw new Error(`Could not download Token.h, SolidityLexer.g4 or natspec-format.rst for ${tag}`)
+  }
 
   const token = parseTokenH(tokenH)
   const g4 = parseLexer(lexer)
+  const natspecTags = parseNatspec(natspec)
   // Guard against a change in the format of the official files: a parser that
   // silently finds nothing would make the test pass for the wrong reason.
   if (
     token.keywords.length < 50 ||
     token.reserved.length < 20 ||
     g4.contextual.length < 3 ||
-    g4.yulBuiltins.length < 50
+    g4.yulBuiltins.length < 50 ||
+    natspecTags.length < 6
   ) {
-    throw new Error('Token.h or SolidityLexer.g4 changed format; update scripts/solidity-keywords.js')
+    throw new Error(
+      'Token.h, SolidityLexer.g4 or natspec-format.rst changed format; update scripts/solidity-keywords.js'
+    )
   }
   if (g4.reserved && sorted(g4.reserved).join() !== sorted(token.reserved).join()) {
     throw new Error('Token.h and SolidityLexer.g4 disagree on the reserved words; check by hand')
@@ -83,12 +97,13 @@ async function writeList(tag) {
 
   const list = {
     version: tag,
-    sources: [`${RAW}/${tag}/liblangutil/Token.h`, `${RAW}/${tag}/${LEXER}`],
+    sources: [`${RAW}/${tag}/liblangutil/Token.h`, `${RAW}/${tag}/${LEXER}`, `${RAW}/${tag}/${NATSPEC}`],
     keywords: sorted(token.keywords),
     reserved: sorted(token.reserved),
     contextual: sorted(g4.contextual),
     yul: sorted(token.yul),
     yulBuiltins: sorted(g4.yulBuiltins),
+    natspecTags: sorted(natspecTags),
   }
   fs.writeFileSync(path.join(ROOT, 'keywords/solidity.json'), JSON.stringify(list, null, 2) + '\n')
   console.log(`keywords/solidity.json: ${tag}`)
@@ -121,7 +136,7 @@ function writeHistory(repo) {
   const latest = tags[tags.length - 1]
 
   // For each word, the first and last release whose file lists it.
-  function table(wordsAt) {
+  function table(wordsAt, prefix = '') {
     // No prototype: a plain {} already has a `constructor` property, which
     // made the `constructor` keyword look as if it had been seen before.
     const first = Object.create(null)
@@ -138,7 +153,7 @@ function writeHistory(repo) {
     }
     const rows = Object.keys(first)
       .sort()
-      .map((w) => `| \`${w}\` | ${first[w]} | ${last[w] === latest ? '' : last[w]} |`)
+      .map((w) => `| \`${prefix}${w}\` | ${first[w]} | ${last[w] === latest ? '' : last[w]} |`)
     return { oldest, rows }
   }
   const header = ['| Word | First release | Last release (if removed) |', '|---|---|---|']
@@ -154,6 +169,12 @@ function writeHistory(repo) {
     const words = text && parseLexer(text).yulBuiltins
     return words && words.length ? words : null
   })
+
+  const natspec = table((tag) => {
+    const text = show(tag, [NATSPEC])
+    const words = text && parseNatspec(text)
+    return words && words.length ? words : null
+  }, '@')
 
   const file = path.join(ROOT, 'keywords/HISTORY.md')
   let doc = fs.readFileSync(file, 'utf8')
@@ -171,6 +192,13 @@ function writeHistory(repo) {
     '',
     ...header,
     ...yul.rows,
+  ])
+  doc = replaceBlock(doc, 'generated-natspec', [
+    `Generated from the tag table in docs/natspec-format.rst of every release from ${natspec.oldest} to ${latest}.`,
+    `${natspec.oldest} is the oldest release that has this table, so older tags show ${natspec.oldest}.`,
+    '',
+    ...header,
+    ...natspec.rows,
   ])
   fs.writeFileSync(file, doc)
   console.log(`keywords/HISTORY.md: ${tags.length} releases`)

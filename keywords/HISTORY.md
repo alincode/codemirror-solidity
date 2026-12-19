@@ -29,7 +29,7 @@ These have no machine-readable source; versions are from `Changelog.md` and the 
 | `transient` | `uint transient x;` | 0.8.27 |
 | `layout`, `at` | `contract C layout at 0x1234 {}` | 0.8.29 |
 
-### Globals, members and NatSpec tags
+### Globals, members and built-in errors
 
 | Word | Added | Removed |
 |---|---|---|
@@ -48,8 +48,8 @@ These have no machine-readable source; versions are from `Changelog.md` and the 
 | `block.prevrandao` | 0.8.18 | |
 | `block.blobbasefee`, `blobhash` | 0.8.24 | |
 | `block.slotnum` | 0.8.38 | |
-| `@inheritdoc` | 0.6.12 | |
-| `@custom:...` | 0.8.2 | |
+| `Error` (only after `catch`) | 0.6.0 | |
+| `Panic` (only after `catch`) | 0.8.1 | |
 
 Inside inline assembly only (before `SolidityLexer.g4` existed, so not in the generated table below):
 
@@ -273,3 +273,23 @@ v0.7.1 is the oldest release that has this list, so older built-in functions sho
 | `tstore` | v0.8.24 |  |
 | `xor` | v0.7.1 |  |
 <!-- generated-yul-builtins:end -->
+
+## NatSpec tags (generated)
+
+Highlighted inside `///` and `/** ... */` comments. `@custom` stands for every `@custom:...` tag.
+
+<!-- generated-natspec:start -->
+Generated from the tag table in docs/natspec-format.rst of every release from v0.5.8 to v0.9.0.
+v0.5.8 is the oldest release that has this table, so older tags show v0.5.8.
+
+| Word | First release | Last release (if removed) |
+|---|---|---|
+| `@author` | v0.5.8 |  |
+| `@custom` | v0.8.2 |  |
+| `@dev` | v0.5.8 |  |
+| `@inheritdoc` | v0.6.12 |  |
+| `@notice` | v0.5.8 |  |
+| `@param` | v0.5.8 |  |
+| `@return` | v0.5.8 |  |
+| `@title` | v0.5.8 |  |
+<!-- generated-natspec:end -->
