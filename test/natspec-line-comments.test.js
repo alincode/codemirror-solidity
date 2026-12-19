@@ -18,7 +18,11 @@ function tokens(source) {
 }
 
 test('numbers, - and backticks in a /// comment are doc text', () => {
-  assert.deepEqual(tokens('/// @notice Pays 10 wei - fee 5 to `a`'), ['///:doc', '@notice:docReserve', 'Pays 10 wei - fee 5 to `a`:doc'])
+  assert.deepEqual(tokens('/// @notice Pays 10 wei - fee 5 to `a`'), [
+    '///:doc',
+    '@notice:docReserve',
+    'Pays 10 wei - fee 5 to `a`:doc',
+  ])
 })
 
 test('a whole @custom:name tag is one docReserve token', () => {
@@ -30,5 +34,14 @@ test('a whole @custom:name tag is one docReserve token', () => {
 })
 
 test('an unknown tag and the next line are handled', () => {
-  assert.deepEqual(tokens('/// @foo 1\nuint a = 1;'), ['///:doc', '@foo:doc', '1:doc', 'uint:keyword', 'a:variable', '=:operator', '1:number', ';:-'])
+  assert.deepEqual(tokens('/// @foo 1\nuint a = 1;'), [
+    '///:doc',
+    '@foo:doc',
+    '1:doc',
+    'uint:keyword',
+    'a:variable',
+    '=:operator',
+    '1:number',
+    ';:-',
+  ])
 })
