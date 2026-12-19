@@ -1,0 +1,31 @@
+# Dependabot version updates: https://docs.github.com/code-security/dependabot
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    # Raise the range to the new version (e.g. ^16.5.0 -> ^17.0.0) instead of
+    # widening it to "^16.5.0 || ^17.0.0".
+    versioning-strategy: increase
+    ignore:
+      # This package is a CodeMirror 5 mode. codemirror 6 is a different API,
+      # and the peerDependency range ("5.x") is part of the public contract,
+      # so CodeMirror is updated by hand only.
+      - dependency-name: codemirror
+    groups:
+      npm-dev:
+        dependency-type: development
+    commit-message:
+      prefix: chore
+      include: scope
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
