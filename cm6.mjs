@@ -20,6 +20,7 @@ const standardTags = {
   specifier: tags.modifier,
   stateMutability: tags.modifier,
   typeName: tags.keyword,
+  userDefinedType: tags.className,
   version: tags.special(tags.string),
   visibility: tags.modifier,
 }
@@ -29,6 +30,8 @@ export const solidityTags = Object.fromEntries(Object.keys(standardTags).map((na
 const tokenTable = Object.fromEntries(
   Object.entries(standardTags).map(([name, standardTag]) => [name, [solidityTags[name], standardTag]])
 )
+
+tokenTable.variable = tags.variableName
 
 const parser = parserModule.createParser()
 

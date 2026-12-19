@@ -40,15 +40,20 @@ contract Vault {
 }`
 
 test('the first function in a file styles its type names as types', () => {
-  assert.deepEqual(params(source, 'add'), ['Shares:variable', 'a:parameterValue', 'Shares:variable', 'b:parameterValue'])
+  assert.deepEqual(params(source, 'add'), [
+    'Shares:variable userDefinedType',
+    'a:parameterValue',
+    'Shares:variable userDefinedType',
+    'b:parameterValue',
+  ])
 })
 
 test('parameters with a user-defined type are styled like built-in ones', () => {
-  assert.deepEqual(params(source, 'withdraw'), ['Shares:variable', 'amount:parameterValue'])
-  assert.deepEqual(params(source, 'setStatus'), ['Status:variable', 'next:parameterValue'])
-  assert.deepEqual(params(source, 'setAsset'), ['IERC20:variable', 'token:parameterValue'])
+  assert.deepEqual(params(source, 'withdraw'), ['Shares:variable userDefinedType', 'amount:parameterValue'])
+  assert.deepEqual(params(source, 'setStatus'), ['Status:variable userDefinedType', 'next:parameterValue'])
+  assert.deepEqual(params(source, 'setAsset'), ['IERC20:variable userDefinedType', 'token:parameterValue'])
   assert.deepEqual(params(source, 'store'), [
-    'Position:variable',
+    'Position:variable userDefinedType',
     'memory:keyword dataLocation',
     'p:parameterValue',
     'uint256:keyword typeName',
@@ -61,5 +66,5 @@ test('named return values with a user-defined type are styled like parameters', 
 contract Vault {
     function deposit(uint256 n) external returns (Shares minted) {}
 }`
-  assert.deepEqual(params(deposit, 'returns'), ['Shares:variable', 'minted:parameterValue'])
+  assert.deepEqual(params(deposit, 'returns'), ['Shares:variable userDefinedType', 'minted:parameterValue'])
 })

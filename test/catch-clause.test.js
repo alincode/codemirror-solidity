@@ -24,6 +24,6 @@ test('Error and Panic in a catch clause are highlighted', () => {
 })
 
 test('Error and Panic elsewhere are names', () => {
-  assert.equal(styleOf('Error e = Error(1);', 'Error'), 'variable')
+  assert.equal(styleOf('x = Error(1);', 'Error'), 'variable')
   assert.equal(styleOf('emit Panic(1);', 'Panic'), 'variable')
 })

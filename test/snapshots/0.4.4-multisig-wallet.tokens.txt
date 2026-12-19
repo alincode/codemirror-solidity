@@ -20,18 +20,18 @@
 15	comment	* Wallet(w).from(anotherOwner).confirm(h);
 16	comment	*/
 17	keyword declaration	contract
-17	variable	MultisigWallet
+17	variable userDefinedType	MultisigWallet
 17	keyword declaration	is
-17	variable	Multisig
+17	variable userDefinedType	Multisig
 17	-	,
-17	variable	Shareable
+17	variable userDefinedType	Shareable
 17	-	,
-17	variable	DayLimit
+17	variable userDefinedType	DayLimit
 17	-	{
 18	comment	// TYPES
 20	comment	// Transaction structure to remember details of transaction lest it need be saved for a later call.
 21	keyword declaration	struct
-21	variable	Transaction
+21	variable userDefinedType	Transaction
 21	-	{
 22	keyword typeName	address
 22	variable	to
@@ -406,7 +406,7 @@
 103	-	(
 103	keyword typeName	bytes32
 103	operator	=>
-103	variable	Transaction
+103	variable userDefinedType	Transaction
 103	-	)
 103	variable	txs
 103	-	;

@@ -10,7 +10,7 @@
 6	doc	Collection of functions related to the address type
 7	doc	*/
 8	keyword declaration	library
-8	variable	Address
+8	variable userDefinedType	Address
 8	-	{
 9	doc	/**
 10	doc	* 

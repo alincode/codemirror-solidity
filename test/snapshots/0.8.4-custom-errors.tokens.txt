@@ -14,7 +14,7 @@
 11	doc	* Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC-20 tokens.
 12	doc	*/
 13	keyword declaration	interface
-13	variable	IERC20Errors
+13	variable userDefinedType	IERC20Errors
 13	-	{
 14	doc	/**
 15	doc	* 

@@ -90,6 +90,8 @@ Every keyword has the `cm-keyword` class, so a theme that colors keywords keeps 
 
 The kinds follow the [Solidity grammar](https://docs.soliditylang.org/en/latest/grammar.html): directives are `pragmaDirective`, `importDirective` and `usingDirective`; `visibility`, `stateMutability` and `dataLocation` are grammar rules of the same names; `specifier` holds the other words that modify a definition.
 
+Names of contracts, interfaces, libraries, structs, enums and user-defined value types get `cm-variable cm-userDefinedType` where the grammar only allows a type name: their definitions, inheritance lists, `using` directives, `import {...}` lists, `new X`, `mapping` keys and values, and declarations such as `Position[] memory p`. A conversion such as `IERC20(token)` looks like a function call, so it keeps the plain `cm-variable` style.
+
 ```css
 .cm-s-solidity span.cm-keyword.cm-typeName {
   color: #267f99;
