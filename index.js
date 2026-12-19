@@ -271,6 +271,25 @@ CodeMirror.defineMode('solidity', function (config) {
   let curPunc
   let curComment
 
+  // type(C).interfaceId: the members of `type(X)`. The stage says how far we
+  // are into `type ( ... ) . name`; every other token starts over.
+  let typeInformationMembers = ['min', 'max', 'name', 'creationCode', 'runtimeCode', 'interfaceId']
+  function typeInformationMember(text, style, state) {
+    const stage = state.typeStage
+    state.typeStage = 0
+    if (style == 'keyword' && text == 'type') state.typeStage = 1
+    else if (stage == 1 && text == '(') {
+      state.typeStage = 2
+      state.typeDepth = 1
+    } else if (stage == 2) {
+      if (text == '(') state.typeDepth++
+      if (text == ')') state.typeDepth--
+      state.typeStage = state.typeDepth ? 2 : 3
+    } else if (stage == 3 && text == '.') state.typeStage = 4
+    else if (stage == 4 && typeInformationMembers.includes(text)) return 'builtin'
+    return style
+  }
+
   function tokenBase(stream, state) {
     let ch = stream.next()
 
@@ -755,6 +774,7 @@ CodeMirror.defineMode('solidity', function (config) {
       let style = (state.tokenize || tokenBase)(stream, state)
 
       if (style == 'comment' || curComment) return style
+      style = typeInformationMember(stream.current(), style, state)
       if (ctx.align == null) ctx.align = true
 
       if (curPunc == '{') {
