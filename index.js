@@ -1,7 +1,5 @@
 'use strict'
 
-// The CodeMirror 5 mode. The tokenizer itself lives in src/parser.js.
-
 const CodeMirror = require('codemirror')
 const { createParser } = require('./src/parser')
 

@@ -1,14 +1,5 @@
 'use strict'
 
-// The Solidity tokenizer. It does not depend on CodeMirror, so the CodeMirror 5
-// mode (index.js) and a later CodeMirror 6 language can share it.
-//
-// createParser() returns a "stream parser": startState, copyState, token and
-// indent. Both CodeMirror 5 and CodeMirror 6 know how to run one.
-//
-// indent() returns null where the editor should decide the indentation itself
-// (inside strings and comments). index.js turns that into CodeMirror.Pass.
-
 function createParser() {
   // let functionKeyword = 'function'
   // let functionNameKeyword = 'Name'
