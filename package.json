@@ -1,6 +1,6 @@
 {
   "name": "codemirror-solidity",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "codemirror solidity mode",
   "files": ["index.js", "solidity.js", "solidity.css"],
   "main": "index.js",
@@ -8,9 +8,7 @@
     "build": "rolldown scripts/browser.js --format iife --file solidity.js",
     "prepack": "npm run build",
     "test": "node --test test/*.test.js",
-    "test:update": "UPDATE_SNAPSHOTS=1 node --test test/*.test.js",
-    "release": "rm -rf package-lock.json && npm version minor && npm publish",
-    "patch": "rm -rf package-lock.json && npm version patch && npm publish"
+    "test:update": "UPDATE_SNAPSHOTS=1 node --test test/*.test.js"
   },
   "keywords": [
     "solidity",
@@ -22,6 +20,13 @@
     "url": "https://github.com/alincode"
   },
   "homepage": "https://github.com/alincode/codemirror-solidity#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alincode/codemirror-solidity.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alincode/codemirror-solidity/issues"
+  },
   "license": "MIT",
   "peerDependencies": {
     "codemirror": "5.x"
