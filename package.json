@@ -2,8 +2,26 @@
   "name": "codemirror-solidity",
   "version": "0.3.0",
   "description": "codemirror solidity mode",
-  "files": ["index.js", "src/parser.js", "solidity.js", "solidity.css"],
+  "files": [
+    "index.js",
+    "cm6.mjs",
+    "cm6.d.ts",
+    "src/parser.js",
+    "solidity.js",
+    "solidity.css"
+  ],
   "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cm6": {
+      "types": "./cm6.d.ts",
+      "default": "./cm6.mjs"
+    },
+    "./index.js": "./index.js",
+    "./solidity.js": "./solidity.js",
+    "./solidity.css": "./solidity.css",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "build": "rolldown scripts/browser.js --format iife --file solidity.js",
     "prepack": "npm run build",
@@ -29,10 +47,26 @@
   },
   "license": "MIT",
   "peerDependencies": {
+    "@codemirror/language": "^6.0.0",
+    "@lezer/highlight": "^1.0.0",
     "codemirror": "5.x"
   },
   "devDependencies": {
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.5.0",
+    "@lezer/highlight": "^1.2.0",
     "codemirror": "^5.56.0",
     "rolldown": "^1.5.1"
+  },
+  "peerDependenciesMeta": {
+    "@codemirror/language": {
+      "optional": true
+    },
+    "@lezer/highlight": {
+      "optional": true
+    },
+    "codemirror": {
+      "optional": true
+    }
   }
 }
