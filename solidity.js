@@ -8350,11 +8350,9 @@
 			return CodeMirror;
 		}));
 	}));
-	// index.js
-	var require_codemirror_solidity = /* @__PURE__ */ __commonJSMin((() => {
-		const CodeMirror = require_codemirror();
-		CodeMirror.defineMode("solidity", function(config) {
-			let indentUnit = config.indentUnit;
+	// src/parser.js
+	var require_parser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		function createParser() {
 			let keywords = {
 				pragma: true,
 				import: true,
@@ -8910,10 +8908,11 @@
 				return state.context = state.context.prev;
 			}
 			return {
-				startState: function(basecolumn) {
+				startState: function(indentUnit, basecolumn) {
 					return {
 						tokenize: null,
 						context: new Context((basecolumn || 0) - indentUnit, 0, "top", false),
+						indentUnit,
 						indented: 0,
 						startOfLine: true,
 						contractList: {}
@@ -8959,7 +8958,7 @@
 					return style;
 				},
 				indent: function(state, textAfter) {
-					if (state.tokenize != tokenBase && state.tokenize != null) return CodeMirror.Pass;
+					if (state.tokenize != tokenBase && state.tokenize != null) return null;
 					let ctx = state.context, firstChar = textAfter && textAfter.charAt(0);
 					if (ctx.type == "case" && /^(?:case|default)\b/.test(textAfter)) {
 						state.context.type = "}";
@@ -8967,7 +8966,27 @@
 					}
 					let closing = firstChar == ctx.type;
 					if (ctx.align) return ctx.column + (closing ? 0 : 1);
-					else return ctx.indented + (closing ? 0 : indentUnit);
+					else return ctx.indented + (closing ? 0 : state.indentUnit);
+				}
+			};
+		}
+		module.exports = { createParser };
+	}));
+	// index.js
+	var require_codemirror_solidity = /* @__PURE__ */ __commonJSMin((() => {
+		const CodeMirror = require_codemirror();
+		const { createParser } = require_parser();
+		CodeMirror.defineMode("solidity", function(config) {
+			const parser = createParser();
+			return {
+				startState: function(basecolumn) {
+					return parser.startState(config.indentUnit, basecolumn);
+				},
+				copyState: parser.copyState,
+				token: parser.token,
+				indent: function(state, textAfter) {
+					const indent = parser.indent(state, textAfter);
+					return indent === null ? CodeMirror.Pass : indent;
 				},
 				electricChars: "{}):",
 				closeBrackets: "()[]{}''\"\"``",
