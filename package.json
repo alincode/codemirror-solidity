@@ -5,7 +5,7 @@
   "files": ["index.js", "solidity.js", "solidity.css"],
   "main": "index.js",
   "scripts": {
-    "build": "browserify scripts/browser.js -o solidity.js",
+    "build": "rolldown scripts/browser.js --format iife --file solidity.js",
     "prepack": "npm run build",
     "test": "node --test test/*.test.js",
     "test:update": "UPDATE_SNAPSHOTS=1 node --test test/*.test.js",
@@ -27,7 +27,7 @@
     "codemirror": "5.x"
   },
   "devDependencies": {
-    "browserify": "^16.5.0",
-    "codemirror": "^5.56.0"
+    "codemirror": "^5.56.0",
+    "rolldown": "^1.5.1"
   }
 }
