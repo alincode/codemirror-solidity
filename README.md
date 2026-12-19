@@ -82,7 +82,7 @@ npm install
 npm test
 ```
 
-The tests are snapshot tests. `test/fixtures/` holds real Solidity contracts from different compiler versions (0.3 to 0.8.24), copied from OpenZeppelin Contracts (MIT License). For each fixture, `test/snapshots/` records the style of every token and the indentation the mode asks for on every line. The snapshots record what the mode does today, including what it gets wrong, so that any change to `index.js` shows up as a diff.
+The tests are snapshot tests. `test/fixtures/` holds real Solidity contracts from different compiler versions (0.3 to 0.8.24), copied from OpenZeppelin Contracts (MIT License). For each fixture, `test/snapshots/` records the style of every token and the indentation the mode asks for on every line. The snapshots record what the mode does today, including what it gets wrong, so that any change to the tokenizer shows up as a diff.
 
 After an intended change, rewrite the snapshots and review the diff before committing:
 
@@ -95,7 +95,7 @@ Other tests check single cases: keywords that are keywords only in one place, `p
 
 ### Rebuilding solidity.js
 
-`solidity.js` is built from `index.js`. You do not need to rebuild it when you change `index.js`: `npm pack`/`npm publish` build it first (`prepack`), and the Pages workflow builds it for the demo site. The copy in the repository is refreshed in the release PR. To see your changes in `demo/index.html` locally, rebuild it:
+`solidity.js` is built from `index.js` and `src/parser.js`. You do not need to rebuild it when you change them: `npm pack`/`npm publish` build it first (`prepack`), and the Pages workflow builds it for the demo site. The copy in the repository is refreshed in the release PR. To see your changes in `demo/index.html` locally, rebuild it:
 
 ```sh
 npm run build

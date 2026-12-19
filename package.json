@@ -2,7 +2,7 @@
   "name": "codemirror-solidity",
   "version": "0.3.0",
   "description": "codemirror solidity mode",
-  "files": ["index.js", "solidity.js", "solidity.css"],
+  "files": ["index.js", "src/parser.js", "solidity.js", "solidity.css"],
   "main": "index.js",
   "scripts": {
     "build": "rolldown scripts/browser.js --format iife --file solidity.js",
