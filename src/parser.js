@@ -313,6 +313,25 @@ function createParser() {
     return style
   }
 
+  const userDefinedType = 'variable userDefinedType'
+  const functionHeaderWords = new Set(['function', 'constructor', 'modifier', 'receive', 'fallback'])
+  const definitionWords = new Set(['contract', 'interface', 'library', 'struct', 'enum', 'type', 'new'])
+  const afterTypeName = new RegExp(
+    '^(?:\\s*\\[[^\\]\\n]*\\])*\\s+(?:memory|storage|calldata|public|private|internal|external|' +
+      'constant|immutable|override|indexed|transient|[A-Za-z_$])'
+  )
+
+  function isUserDefinedType(previousWord, afterArrow, stream, state) {
+    if (definitionWords.has(previousWord)) return true
+    if (previousWord == 'using' || (previousWord == 'for' && state.usingDirective)) return true
+    if (state.inheritance && stream.match(/^\s*(?:[,{(]|$|\/\/|\/\*)/, false)) return true
+    if (afterArrow && stream.match(/^\s*[)\]=]/, false)) return true
+    if (stream.match(/^\s*=>/, false)) return true
+    if (state.importDirective && stream.match(/^\s*(?:[,}]|as\b)/, false)) return true
+    if ((state.functionHeader && state.context.type != ')') || inAssembly(state)) return false
+    return !!stream.match(afterTypeName, false)
+  }
+
   function tokenBase(stream, state) {
     let ch = stream.next()
 
@@ -366,6 +385,7 @@ function createParser() {
 
     if (isOperatorChar.test(ch)) {
       stream.eatWhile(isOperatorChar)
+      state.afterArrow = stream.current() == '=>'
       return 'operator'
     }
     stream.eatWhile(/[\w\$_\xa1-\uffff]/)
@@ -385,6 +405,11 @@ function createParser() {
     if (cur == 'using') state.usingDirective = true
     if (cur == 'import') state.importDirective = true
     if (cur == 'assembly') state.assemblyPending = true
+    if (cur == 'is') state.inheritance = true
+    if (functionHeaderWords.has(cur)) state.functionHeader = true
+    const previousWord = state.lastWord
+    const afterArrow = state.afterArrow
+    state.afterArrow = false
 
     // try ... catch Error(string memory reason) / catch Panic(uint code)
     let afterCatch = state.lastWord == 'catch'
@@ -473,14 +498,18 @@ function createParser() {
       stream.match(/^\s+[A-Za-z_$]/, false)
     ) {
       state.lastToken += 'variable'
-      return 'variable'
+      return userDefinedType
     }
     if (
       (state.lastToken == 'functionName(' || state.lastToken == 'returns(') &&
       state.contractList.propertyIsEnumerable(cur)
     ) {
       state.lastToken += 'variable'
-      return 'variable'
+      return userDefinedType
+    }
+    if (state.lastToken == 'returns(' && stream.match(/^\s*[,)]/, false)) {
+      state.lastToken += 'variable'
+      return userDefinedType
     }
     if (state.lastToken == 'function') {
       state.lastToken = 'functionName'
@@ -520,6 +549,7 @@ function createParser() {
       return 'parameterValue'
     }
 
+    if (isUserDefinedType(previousWord, afterArrow, stream, state)) return userDefinedType
     return 'variable'
   }
 
@@ -736,6 +766,7 @@ function createParser() {
       state.lastToken += ch
     }
     if (ch == ';') state.usingDirective = state.importDirective = false
+    if (ch == '{' || ch == ';') state.inheritance = state.functionHeader = false
     curPunc = ch
     return null
   }

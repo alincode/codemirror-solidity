@@ -20,7 +20,7 @@ test('the members of type(C) are built-ins', () => {
   assert.deepEqual(tokens('type(IERC20).interfaceId'), [
     'type:keyword',
     '(:-',
-    'IERC20:variable',
+    'IERC20:variable userDefinedType',
     '):-',
     '.:-',
     'interfaceId:builtin',

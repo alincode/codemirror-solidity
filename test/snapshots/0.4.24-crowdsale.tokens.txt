@@ -30,20 +30,20 @@
 20	doc	* behavior.
 21	doc	*/
 22	keyword declaration	contract
-22	variable	Crowdsale
+22	variable userDefinedType	Crowdsale
 22	-	{
 23	keyword directive	using
-23	variable	SafeMath
+23	variable userDefinedType	SafeMath
 23	keyword directive	for
 23	keyword typeName	uint256
 23	-	;
 24	keyword directive	using
-24	variable	SafeERC20
+24	variable userDefinedType	SafeERC20
 24	keyword directive	for
-24	variable	ERC20
+24	variable userDefinedType	ERC20
 24	-	;
 26	comment	// The token being sold
-27	variable	ERC20
+27	variable userDefinedType	ERC20
 27	keyword visibility	public
 27	variable	token
 27	-	;
@@ -117,7 +117,7 @@
 60	keyword typeName	address
 60	variable	_wallet
 60	-	,
-60	variable	ERC20
+60	variable userDefinedType	ERC20
 60	variable	_token
 60	-	)
 60	keyword visibility	public

@@ -30,9 +30,9 @@
 26	doc	*/
 27	keyword declaration	abstract
 27	keyword declaration	contract
-27	variable	PullPayment
+27	variable userDefinedType	PullPayment
 27	-	{
-28	variable	Escrow
+28	variable userDefinedType	Escrow
 28	keyword visibility	private
 28	variable	_escrow
 28	-	;
@@ -43,7 +43,7 @@
 31	variable	_escrow
 31	operator	=
 31	atom	new
-31	variable	Escrow
+31	variable userDefinedType	Escrow
 31	-	(
 31	-	)
 31	-	;

@@ -21,6 +21,7 @@ export const solidityTags: {
   specifier: Tag
   stateMutability: Tag
   typeName: Tag
+  userDefinedType: Tag
   version: Tag
   visibility: Tag
 }

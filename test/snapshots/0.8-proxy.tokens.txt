@@ -20,7 +20,7 @@
 17	doc	*/
 18	keyword declaration	abstract
 18	keyword declaration	contract
-18	variable	Proxy
+18	variable userDefinedType	Proxy
 18	-	{
 19	doc	/**
 20	doc	* 

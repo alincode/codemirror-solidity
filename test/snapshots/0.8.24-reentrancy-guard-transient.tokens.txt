@@ -8,7 +8,7 @@
 6	-	;
 8	keyword directive	import
 8	-	{
-8	variable	TransientSlot
+8	variable userDefinedType	TransientSlot
 8	-	}
 8	keyword directive	from
 8	string	"./TransientSlot.sol"
@@ -28,10 +28,10 @@
 18	doc	*/
 19	keyword declaration	abstract
 19	keyword declaration	contract
-19	variable	ReentrancyGuardTransient
+19	variable userDefinedType	ReentrancyGuardTransient
 19	-	{
 20	keyword directive	using
-20	variable	TransientSlot
+20	variable userDefinedType	TransientSlot
 20	keyword directive	for
 20	operator	*
 20	-	;
