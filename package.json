@@ -5,7 +5,7 @@
   "files": [
     "index.js",
     "cm6.mjs",
-    "cm6.d.ts",
+    "cm6.d.mts",
     "src/parser.js",
     "solidity.js",
     "solidity.css"
@@ -14,13 +14,22 @@
   "exports": {
     ".": "./index.js",
     "./cm6": {
-      "types": "./cm6.d.ts",
+      "types": "./cm6.d.mts",
       "default": "./cm6.mjs"
     },
+    "./index": "./index.js",
     "./index.js": "./index.js",
+    "./solidity": "./solidity.js",
     "./solidity.js": "./solidity.js",
     "./solidity.css": "./solidity.css",
     "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "cm6": [
+        "./cm6.d.mts"
+      ]
+    }
   },
   "scripts": {
     "build": "rolldown scripts/browser.js --format iife --file solidity.js",

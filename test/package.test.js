@@ -53,7 +53,9 @@ test('every path the package exports is in the npm package', () => {
 test('the paths people already load still work after adding exports', () => {
   for (const request of [
     'codemirror-solidity',
+    'codemirror-solidity/index',
     'codemirror-solidity/index.js',
+    'codemirror-solidity/solidity',
     'codemirror-solidity/solidity.js',
     'codemirror-solidity/solidity.css',
   ]) {
