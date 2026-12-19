@@ -33,11 +33,11 @@ These have no machine-readable source; versions are from `Changelog.md` and the 
 
 | Word | Added | Removed |
 |---|---|---|
-| `now` | | 0.7.0 (use `block.timestamp`) |
-| `sha3` | | 0.5.0 (use `keccak256`) |
-| `suicide` | | 0.5.0 (use `selfdestruct`) |
-| `msg.gas` | | 0.5.0 (use `gasleft()`) |
-| `log0` to `log4` | | 0.8.0 |
+| `now` | v0.1.2 (see note) | 0.7.0 (use `block.timestamp`) |
+| `sha3` | v0.1.2 (see note) | 0.5.0 (use `keccak256`) |
+| `suicide` | v0.1.2 (see note) | 0.5.0 (use `selfdestruct`) |
+| `msg.gas` | v0.1.2 (see note) | 0.5.0 (use `gasleft()`) |
+| `log0` to `log4` | v0.1.2 (see note) | 0.8.0 |
 | `gasleft` | 0.4.22 | |
 | `abi.encode`, `abi.encodePacked`, `abi.encodeWithSelector`, `abi.encodeWithSignature` | 0.4.22 | |
 | `abi.decode` | 0.4.24 | |
@@ -51,13 +51,17 @@ These have no machine-readable source; versions are from `Changelog.md` and the 
 | `Error` (only after `catch`) | 0.6.0 | |
 | `Panic` (only after `catch`) | 0.8.1 | |
 
+Note: `now`, `sha3`, `suicide`, `msg.gas` and `log0` to `log4` are older than the first version number. They were added in the compiler's git history on 2014-11-24 (`msg.gas`), 2014-11-26 (`sha3`, `suicide`), 2015-01-09 (`log0` to `log4`) and 2015-03-09 (`now`), and Solidity got its first version number (0.1.0) on 2015-07-09. v0.1.2 is the oldest release tag that can be used, and it already has all of them.
+
+Inline assembly was added in 0.3.1 (`Changelog.md`: "Inline assembly"), and from the start it accepted every EVM instruction by name.
+
 Inside inline assembly only (before `SolidityLexer.g4` existed, so not in the generated table below):
 
 | Word | Added | Removed |
 |---|---|---|
-| `jump`, `jumpi`, `dup1` to `dup16`, `swap1` to `swap16` | | 0.5.0 (no more "loose assembly") |
-| `sha3`, `suicide` | | 0.5.0 (use `keccak256`, `selfdestruct`) |
-| `pc` | | 0.7.0 |
+| `jump`, `jumpi`, `dup1` to `dup16`, `swap1` to `swap16` | 0.3.1 | 0.5.0 (no more "loose assembly") |
+| `sha3`, `suicide` | 0.3.1 | 0.5.0 (use `keccak256`, `selfdestruct`) |
+| `pc` | 0.3.1 | 0.7.0 |
 
 Deprecated but still valid: `block.difficulty` (an alias of `block.prevrandao` since 0.8.18) and `selfdestruct` (warns since 0.8.18).
 
