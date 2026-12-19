@@ -1,25 +1,39 @@
-.cm-s-solidity span.cm-comment { color: #008000; font-style: italic; line-height: 1em; }
-.cm-s-solidity span.cm-meta { color: #555; font-style: italic; line-height: 1em; }
-.cm-s-solidity span.cm-doc { color: #008000; }
-.cm-s-solidity span.cm-docReserve { color: #0070c1; }
-.cm-s-solidity span.cm-string, .cm-s-solidity span.cm-link { color: #a31515; }
-.cm-s-solidity span.cm-number, .cm-s-solidity span.cm-etherUnit, .cm-s-solidity span.cm-version { color: #098658; }
-.cm-s-solidity span.cm-variable, .cm-s-solidity span.cm-parameterValue { color: #001080; }
-.cm-s-solidity span.cm-variable-2 { color: #811f3f; }
-.cm-s-solidity span.cm-functionName { color: #795e26; font-weight: bold; }
-.cm-s-solidity span.cm-builtin, .cm-s-solidity span.cm-abi, .cm-s-solidity span.cm-addressFunction,
-.cm-s-solidity span.cm-mathematicalAndCryptographic { color: #795e26; }
-.cm-s-solidity span.cm-atom, .cm-s-solidity span.cm-contractRelated { color: #0000ff; }
-.cm-s-solidity span.cm-errorHandling { color: #af00db; }
-.cm-s-solidity span.cm-operator { color: #383a42; }
-.cm-s-solidity span.cm-qualifier { color: #555; }
-.cm-s-solidity span.cm-error { background-color: #fdd; }
+.cm-s-solidity span.cm-variable,
+.cm-s-solidity span.cm-variable-2,
+.cm-s-solidity span.cm-parameterValue,
+.cm-s-solidity span.cm-operator,
+.cm-s-solidity span.cm-builtin,
+.cm-s-solidity span.cm-abi,
+.cm-s-solidity span.cm-addressFunction,
+.cm-s-solidity span.cm-mathematicalAndCryptographic,
+.cm-s-solidity span.cm-errorHandling,
+.cm-s-solidity span.cm-qualifier { color: #1f1f1f; }
 
-.cm-s-solidity span.cm-keyword { color: #0000ff; }
-.cm-s-solidity span.cm-keyword.cm-directive, .cm-s-solidity span.cm-keyword.cm-control { color: #af00db; }
-.cm-s-solidity span.cm-keyword.cm-visibility, .cm-s-solidity span.cm-keyword.cm-stateMutability,
-.cm-s-solidity span.cm-keyword.cm-dataLocation, .cm-s-solidity span.cm-keyword.cm-specifier { color: #0070c1; }
-.cm-s-solidity span.cm-keyword.cm-typeName, .cm-s-solidity span.cm-variable.cm-userDefinedType { color: #267f99; }
+.cm-s-solidity span.cm-keyword,
+.cm-s-solidity span.cm-keyword.cm-directive,
+.cm-s-solidity span.cm-keyword.cm-declaration,
+.cm-s-solidity span.cm-keyword.cm-visibility,
+.cm-s-solidity span.cm-keyword.cm-stateMutability,
+.cm-s-solidity span.cm-keyword.cm-dataLocation,
+.cm-s-solidity span.cm-keyword.cm-specifier,
+.cm-s-solidity span.cm-keyword.cm-control,
+.cm-s-solidity span.cm-atom,
+.cm-s-solidity span.cm-contractRelated { color: #0000ff; }
+
+.cm-s-solidity span.cm-keyword.cm-typeName,
+.cm-s-solidity span.cm-variable.cm-userDefinedType { color: #267f99; }
+
+.cm-s-solidity span.cm-functionName { color: #795e26; }
+.cm-s-solidity span.cm-string,
+.cm-s-solidity span.cm-link { color: #a31515; }
+.cm-s-solidity span.cm-number,
+.cm-s-solidity span.cm-etherUnit,
+.cm-s-solidity span.cm-version { color: #098658; }
+.cm-s-solidity span.cm-comment,
+.cm-s-solidity span.cm-doc,
+.cm-s-solidity span.cm-docReserve { color: #008000; font-style: italic; }
+.cm-s-solidity span.cm-meta { color: #555; font-style: italic; }
+.cm-s-solidity span.cm-error { background-color: #fdd; }
 
 .cm-s-solidity .CodeMirror-activeline-background { background: #e8f2ff; }
 .cm-s-solidity .CodeMirror-matchingbracket { outline:1px solid grey; color:black !important; }
