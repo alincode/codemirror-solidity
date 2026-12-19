@@ -8557,24 +8557,6 @@
 				yulBuiltinsRemoved.add(`dup${i}`);
 				yulBuiltinsRemoved.add(`swap${i}`);
 			}
-			let keywordCategories = {};
-			function addKeywordCategory(category, words) {
-				for (const word of words.split(" ")) keywordCategories[word] = category;
-			}
-			addKeywordCategory("directive", "pragma solidity abicoder experimental import as from using global");
-			addKeywordCategory("declaration", "contract interface library abstract is function modifier constructor receive fallback event error struct enum returns layout at");
-			addKeywordCategory("visibility", "public private internal external");
-			addKeywordCategory("stateMutability", "pure view payable");
-			addKeywordCategory("dataLocation", "memory storage calldata transient");
-			addKeywordCategory("specifier", "constant immutable virtual override anonymous indexed");
-			addKeywordCategory("typeName", "address bool string byte mapping");
-			addKeywordCategory("control", "if else while do for break continue return try catch switch case default emit unchecked assembly leave");
-			function keywordStyle(word, state) {
-				if (word == "for" && state.usingDirective) return "keyword directive";
-				let category = keywordCategories.hasOwnProperty(word) ? keywordCategories[word] : null;
-				if (!category && (isValidInteger(word) || isValidBytes(word) || isValidFixed(word))) category = "typeName";
-				return category ? "keyword " + category : "keyword";
-			}
 			let natSpecTags = [
 				"title",
 				"author",
@@ -8960,7 +8942,6 @@
 					let style = (state.tokenize || tokenBase)(stream, state);
 					if (style == "comment" || curComment) return style;
 					style = typeInformationMember(stream.current(), style, state);
-					if (style == "keyword") style = keywordStyle(stream.current(), state);
 					if (ctx.align == null) ctx.align = true;
 					if (curPunc == "{") {
 						pushContext(state, stream.column(), "}");
