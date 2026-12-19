@@ -4,29 +4,33 @@
 3	keyword	solidity
 3	version	^0.5.5
 3	-	;
-5	comment	/**
-6	comment	* @dev Collection of functions related to the address type
-7	comment	*/
+5	doc	/**
+6	doc	* 
+6	docReserve	@dev
+6	doc	Collection of functions related to the address type
+7	doc	*/
 8	keyword	library
 8	variable	Address
 8	-	{
-9	comment	/**
-10	comment	* @dev Returns true if `account` is a contract.
-11	comment	*
-12	comment	* [IMPORTANT]
-13	comment	* ====
-14	comment	* It is unsafe to assume that an address for which this function returns
-15	comment	* false is an externally-owned account (EOA) and not a contract.
-16	comment	*
-17	comment	* Among others, `isContract` will return false for the following 
-18	comment	* types of addresses:
-19	comment	*
-20	comment	*  - an externally-owned account
-21	comment	*  - a contract in construction
-22	comment	*  - an address where a contract will be created
-23	comment	*  - an address where a contract lived, but was destroyed
-24	comment	* ====
-25	comment	*/
+9	doc	/**
+10	doc	* 
+10	docReserve	@dev
+10	doc	Returns true if `account` is a contract.
+11	doc	*
+12	doc	* [IMPORTANT]
+13	doc	* ====
+14	doc	* It is unsafe to assume that an address for which this function returns
+15	doc	* false is an externally-owned account (EOA) and not a contract.
+16	doc	*
+17	doc	* Among others, `isContract` will return false for the following 
+18	doc	* types of addresses:
+19	doc	*
+20	doc	*  - an externally-owned account
+21	doc	*  - a contract in construction
+22	doc	*  - an address where a contract will be created
+23	doc	*  - an address where a contract lived, but was destroyed
+24	doc	* ====
+25	doc	*/
 26	keyword	function
 26	functionName	isContract
 26	-	(
@@ -57,7 +61,7 @@
 33	variable	codehash
 33	-	:
 33	operator	=
-33	variable	extcodehash
+33	builtin	extcodehash
 33	-	(
 33	variable	account
 33	-	)
@@ -74,12 +78,14 @@
 34	-	)
 34	-	;
 35	-	}
-37	comment	/**
-38	comment	* @dev Converts an `address` into `address payable`. Note that this is
-39	comment	* simply a type cast: the actual underlying value is not changed.
-40	comment	*
-41	comment	* _Available since v2.4.0._
-42	comment	*/
+37	doc	/**
+38	doc	* 
+38	docReserve	@dev
+38	doc	Converts an `address` into `address payable`. Note that this is
+39	doc	* simply a type cast: the actual underlying value is not changed.
+40	doc	*
+41	doc	* _Available since v2.4.0._
+42	doc	*/
 43	keyword	function
 43	functionName	toPayable
 43	-	(
@@ -104,24 +110,26 @@
 44	-	)
 44	-	;
 45	-	}
-47	comment	/**
-48	comment	* @dev Replacement for Solidity's `transfer`: sends `amount` wei to
-49	comment	* `recipient`, forwarding all available gas and reverting on errors.
-50	comment	*
-51	comment	* https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost
-52	comment	* of certain opcodes, possibly making contracts go over the 2300 gas limit
-53	comment	* imposed by `transfer`, making them unable to receive funds via
-54	comment	* `transfer`. {sendValue} removes this limitation.
-55	comment	*
-56	comment	* https://diligence.consensys.net/posts/2019/09/stop-using-soliditys-transfer-now/[Learn more].
-57	comment	*
-58	comment	* IMPORTANT: because control is transferred to `recipient`, care must be
-59	comment	* taken to not create reentrancy vulnerabilities. Consider using
-60	comment	* {ReentrancyGuard} or the
-61	comment	* https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].
-62	comment	*
-63	comment	* _Available since v2.4.0._
-64	comment	*/
+47	doc	/**
+48	doc	* 
+48	docReserve	@dev
+48	doc	Replacement for Solidity's `transfer`: sends `amount` wei to
+49	doc	* `recipient`, forwarding all available gas and reverting on errors.
+50	doc	*
+51	doc	* https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost
+52	doc	* of certain opcodes, possibly making contracts go over the 2300 gas limit
+53	doc	* imposed by `transfer`, making them unable to receive funds via
+54	doc	* `transfer`. {sendValue} removes this limitation.
+55	doc	*
+56	doc	* https://diligence.consensys.net/posts/2019/09/stop-using-soliditys-transfer-now/[Learn more].
+57	doc	*
+58	doc	* IMPORTANT: because control is transferred to `recipient`, care must be
+59	doc	* taken to not create reentrancy vulnerabilities. Consider using
+60	doc	* {ReentrancyGuard} or the
+61	doc	* https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].
+62	doc	*
+63	doc	* _Available since v2.4.0._
+64	doc	*/
 65	keyword	function
 65	functionName	sendValue
 65	-	(
@@ -156,7 +164,7 @@
 69	operator	=
 69	variable	recipient
 69	addressFunction	.call
-69	number	.
+69	-	.
 69	variable	value
 69	-	(
 69	variable	amount

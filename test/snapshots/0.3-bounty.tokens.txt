@@ -73,7 +73,7 @@
 27	keyword	function
 27	functionName	claim
 27	-	(
-27	parameterValue	Token
+27	variable	Token
 27	parameterValue	target
 27	-	)
 27	-	{
@@ -97,7 +97,7 @@
 31	keyword	if
 31	-	(
 31	parameterValue	target
-31	number	.
+31	-	.
 31	parameterValue	totalSupply
 31	-	(
 31	-	)

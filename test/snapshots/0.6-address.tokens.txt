@@ -5,29 +5,33 @@
 5	keyword	solidity
 5	version	>=0.6.2 <0.8.0
 5	-	;
-7	comment	/**
-8	comment	* @dev Collection of functions related to the address type
-9	comment	*/
+7	doc	/**
+8	doc	* 
+8	docReserve	@dev
+8	doc	Collection of functions related to the address type
+9	doc	*/
 10	keyword	library
 10	variable	Address
 10	-	{
-11	comment	/**
-12	comment	* @dev Returns true if `account` is a contract.
-13	comment	*
-14	comment	* [IMPORTANT]
-15	comment	* ====
-16	comment	* It is unsafe to assume that an address for which this function returns
-17	comment	* false is an externally-owned account (EOA) and not a contract.
-18	comment	*
-19	comment	* Among others, `isContract` will return false for the following
-20	comment	* types of addresses:
-21	comment	*
-22	comment	*  - an externally-owned account
-23	comment	*  - a contract in construction
-24	comment	*  - an address where a contract will be created
-25	comment	*  - an address where a contract lived, but was destroyed
-26	comment	* ====
-27	comment	*/
+11	doc	/**
+12	doc	* 
+12	docReserve	@dev
+12	doc	Returns true if `account` is a contract.
+13	doc	*
+14	doc	* [IMPORTANT]
+15	doc	* ====
+16	doc	* It is unsafe to assume that an address for which this function returns
+17	doc	* false is an externally-owned account (EOA) and not a contract.
+18	doc	*
+19	doc	* Among others, `isContract` will return false for the following
+20	doc	* types of addresses:
+21	doc	*
+22	doc	*  - an externally-owned account
+23	doc	*  - a contract in construction
+24	doc	*  - an address where a contract will be created
+25	doc	*  - an address where a contract lived, but was destroyed
+26	doc	* ====
+27	doc	*/
 28	keyword	function
 28	functionName	isContract
 28	-	(
@@ -53,7 +57,7 @@
 35	variable	size
 35	-	:
 35	operator	=
-35	variable	extcodesize
+35	builtin	extcodesize
 35	-	(
 35	variable	account
 35	-	)
@@ -64,22 +68,24 @@
 36	number	0
 36	-	;
 37	-	}
-39	comment	/**
-40	comment	* @dev Replacement for Solidity's `transfer`: sends `amount` wei to
-41	comment	* `recipient`, forwarding all available gas and reverting on errors.
-42	comment	*
-43	comment	* https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost
-44	comment	* of certain opcodes, possibly making contracts go over the 2300 gas limit
-45	comment	* imposed by `transfer`, making them unable to receive funds via
-46	comment	* `transfer`. {sendValue} removes this limitation.
-47	comment	*
-48	comment	* https://diligence.consensys.net/posts/2019/09/stop-using-soliditys-transfer-now/[Learn more].
-49	comment	*
-50	comment	* IMPORTANT: because control is transferred to `recipient`, care must be
-51	comment	* taken to not create reentrancy vulnerabilities. Consider using
-52	comment	* {ReentrancyGuard} or the
-53	comment	* https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].
-54	comment	*/
+39	doc	/**
+40	doc	* 
+40	docReserve	@dev
+40	doc	Replacement for Solidity's `transfer`: sends `amount` wei to
+41	doc	* `recipient`, forwarding all available gas and reverting on errors.
+42	doc	*
+43	doc	* https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost
+44	doc	* of certain opcodes, possibly making contracts go over the 2300 gas limit
+45	doc	* imposed by `transfer`, making them unable to receive funds via
+46	doc	* `transfer`. {sendValue} removes this limitation.
+47	doc	*
+48	doc	* https://diligence.consensys.net/posts/2019/09/stop-using-soliditys-transfer-now/[Learn more].
+49	doc	*
+50	doc	* IMPORTANT: because control is transferred to `recipient`, care must be
+51	doc	* taken to not create reentrancy vulnerabilities. Consider using
+52	doc	* {ReentrancyGuard} or the
+53	doc	* https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].
+54	doc	*/
 55	keyword	function
 55	functionName	sendValue
 55	-	(
@@ -131,24 +137,26 @@
 60	-	)
 60	-	;
 61	-	}
-63	comment	/**
-64	comment	* @dev Performs a Solidity function call using a low level `call`. A
-65	comment	* plain`call` is an unsafe replacement for a function call: use this
-66	comment	* function instead.
-67	comment	*
-68	comment	* If `target` reverts with a revert reason, it is bubbled up by this
-69	comment	* function (like regular Solidity function calls).
-70	comment	*
-71	comment	* Returns the raw returned data. To convert to the expected return value,
-72	comment	* use https://solidity.readthedocs.io/en/latest/units-and-global-variables.html?highlight=abi.decode#abi-encoding-and-decoding-functions[`abi.decode`].
-73	comment	*
-74	comment	* Requirements:
-75	comment	*
-76	comment	* - `target` must be a contract.
-77	comment	* - calling `target` with `data` must not revert.
-78	comment	*
-79	comment	* _Available since v3.1._
-80	comment	*/
+63	doc	/**
+64	doc	* 
+64	docReserve	@dev
+64	doc	Performs a Solidity function call using a low level `call`. A
+65	doc	* plain`call` is an unsafe replacement for a function call: use this
+66	doc	* function instead.
+67	doc	*
+68	doc	* If `target` reverts with a revert reason, it is bubbled up by this
+69	doc	* function (like regular Solidity function calls).
+70	doc	*
+71	doc	* Returns the raw returned data. To convert to the expected return value,
+72	doc	* use https://solidity.readthedocs.io/en/latest/units-and-global-variables.html?highlight=abi.decode#abi-encoding-and-decoding-functions[`abi.decode`].
+73	doc	*
+74	doc	* Requirements:
+75	doc	*
+76	doc	* - `target` must be a contract.
+77	doc	* - calling `target` with `data` must not revert.
+78	doc	*
+79	doc	* _Available since v3.1._
+80	doc	*/
 81	keyword	function
 81	functionName	functionCall
 81	-	(
@@ -177,12 +185,14 @@
 82	-	)
 82	-	;
 83	-	}
-85	comment	/**
-86	comment	* @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`], but with
-87	comment	* `errorMessage` as a fallback revert reason when `target` reverts.
-88	comment	*
-89	comment	* _Available since v3.1._
-90	comment	*/
+85	doc	/**
+86	doc	* 
+86	docReserve	@dev
+86	doc	Same as {xref-Address-functionCall-address-bytes-}[`functionCall`], but with
+87	doc	* `errorMessage` as a fallback revert reason when `target` reverts.
+88	doc	*
+89	doc	* _Available since v3.1._
+90	doc	*/
 91	keyword	function
 91	functionName	functionCall
 91	-	(
@@ -217,17 +227,19 @@
 92	-	)
 92	-	;
 93	-	}
-95	comment	/**
-96	comment	* @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],
-97	comment	* but also transferring `value` wei to `target`.
-98	comment	*
-99	comment	* Requirements:
-100	comment	*
-101	comment	* - the calling contract must have an ETH balance of at least `value`.
-102	comment	* - the called Solidity function must be `payable`.
-103	comment	*
-104	comment	* _Available since v3.1._
-105	comment	*/
+95	doc	/**
+96	doc	* 
+96	docReserve	@dev
+96	doc	Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],
+97	doc	* but also transferring `value` wei to `target`.
+98	doc	*
+99	doc	* Requirements:
+100	doc	*
+101	doc	* - the calling contract must have an ETH balance of at least `value`.
+102	doc	* - the called Solidity function must be `payable`.
+103	doc	*
+104	doc	* _Available since v3.1._
+105	doc	*/
 106	keyword	function
 106	functionName	functionCallWithValue
 106	-	(
@@ -261,12 +273,14 @@
 107	-	)
 107	-	;
 108	-	}
-110	comment	/**
-111	comment	* @dev Same as {xref-Address-functionCallWithValue-address-bytes-uint256-}[`functionCallWithValue`], but
-112	comment	* with `errorMessage` as a fallback revert reason when `target` reverts.
-113	comment	*
-114	comment	* _Available since v3.1._
-115	comment	*/
+110	doc	/**
+111	doc	* 
+111	docReserve	@dev
+111	doc	Same as {xref-Address-functionCallWithValue-address-bytes-uint256-}[`functionCallWithValue`], but
+112	doc	* with `errorMessage` as a fallback revert reason when `target` reverts.
+113	doc	*
+114	doc	* _Available since v3.1._
+115	doc	*/
 116	keyword	function
 116	functionName	functionCallWithValue
 116	-	(
@@ -346,12 +360,14 @@
 122	-	)
 122	-	;
 123	-	}
-125	comment	/**
-126	comment	* @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],
-127	comment	* but performing a static call.
-128	comment	*
-129	comment	* _Available since v3.3._
-130	comment	*/
+125	doc	/**
+126	doc	* 
+126	docReserve	@dev
+126	doc	Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],
+127	doc	* but performing a static call.
+128	doc	*
+129	doc	* _Available since v3.3._
+130	doc	*/
 131	keyword	function
 131	functionName	functionStaticCall
 131	-	(
@@ -381,12 +397,14 @@
 132	-	)
 132	-	;
 133	-	}
-135	comment	/**
-136	comment	* @dev Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],
-137	comment	* but performing a static call.
-138	comment	*
-139	comment	* _Available since v3.3._
-140	comment	*/
+135	doc	/**
+136	doc	* 
+136	docReserve	@dev
+136	doc	Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],
+137	doc	* but performing a static call.
+138	doc	*
+139	doc	* _Available since v3.3._
+140	doc	*/
 141	keyword	function
 141	functionName	functionStaticCall
 141	-	(
@@ -446,12 +464,14 @@
 146	-	)
 146	-	;
 147	-	}
-149	comment	/**
-150	comment	* @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],
-151	comment	* but performing a delegate call.
-152	comment	*
-153	comment	* _Available since v3.4._
-154	comment	*/
+149	doc	/**
+150	doc	* 
+150	docReserve	@dev
+150	doc	Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],
+151	doc	* but performing a delegate call.
+152	doc	*
+153	doc	* _Available since v3.4._
+154	doc	*/
 155	keyword	function
 155	functionName	functionDelegateCall
 155	-	(
@@ -480,12 +500,14 @@
 156	-	)
 156	-	;
 157	-	}
-159	comment	/**
-160	comment	* @dev Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],
-161	comment	* but performing a delegate call.
-162	comment	*
-163	comment	* _Available since v3.4._
-164	comment	*/
+159	doc	/**
+160	doc	* 
+160	docReserve	@dev
+160	doc	Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],
+161	doc	* but performing a delegate call.
+162	doc	*
+163	doc	* _Available since v3.4._
+164	doc	*/
 165	keyword	function
 165	functionName	functionDelegateCall
 165	-	(
@@ -581,7 +603,7 @@
 178	keyword	if
 178	-	(
 178	variable	returndata
-178	number	.
+178	-	.
 178	variable	length
 178	operator	>
 178	number	0
@@ -595,13 +617,13 @@
 183	variable	returndata_size
 183	-	:
 183	operator	=
-183	variable	mload
+183	builtin	mload
 183	-	(
 183	variable	returndata
 183	-	)
 184	errorHandling	revert
 184	-	(
-184	variable	add
+184	builtin	add
 184	-	(
 184	number	32
 184	-	,

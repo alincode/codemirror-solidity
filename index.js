@@ -65,6 +65,7 @@ CodeMirror.defineMode('solidity', function (config) {
     address: true,
     contract: true,
     function: true,
+    modifier: true,
     struct: true,
   }
 
@@ -215,6 +216,33 @@ CodeMirror.defineMode('solidity', function (config) {
     'codehash',
   ]
 
+  // EVM built-in functions of inline assembly (Yul), from YulEVMBuiltin in
+  // docs/grammar/SolidityLexer.g4, plus codecopy and codesize, which that rule
+  // leaves out but docs/yul.rst lists. Words that already have a style
+  // (return, revert, keccak256, address, byte, ...) keep it.
+  let yulBuiltins = new Set(
+    (
+      'stop add sub mul div sdiv mod smod exp not lt gt slt sgt eq iszero and or xor byte ' +
+      'shl shr sar clz addmod mulmod signextend keccak256 pop mload mstore mstore8 sload sstore ' +
+      'tload tstore msize gas address balance selfbalance caller callvalue calldataload ' +
+      'calldatasize calldatacopy extcodesize extcodecopy returndatasize returndatacopy mcopy ' +
+      'extcodehash create create2 call callcode delegatecall staticcall return revert ' +
+      'selfdestruct invalid log0 log1 log2 log3 log4 chainid origin gasprice blockhash blobhash ' +
+      'coinbase timestamp number difficulty prevrandao gaslimit basefee blobbasefee slotnum ' +
+      'codecopy codesize'
+    ).split(' ')
+  )
+
+  // Instructions that inline assembly no longer accepts: jumps and stack
+  // instructions ("loose assembly", removed in 0.5.0) and pc (removed in
+  // 0.7.0). Kept so that code written for old versions highlights as before.
+  // sha3 and suicide are in keywordsRemoved.
+  let yulBuiltinsRemoved = new Set(['jump', 'jumpi', 'pc'])
+  for (let i = 1; i <= 16; i++) {
+    yulBuiltinsRemoved.add(`dup${i}`)
+    yulBuiltinsRemoved.add(`swap${i}`)
+  }
+
   let natSpecTags = ['title', 'author', 'notice', 'dev', 'param', 'return', 'inheritdoc', 'custom']
 
   // let functionStructureStage = [{
@@ -241,6 +269,26 @@ CodeMirror.defineMode('solidity', function (config) {
   let isNegativeChar = /[-]/
 
   let curPunc
+  let curComment
+
+  // type(C).interfaceId: the members of `type(X)`. The stage says how far we
+  // are into `type ( ... ) . name`; every other token starts over.
+  let typeInformationMembers = ['min', 'max', 'name', 'creationCode', 'runtimeCode', 'interfaceId']
+  function typeInformationMember(text, style, state) {
+    const stage = state.typeStage
+    state.typeStage = 0
+    if (style == 'keyword' && text == 'type') state.typeStage = 1
+    else if (stage == 1 && text == '(') {
+      state.typeStage = 2
+      state.typeDepth = 1
+    } else if (stage == 2) {
+      if (text == '(') state.typeDepth++
+      if (text == ')') state.typeDepth--
+      state.typeStage = state.typeDepth ? 2 : 3
+    } else if (stage == 3 && text == '.') state.typeStage = 4
+    else if (stage == 4 && typeInformationMembers.includes(text)) return 'builtin'
+    return style
+  }
 
   function tokenBase(stream, state) {
     let ch = stream.next()
@@ -268,17 +316,17 @@ CodeMirror.defineMode('solidity', function (config) {
 
     if (ch == '/') {
       if (stream.eat('*')) {
+        // `/**` starts a NatSpec comment, but `/**/` and `/***` do not (solc scanner).
+        if (stream.match(/^\*(?![*\/])/)) {
+          state.tokenize = tokenDocComment
+          return tokenDocComment(stream, state)
+        }
         state.tokenize = tokenComment
         return tokenComment(stream, state)
       }
       if (stream.match(/\/{2}/)) {
-        while ((ch = stream.next())) {
-          if (ch == '@') {
-            stream.backUp(1)
-            state.grammar = 'doc'
-            break
-          }
-        }
+        if (stream.eol()) return 'doc'
+        state.tokenize = tokenLineDocComment
         return 'doc'
       }
 
@@ -314,6 +362,11 @@ CodeMirror.defineMode('solidity', function (config) {
     if (cur == 'using') state.usingDirective = true
     if (cur == 'import') state.importDirective = true
     if (cur == 'assembly') state.assemblyPending = true
+
+    // try ... catch Error(string memory reason) / catch Panic(uint code)
+    let afterCatch = state.lastWord == 'catch'
+    state.lastWord = cur
+    if (afterCatch && (cur == 'Error' || cur == 'Panic') && stream.match(/^\s*\(/, false)) return 'errorHandling'
 
     let contextStyle = contextualKeyword(cur, stream, state)
     if (contextStyle) return contextStyle
@@ -383,9 +436,22 @@ CodeMirror.defineMode('solidity', function (config) {
     )
       return 'abi'
 
+    if ((yulBuiltins.has(cur) || yulBuiltinsRemoved.has(cur)) && inAssembly(state)) return 'builtin'
+
     let style = updateHexLiterals(cur, stream)
     if (style != null) return style
 
+    // In a parameter list, a name followed by another name is a type:
+    // `Shares amount`, `IERC20 token`, `Position memory p`. This also covers
+    // enums, user-defined value types and imported types, which are not in
+    // contractList.
+    if (
+      (state.lastToken == 'functionName(' || state.lastToken == 'returns(') &&
+      stream.match(/^\s+[A-Za-z_$]/, false)
+    ) {
+      state.lastToken += 'variable'
+      return 'variable'
+    }
     if (
       (state.lastToken == 'functionName(' || state.lastToken == 'returns(') &&
       state.contractList.propertyIsEnumerable(cur)
@@ -401,6 +467,12 @@ CodeMirror.defineMode('solidity', function (config) {
       }
       //state.parasMode = isNaN(state.parasMode) ? 1 : state.functionLayerCount++;
       state.para += 'functionName'
+      return 'functionName'
+    }
+
+    // modifier onlyOwner() { ... }
+    if (state.lastToken == 'modifier') {
+      state.lastToken = null
       return 'functionName'
     }
 
@@ -456,6 +528,44 @@ CodeMirror.defineMode('solidity', function (config) {
       maybeEnd = ch == '*'
     }
     return 'comment'
+  }
+
+  // The rest of a /// NatSpec line: tags such as @notice get the docReserve
+  // style (a whole @custom:name too), everything else the doc style, even
+  // numbers, `-` and `...` that would be code elsewhere.
+  function tokenLineDocComment(stream, state) {
+    if (stream.match(/^@[\w-]+(?::[\w-]+)?/)) {
+      if (stream.eol()) state.tokenize = tokenBase
+      let tag = stream.current().substr(1)
+      return natSpecTags.includes(tag.split(':')[0]) ? 'docReserve' : 'doc'
+    }
+    let ch
+    while ((ch = stream.peek()) != null) {
+      if (ch == '@' && stream.pos > stream.start) break
+      stream.next()
+    }
+    if (stream.eol()) state.tokenize = tokenBase
+    return 'doc'
+  }
+
+  // The inside of a /** ... */ NatSpec comment: tags such as @notice get the
+  // docReserve style, the rest the doc style (like a /// comment).
+  function tokenDocComment(stream, state) {
+    curComment = true
+    if (stream.match(/^@\w+/) && natSpecTags.includes(stream.current().substr(1))) return 'docReserve'
+    let maybeEnd = false,
+      ch
+    while ((ch = stream.peek()) != null) {
+      if (ch == '/' && maybeEnd) {
+        stream.next()
+        state.tokenize = tokenBase
+        break
+      }
+      if (ch == '@' && stream.pos > stream.start) break
+      maybeEnd = ch == '*'
+      stream.next()
+    }
+    return 'doc'
   }
 
   // Words that are keywords only in one place and ordinary names elsewhere
@@ -518,11 +628,12 @@ CodeMirror.defineMode('solidity', function (config) {
   function isNumber(ch, stream) {
     if (/[\d\.]/.test(ch)) {
       if (ch == '.') {
-        stream.match(/^[0-9]+([eE][\-+]?[0-9]+)?/)
+        // A `.` that is not followed by a digit is a member access, not a number.
+        if (!stream.match(/^[0-9]+([eE][\-+]?[0-9]+)?/)) return false
       } else if (ch == '0') {
-        stream.match(/^[xX][0-9a-fA-F]+/) || stream.match(/^0[0-7]+/)
+        stream.match(/^[xX][0-9a-fA-F_]+/) || stream.match(/^0[0-7]+/)
       } else {
-        stream.match(/^[0-9]*\.?[0-9]*([eE][\-+]?[0-9]+)?/)
+        stream.match(/^[0-9_]*\.?[0-9_]*([eE][\-+]?[0-9_]+)?/)
       }
       return true
     }
@@ -659,9 +770,11 @@ CodeMirror.defineMode('solidity', function (config) {
       }
       if (stream.eatSpace()) return null
       curPunc = null
+      curComment = false
       let style = (state.tokenize || tokenBase)(stream, state)
 
-      if (style == 'comment') return style
+      if (style == 'comment' || curComment) return style
+      style = typeInformationMember(stream.current(), style, state)
       if (ctx.align == null) ctx.align = true
 
       if (curPunc == '{') {

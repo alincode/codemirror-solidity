@@ -48,3 +48,39 @@ test(`${official.version} has no Yul keyword the mode does not handle`, () => {
     []
   )
 })
+
+// EVM built-in functions are highlighted only inside an assembly block (see
+// test/yul-builtins.test.js). Some keep a style they already had elsewhere
+// (return, revert, keccak256, address, byte, ...), so any style will do.
+function styleInAssembly(word) {
+  let found
+  CodeMirror.runMode(`assembly { ${word} }`, MIME, (text, style) => {
+    if (found === undefined && text === word) found = style
+  })
+  return found
+}
+
+for (const word of official.yulBuiltins) {
+  test(`${official.version} Yul built-in function is highlighted in assembly: ${word}`, () => {
+    const style = styleInAssembly(word)
+    assert.ok(style && style !== 'variable', `"${word}" is styled ${style}`)
+  })
+}
+
+// NatSpec tags are highlighted in /// and /** */ comments. @custom stands for
+// every @custom:<name> tag.
+function tagStyle(comment, tag) {
+  let found
+  CodeMirror.runMode(comment, MIME, (text, style) => {
+    if (found === undefined && text.startsWith(`@${tag}`)) found = style
+  })
+  return found
+}
+
+for (const tag of official.natspecTags) {
+  const written = tag === 'custom' ? '@custom:example' : `@${tag}`
+  test(`${official.version} NatSpec tag is highlighted: @${tag}`, () => {
+    assert.equal(tagStyle(`/// ${written} text`, tag), 'docReserve', '/// comment')
+    assert.equal(tagStyle(`/** ${written} text */`, tag), 'docReserve', '/** */ comment')
+  })
+}

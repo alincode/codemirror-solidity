@@ -8,24 +8,26 @@
 7	keyword	import
 7	string	"./escrow/Escrow.sol"
 7	-	;
-9	comment	/**
-10	comment	* @dev Simple implementation of a
-11	comment	* https://consensys.github.io/smart-contract-best-practices/recommendations/#favor-pull-over-push-for-external-calls[pull-payment]
-12	comment	* strategy, where the paying contract doesn't interact directly with the
-13	comment	* receiver account, which must withdraw its payments itself.
-14	comment	*
-15	comment	* Pull-payments are often considered the best practice when it comes to sending
-16	comment	* Ether, security-wise. It prevents recipients from blocking execution, and
-17	comment	* eliminates reentrancy concerns.
-18	comment	*
-19	comment	* TIP: If you would like to learn more about reentrancy and alternative ways
-20	comment	* to protect against it, check out our blog post
-21	comment	* https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].
-22	comment	*
-23	comment	* To use, derive from the `PullPayment` contract, and use {_asyncTransfer}
-24	comment	* instead of Solidity's `transfer` function. Payees can query their due
-25	comment	* payments with {payments}, and retrieve them with {withdrawPayments}.
-26	comment	*/
+9	doc	/**
+10	doc	* 
+10	docReserve	@dev
+10	doc	Simple implementation of a
+11	doc	* https://consensys.github.io/smart-contract-best-practices/recommendations/#favor-pull-over-push-for-external-calls[pull-payment]
+12	doc	* strategy, where the paying contract doesn't interact directly with the
+13	doc	* receiver account, which must withdraw its payments itself.
+14	doc	*
+15	doc	* Pull-payments are often considered the best practice when it comes to sending
+16	doc	* Ether, security-wise. It prevents recipients from blocking execution, and
+17	doc	* eliminates reentrancy concerns.
+18	doc	*
+19	doc	* TIP: If you would like to learn more about reentrancy and alternative ways
+20	doc	* to protect against it, check out our blog post
+21	doc	* https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].
+22	doc	*
+23	doc	* To use, derive from the `PullPayment` contract, and use {_asyncTransfer}
+24	doc	* instead of Solidity's `transfer` function. Payees can query their due
+25	doc	* payments with {payments}, and retrieve them with {withdrawPayments}.
+26	doc	*/
 27	keyword	abstract
 27	keyword	contract
 27	variable	PullPayment
@@ -46,20 +48,24 @@
 31	-	)
 31	-	;
 32	-	}
-34	comment	/**
-35	comment	* @dev Withdraw accumulated payments, forwarding all gas to the recipient.
-36	comment	*
-37	comment	* Note that _any_ account can call this function, not just the `payee`.
-38	comment	* This means that contracts unaware of the `PullPayment` protocol can still
-39	comment	* receive funds this way, by having a separate account call
-40	comment	* {withdrawPayments}.
-41	comment	*
-42	comment	* WARNING: Forwarding all gas opens the door to reentrancy vulnerabilities.
-43	comment	* Make sure you trust the recipient, or are either following the
-44	comment	* checks-effects-interactions pattern or using {ReentrancyGuard}.
-45	comment	*
-46	comment	* @param payee Whose payments will be withdrawn.
-47	comment	*/
+34	doc	/**
+35	doc	* 
+35	docReserve	@dev
+35	doc	Withdraw accumulated payments, forwarding all gas to the recipient.
+36	doc	*
+37	doc	* Note that _any_ account can call this function, not just the `payee`.
+38	doc	* This means that contracts unaware of the `PullPayment` protocol can still
+39	doc	* receive funds this way, by having a separate account call
+40	doc	* {withdrawPayments}.
+41	doc	*
+42	doc	* WARNING: Forwarding all gas opens the door to reentrancy vulnerabilities.
+43	doc	* Make sure you trust the recipient, or are either following the
+44	doc	* checks-effects-interactions pattern or using {ReentrancyGuard}.
+45	doc	*
+46	doc	* 
+46	docReserve	@param
+46	doc	payee Whose payments will be withdrawn.
+47	doc	*/
 48	keyword	function
 48	functionName	withdrawPayments
 48	-	(
@@ -71,17 +77,21 @@
 48	keyword	virtual
 48	-	{
 49	variable	_escrow
-49	number	.
+49	-	.
 49	variable	withdraw
 49	-	(
 49	variable	payee
 49	-	)
 49	-	;
 50	-	}
-52	comment	/**
-53	comment	* @dev Returns the payments owed to an address.
-54	comment	* @param dest The creditor's address.
-55	comment	*/
+52	doc	/**
+53	doc	* 
+53	docReserve	@dev
+53	doc	Returns the payments owed to an address.
+54	doc	* 
+54	docReserve	@param
+54	doc	dest The creditor's address.
+55	doc	*/
 56	keyword	function
 56	functionName	payments
 56	-	(
@@ -97,21 +107,27 @@
 56	-	{
 57	keyword	return
 57	variable	_escrow
-57	number	.
+57	-	.
 57	variable	depositsOf
 57	-	(
 57	variable	dest
 57	-	)
 57	-	;
 58	-	}
-60	comment	/**
-61	comment	* @dev Called by the payer to store the sent amount as credit to be pulled.
-62	comment	* Funds sent in this way are stored in an intermediate {Escrow} contract, so
-63	comment	* there is no danger of them being spent before withdrawal.
-64	comment	*
-65	comment	* @param dest The destination address of the funds.
-66	comment	* @param amount The amount to transfer.
-67	comment	*/
+60	doc	/**
+61	doc	* 
+61	docReserve	@dev
+61	doc	Called by the payer to store the sent amount as credit to be pulled.
+62	doc	* Funds sent in this way are stored in an intermediate {Escrow} contract, so
+63	doc	* there is no danger of them being spent before withdrawal.
+64	doc	*
+65	doc	* 
+65	docReserve	@param
+65	doc	dest The destination address of the funds.
+66	doc	* 
+66	docReserve	@param
+66	doc	amount The amount to transfer.
+67	doc	*/
 68	keyword	function
 68	functionName	_asyncTransfer
 68	-	(
@@ -125,7 +141,7 @@
 68	keyword	virtual
 68	-	{
 69	variable	_escrow
-69	number	.
+69	-	.
 69	variable	deposit
 69	-	{
 69	variable	value

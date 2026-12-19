@@ -13,15 +13,19 @@
 8	keyword	from
 8	string	"./TransientSlot.sol"
 8	-	;
-10	comment	/**
-11	comment	* @dev Variant of {ReentrancyGuard} that uses transient storage.
-12	comment	*
-13	comment	* NOTE: This variant only works on networks where EIP-1153 is available.
-14	comment	*
-15	comment	* _Available since v5.1._
-16	comment	*
-17	comment	* @custom:stateless
-18	comment	*/
+10	doc	/**
+11	doc	* 
+11	docReserve	@dev
+11	doc	Variant of {ReentrancyGuard} that uses transient storage.
+12	doc	*
+13	doc	* NOTE: This variant only works on networks where EIP-1153 is available.
+14	doc	*
+15	doc	* _Available since v5.1._
+16	doc	*
+17	doc	* 
+17	docReserve	@custom
+17	doc	:stateless
+18	doc	*/
 19	keyword	abstract
 19	keyword	contract
 19	variable	ReentrancyGuardTransient
@@ -39,23 +43,27 @@
 23	operator	=
 24	number	0x9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00
 24	-	;
-26	comment	/**
-27	comment	* @dev Unauthorized reentrant call.
-28	comment	*/
+26	doc	/**
+27	doc	* 
+27	docReserve	@dev
+27	doc	Unauthorized reentrant call.
+28	doc	*/
 29	keyword	error
 29	variable	ReentrancyGuardReentrantCall
 29	-	(
 29	-	)
 29	-	;
-31	comment	/**
-32	comment	* @dev Prevents a contract from calling itself, directly or indirectly.
-33	comment	* Calling a `nonReentrant` function from another `nonReentrant`
-34	comment	* function is not supported. It is possible to prevent this from happening
-35	comment	* by making the `nonReentrant` function external, and making it call a
-36	comment	* `private` function that does the actual work.
-37	comment	*/
+31	doc	/**
+32	doc	* 
+32	docReserve	@dev
+32	doc	Prevents a contract from calling itself, directly or indirectly.
+33	doc	* Calling a `nonReentrant` function from another `nonReentrant`
+34	doc	* function is not supported. It is possible to prevent this from happening
+35	doc	* by making the `nonReentrant` function external, and making it call a
+36	doc	* `private` function that does the actual work.
+37	doc	*/
 38	keyword	modifier
-38	variable	nonReentrant
+38	functionName	nonReentrant
 38	-	(
 38	-	)
 38	-	{
@@ -70,16 +78,18 @@
 41	-	)
 41	-	;
 42	-	}
-44	comment	/**
-45	comment	* @dev A `view` only version of {nonReentrant}. Use to block view functions
-46	comment	* from being called, preventing reading from inconsistent contract state.
-47	comment	*
-48	comment	* CAUTION: This is a "view" modifier and does not change the reentrancy
-49	comment	* status. Use it only on view functions. For payable or non-payable functions,
-50	comment	* use the standard {nonReentrant} modifier instead.
-51	comment	*/
+44	doc	/**
+45	doc	* 
+45	docReserve	@dev
+45	doc	A `view` only version of {nonReentrant}. Use to block view functions
+46	doc	* from being called, preventing reading from inconsistent contract state.
+47	doc	*
+48	doc	* CAUTION: This is a "view" modifier and does not change the reentrancy
+49	doc	* status. Use it only on view functions. For payable or non-payable functions,
+50	doc	* use the standard {nonReentrant} modifier instead.
+51	doc	*/
 52	keyword	modifier
-52	variable	nonReentrantView
+52	functionName	nonReentrantView
 52	-	(
 52	-	)
 52	-	{
@@ -126,11 +136,11 @@
 68	variable	_reentrancyGuardStorageSlot
 68	-	(
 68	-	)
-68	number	.
+68	-	.
 68	variable	asBoolean
 68	-	(
 68	-	)
-68	number	.
+68	-	.
 68	variable	tstore
 68	-	(
 68	atom	true
@@ -146,21 +156,23 @@
 72	variable	_reentrancyGuardStorageSlot
 72	-	(
 72	-	)
-72	number	.
+72	-	.
 72	variable	asBoolean
 72	-	(
 72	-	)
-72	number	.
+72	-	.
 72	variable	tstore
 72	-	(
 72	atom	false
 72	-	)
 72	-	;
 73	-	}
-75	comment	/**
-76	comment	* @dev Returns true if the reentrancy guard is currently set to "entered", which indicates there is a
-77	comment	* `nonReentrant` function in the call stack.
-78	comment	*/
+75	doc	/**
+76	doc	* 
+76	docReserve	@dev
+76	doc	Returns true if the reentrancy guard is currently set to "entered", which indicates there is a
+77	doc	* `nonReentrant` function in the call stack.
+78	doc	*/
 79	keyword	function
 79	functionName	_reentrancyGuardEntered
 79	-	(
@@ -176,11 +188,11 @@
 80	variable	_reentrancyGuardStorageSlot
 80	-	(
 80	-	)
-80	number	.
+80	-	.
 80	variable	asBoolean
 80	-	(
 80	-	)
-80	number	.
+80	-	.
 80	variable	tload
 80	-	(
 80	-	)
