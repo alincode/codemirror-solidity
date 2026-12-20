@@ -1,0 +1,383 @@
+@top SourceFile { topLevel* }
+
+@precedence {
+  fnattr,
+  else,
+  member,
+  call,
+  postfix,
+  prefix,
+  exp @right,
+  times @left,
+  plus @left,
+  shift @left,
+  bitand @left,
+  bitxor @left,
+  bitor @left,
+  rel @left,
+  equal @left,
+  and @left,
+  or @left,
+  ternary @right,
+  assign @right
+}
+
+@skip { whitespace | LineComment | BlockComment | DocComment }
+
+kw<term> { @specialize[@name={term}]<identifier, term> }
+ckw<term> { @extend[@name={term}]<identifier, term> }
+
+topLevel[@isGroup=Declaration] {
+  PragmaDirective |
+  ImportDirective |
+  UsingDirective |
+  ContractDeclaration |
+  FunctionDeclaration |
+  StructDeclaration |
+  EnumDeclaration |
+  EventDeclaration |
+  ErrorDeclaration |
+  TypeDeclaration |
+  VariableDeclaration
+}
+
+PragmaDirective { kw<"pragma"> PragmaName PragmaValue? ";" }
+PragmaName { identifier }
+
+ImportDirective {
+  kw<"import"> (
+    String importAlias? |
+    "*" kw<"as"> VariableDefinition ckw<"from"> String |
+    "{" commaSep<ImportedName> "}" ckw<"from"> String
+  ) ";"
+}
+
+importAlias { kw<"as"> VariableDefinition }
+ImportedName { VariableName importAlias? }
+
+UsingDirective {
+  kw<"using"> (TypePath | "{" commaSep<UsingItem> "}") kw<"for"> ("*" | Type) ckw<"global">? ";"
+}
+
+UsingItem { TypePath (kw<"as"> usingOperator)? }
+usingOperator { "+" | "-" | "*" | "/" | "%" | "&" | "|" | "^" | "~" | "==" | "!=" | "<" | "<=" | ">" | ">=" }
+
+ContractDeclaration {
+  kw<"abstract">? (kw<"contract"> | kw<"interface"> | kw<"library">) TypeDefinition
+  StorageLayout?
+  Inheritance?
+  ContractBody
+}
+
+StorageLayout { ckw<"layout"> ckw<"at"> expression ~brace }
+Inheritance { kw<"is"> commaSep<InheritanceItem> }
+InheritanceItem { TypePath ArgumentList? }
+
+ContractBody { "{" member* "}" }
+
+member[@isGroup=Declaration] {
+  FunctionDeclaration |
+  ConstructorDeclaration |
+  SpecialFunctionDeclaration |
+  ModifierDeclaration |
+  StructDeclaration |
+  EnumDeclaration |
+  EventDeclaration |
+  ErrorDeclaration |
+  TypeDeclaration |
+  UsingDirective |
+  VariableDeclaration
+}
+
+FunctionDeclaration {
+  kw<"function"> (FunctionDefinition ParameterList funcAttribute* Returns? (";" | Block) | ParameterList ~fnType funcAttribute* ~fnType Block)
+}
+
+ConstructorDeclaration { kw<"constructor"> ParameterList funcAttribute* Block }
+
+SpecialFunctionDeclaration {
+  (kw<"fallback"> | kw<"receive">) ParameterList funcAttribute* Returns? (";" | Block)
+}
+
+ModifierDeclaration {
+  kw<"modifier"> FunctionDefinition ParameterList? (kw<"virtual"> | Override)* (";" | Block)
+}
+
+Returns { kw<"returns"> ParameterList }
+
+visMut { Visibility | StateMutability }
+
+funcAttribute { visMut ~fa | kw<"virtual"> | Override | ModifierInvocation }
+
+Visibility { kw<"public"> | kw<"private"> | kw<"internal"> | kw<"external"> }
+StateMutability { kw<"pure"> | kw<"view"> | kw<"payable"> | kw<"constant"> }
+Override { kw<"override"> ("(" commaSep<TypePath> ")")? }
+ModifierInvocation { TypePath ArgumentList? }
+
+ParameterList { "(" commaSep<Parameter> ")" }
+Parameter { Type (DataLocation | kw<"indexed">)* VariableDefinition? }
+
+StructDeclaration { kw<"struct"> TypeDefinition "{" (Type PropertyDefinition ";")* "}" }
+EnumDeclaration { kw<"enum"> TypeDefinition "{" commaSep<PropertyDefinition> "}" }
+EventDeclaration { kw<"event"> FunctionDefinition ParameterList kw<"anonymous">? ";" }
+ErrorDeclaration { ckw<"error"> FunctionDefinition ParameterList ";" }
+TypeDeclaration { ckw<"type"> TypeDefinition kw<"is"> Type ";" }
+
+VariableDeclaration {
+  (plainType (Visibility | stateModifier)* | FunctionType (kw<"immutable"> | Override | ckw<"transient">)*)
+  VariableDefinition ("=" expression)? ";"
+}
+
+stateModifier { kw<"constant"> | kw<"immutable"> | Override | ckw<"transient"> }
+
+DataLocation { kw<"memory"> | kw<"storage"> | kw<"calldata"> }
+
+// Types
+
+Type { plainType | FunctionType }
+
+plainType {
+  ElementaryType |
+  PayableType |
+  TypePath |
+  MappingType |
+  Type "[" expression? "]"
+}
+
+TypePath { UserType ("." PropertyName)* }
+UserType { identifier }
+VariableName { identifier ~name }
+PropertyName { identifier ~name }
+VariableDefinition { identifier }
+FunctionDefinition { identifier }
+TypeDefinition { identifier }
+PropertyDefinition { identifier }
+ElementaryType { elementaryName }
+PayableType { ElementaryType kw<"payable"> }
+
+MappingType { kw<"mapping"> "(" Type VariableDefinition? "=>" Type VariableDefinition? ")" }
+
+FunctionType {
+  kw<"function"> ParameterList ~fnType (visMut ~fa)* ~fnType Returns?
+}
+
+
+// Statements
+
+Block { "{" statement* "}" }
+
+statement[@isGroup=Statement] {
+  Block |
+  IfStatement |
+  ForStatement |
+  WhileStatement |
+  DoStatement |
+  TryStatement |
+  ReturnStatement |
+  EmitStatement |
+  RevertStatement |
+  ThrowStatement |
+  AssemblyStatement |
+  UncheckedBlock |
+  BreakStatement |
+  ContinueStatement |
+  LocalDeclaration |
+  ExpressionStatement
+}
+
+IfStatement { kw<"if"> "(" expression ")" statement (!else kw<"else"> statement)? }
+ForStatement {
+  kw<"for"> "(" (LocalDeclaration | ExpressionStatement | ";") expression? ";" expression? ")" statement
+}
+WhileStatement { kw<"while"> "(" expression ")" statement }
+DoStatement { kw<"do"> statement kw<"while"> "(" expression ")" ";" }
+TryStatement {
+  kw<"try"> expression (kw<"returns"> ParameterList)? Block CatchClause+
+}
+CatchClause { kw<"catch"> (identifier? ParameterList)? Block }
+ReturnStatement { kw<"return"> expression? ";" }
+EmitStatement { kw<"emit"> expression ";" }
+RevertStatement { ckw<"revert"> expression? ";" }
+ThrowStatement { kw<"throw"> ";" }
+BreakStatement { kw<"break"> ";" }
+ContinueStatement { kw<"continue"> ";" }
+UncheckedBlock { kw<"unchecked"> Block }
+ExpressionStatement { expression ";" }
+
+LocalDeclaration { expression kw<"payable">? DataLocation? VariableDefinition ("=" expression)? ";" }
+
+// Expressions
+
+expression[@isGroup=Expression] {
+  Number |
+  NumberWithUnit |
+  StringLiteral |
+  Boolean |
+  VariableName |
+  Builtin |
+  ElementaryType |
+  ParenthesizedExpression |
+  TupleExpression |
+  ArrayExpression |
+  NewExpression |
+  MemberExpression |
+  IndexExpression |
+  CallExpression |
+  UnaryExpression |
+  PostfixExpression |
+  BinaryExpression |
+  ConditionalExpression |
+  AssignmentExpression |
+  PayableCall |
+  MappingType
+}
+
+Boolean { @specialize[@name=BooleanLiteral]<identifier, "true"> | @specialize[@name=BooleanLiteral]<identifier, "false"> }
+
+Builtin {
+  ckw<"msg"> | ckw<"block"> | ckw<"tx"> | ckw<"abi"> | ckw<"this"> | ckw<"super"> |
+  ckw<"type"> | ckw<"now"> | ckw<"sha3"> | ckw<"suicide">
+}
+
+unit<term> { @extend[@name=Unit]<identifier, term> }
+NumberWithUnit {
+  Number (
+    unit<"wei"> | unit<"gwei"> | unit<"ether"> | unit<"finney"> | unit<"szabo"> |
+    unit<"seconds"> | unit<"minutes"> | unit<"hours"> | unit<"days"> | unit<"weeks"> | unit<"years">
+  )
+}
+
+StringLiteral { stringPart (!call stringPart)* }
+stringPart { String | HexString | UnicodeString }
+
+ParenthesizedExpression { "(" expression ")" }
+TupleExpression { "(" tupleSlot ("," tupleSlot)+ ")" }
+tupleSlot { (expression (DataLocation? VariableDefinition)?)? }
+ArrayExpression { "[" commaSep<expression> "]" }
+NewExpression { kw<"new"> !prefix expression }
+
+MemberExpression { expression !member "." PropertyName }
+IndexExpression { expression !member "[" (expression (":" expression?)? | ":" expression?)? "]" }
+CallExpression { expression !call ArgumentList | expression ~brace CallOptions (!call ArgumentList)? }
+CallOptions { "{" commaSep1<NamedArgument> "}" }
+
+ArgumentList { "(" (commaSep<expression> | "{" commaSep<NamedArgument> "}") ")" }
+NamedArgument { PropertyName ":" expression }
+
+UnaryExpression {
+  !prefix (LogicOp<"!"> | "~" | "-" | "+" | "++" | "--" | kw<"delete">) expression
+}
+PostfixExpression { expression !postfix ("++" | "--") }
+
+BinaryExpression {
+  expression !exp ArithOp<"**"> expression |
+  expression !times (ArithOp<"*"> | ArithOp<"/"> | ArithOp<"%">) expression |
+  expression !plus (ArithOp<"+"> | ArithOp<"-">) expression |
+  expression !shift (BitOp<"<<"> | BitOp<">>"> | BitOp<">>>">) expression |
+  expression !bitand BitOp<"&"> expression |
+  expression !bitxor BitOp<"^"> expression |
+  expression !bitor BitOp<"|"> expression |
+  expression !rel CompareOp<"<" | "<=" | ">" | ">="> expression |
+  expression !equal CompareOp<"==" | "!="> expression |
+  expression !and LogicOp<"&&"> expression |
+  expression !or LogicOp<"||"> expression
+}
+
+ConditionalExpression { expression !ternary LogicOp<"?"> expression LogicOp<":"> expression }
+
+AssignmentExpression {
+  expression !assign (UpdateOp<"="> | UpdateOp<"+=" | "-=" | "*=" | "/=" | "%=" | "&=" | "|=" | "^=" | "<<=" | ">>=">) expression
+}
+
+PayableCall { kw<"payable"> ArgumentList }
+
+ArithOp<expr> { expr }
+BitOp<expr> { expr }
+CompareOp<expr> { expr }
+LogicOp<expr> { expr }
+UpdateOp<expr> { expr }
+
+// Inline assembly (Yul)
+
+AssemblyStatement { kw<"assembly"> String? YulFlags? YulBlock }
+YulFlags { "(" commaSep<String> ")" }
+
+YulBlock { "{" yulStatement* "}" }
+
+yulStatement {
+  YulBlock |
+  YulVariable |
+  YulAssignment |
+  YulIf |
+  YulFor |
+  YulSwitch |
+  YulFunction |
+  YulLeave |
+  kw<"break"> |
+  kw<"continue"> |
+  YulReturn |
+  YulLabel |
+  expression ~brace
+}
+
+YulLabel { VariableName ":" }
+
+YulReturn { kw<"return"> ArgumentList }
+
+YulVariable { ckw<"let"> commaSep1<VariableDefinition> (":=" expression ~brace)? }
+YulAssignment { commaSep1<expression> ":=" expression ~brace }
+YulIf { kw<"if"> expression ~brace YulBlock }
+YulFor { kw<"for"> YulBlock expression ~brace YulBlock YulBlock }
+YulSwitch { ckw<"switch"> expression (YulCase+ | YulCase* YulDefault) }
+YulCase { ckw<"case"> expression ~brace YulBlock }
+YulDefault { ckw<"default"> YulBlock }
+YulFunction {
+  kw<"function"> FunctionDefinition "(" commaSep<VariableDefinition> ")"
+  ("->" commaSep1<VariableDefinition>)? YulBlock
+}
+YulLeave { ckw<"leave"> }
+
+// Helpers
+
+commaSep<content> { (content ("," content)*)? }
+commaSep1<content> { content ("," content)* }
+
+@tokens {
+  whitespace { $[ \t\r\n]+ }
+
+  LineComment { "//" ![\n]* }
+  DocComment { "///" ![\n]* | "/**" ![*] blockEnd | "/***" blockEnd }
+  BlockComment { "/*" blockEnd }
+  blockEnd { ![*]* "*"+ (![*/] ![*]* "*"+)* "/" }
+
+  identifierChar { $[a-zA-Z_$] }
+  identifier { identifierChar (identifierChar | $[0-9])* }
+
+  String { '"' (![\\\n"] | "\\" _)* '"' | "'" (![\\\n'] | "\\" _)* "'" }
+  HexString { "hex" String }
+  UnicodeString { "unicode" String }
+
+  Number { hexNumber | decimal }
+  hexNumber { "0" $[xX] $[0-9a-fA-F] $[0-9a-fA-F_]* }
+  decimal { (digits ("." digits?)? | "." digits) (("e" | "E") ("-" | "+")? digits)? }
+  digits { $[0-9] ($[0-9_]* $[0-9])? }
+
+  PragmaValue { ![;/ \t\r\n] ![;]* }
+
+  "(" ")" "[" "]" "{" "}"
+  "," ";" "." ":" ":=" "=>" "->" "=" "?"
+  "++" "--" "!" "~"
+  "+" "-" "*" "/" "%" "**" "&" "|" "^" "<<" ">>" ">>>"
+  "&&" "||" "==" "!=" "<" "<=" ">" ">="
+  "+=" "-=" "*=" "/=" "%=" "&=" "|=" "^=" "<<=" ">>="
+
+  @precedence { DocComment, LineComment, BlockComment, "/=", "/" }
+  @precedence { Number, "." }
+  @precedence { HexString, UnicodeString, identifier }
+}
+
+@external specialize {identifier} specializeElementary from "./tokens.mjs" { elementaryName }
+
+@external propSource solidityHighlighting from "./highlight.mjs"
+
+@detectDelim
