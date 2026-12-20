@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>codemirror-solidity: Solidity syntax highlighting for CodeMirror</title>
+  <meta name="description" content="Solidity syntax highlighting for CodeMirror 6 and CodeMirror 5. Keeps up with the latest Solidity release and still highlights code written for older compilers.">
+  <meta property="og:title" content="codemirror-solidity">
+  <meta property="og:description" content="Solidity syntax highlighting for CodeMirror 6 and CodeMirror 5, up to date with the latest Solidity release.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b7cfa'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./editor.js" defer></script>
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M12 10l-6 6 6 6M20 10l6 6-6 6"/></svg>
+        codemirror-solidity
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#get-started">Get started</a>
+        <a href="./demo/">Playground</a>
+        <a class="nav-github" href="https://github.com/alincode/codemirror-solidity" aria-label="GitHub repository">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">For CodeMirror 6 and CodeMirror 5</p>
+          <h1>Solidity highlighting that keeps up with the language</h1>
+          <p class="lead">Accurate syntax highlighting for the latest Solidity release. Contracts written for older compilers still look the way they were written.</p>
+          <div class="install">
+            <code id="install-command">npm install codemirror-solidity</code>
+            <button class="copy" type="button" data-copy-target="install-command">Copy</button>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" href="#get-started">Get started</a>
+            <a class="button" href="./demo/">Open the playground</a>
+          </div>
+        </div>
+
+        <figure class="window" aria-label="Live editor with a Solidity contract">
+          <div class="window-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="window-title">Vault.sol</span>
+            <span class="window-hint">Editable</span>
+          </div>
+          <div id="hero-editor" class="window-body"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Project facts">
+      <div class="container stats-inner">
+        <div class="stat" data-stat="downloads" hidden><span class="stat-value"></span><span class="stat-label">npm downloads per week</span></div>
+        <div class="stat" data-stat="version" hidden><span class="stat-value"></span><span class="stat-label">latest release</span></div>
+        <div class="stat"><span class="stat-value">5 + 6</span><span class="stat-label">CodeMirror versions</span></div>
+        <div class="stat"><span class="stat-value">MIT</span><span class="stat-label">open source license</span></div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Built to be correct, not just colorful</h2>
+        <p class="section-lead">Every keyword is traced back to the Solidity compiler, and every change is tested against real contracts.</p>
+        <div class="features">
+          <article class="feature">
+            <h3>Always the latest Solidity</h3>
+            <p>The keyword list is checked against the official compiler source. When a new release adds a word, a test fails until the highlighter knows it.</p>
+          </article>
+          <article class="feature">
+            <h3>Old contracts still look right</h3>
+            <p>Words the language has since removed, like <code>throw</code>, <code>now</code> and <code>sha3</code>, keep their colors, so legacy code reads as it was written.</p>
+          </article>
+          <article class="feature">
+            <h3>A real grammar for CodeMirror 6</h3>
+            <p>A Lezer grammar builds a syntax tree, which gives you code folding, smart indentation and highlighting that understands structure.</p>
+          </article>
+          <article class="feature">
+            <h3>Keywords only where they are keywords</h3>
+            <p><code>error</code>, <code>transient</code>, <code>global</code> and <code>from</code> are highlighted only in the places the compiler treats them as keywords, so they still work as names.</p>
+          </article>
+          <article class="feature">
+            <h3>Tested on real code</h3>
+            <p>Snapshot tests run on OpenZeppelin contracts from many compiler generations, in CI, on every change.</p>
+          </article>
+          <article class="feature">
+            <h3>Drop-in for any setup</h3>
+            <p>Import it with any bundler, or add a single script tag on CodeMirror 5. Your existing editors keep working.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="get-started" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Get started in a minute</h2>
+        <p class="section-lead">Pick the CodeMirror version your project uses.</p>
+        <div class="code-tabs">
+          <div class="tab-list" role="tablist">
+            <button type="button" role="tab" aria-selected="true" aria-controls="usage-cm6" id="tab-cm6">CodeMirror 6</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="usage-cm5" id="tab-cm5">CodeMirror 5</button>
+          </div>
+          <div class="code-panel" id="usage-cm6" role="tabpanel" aria-labelledby="tab-cm6">
+            <button class="copy" type="button" data-copy-target="code-cm6">Copy</button>
+<pre><code id="code-cm6">npm install codemirror codemirror-solidity
+
+import { EditorView, basicSetup } from 'codemirror'
+import { solidity } from 'codemirror-solidity/cm6'
+
+new EditorView({
+  doc: 'contract A {}',
+  extensions: [basicSetup, solidity()],
+  parent: document.body,
+})</code></pre>
+          </div>
+          <div class="code-panel" id="usage-cm5" role="tabpanel" aria-labelledby="tab-cm5" hidden>
+            <button class="copy" type="button" data-copy-target="code-cm5">Copy</button>
+<pre><code id="code-cm5">npm install codemirror@5 codemirror-solidity
+
+const CodeMirror = require('codemirror')
+require('codemirror-solidity')
+
+CodeMirror.fromTextArea(document.getElementById('code'), {
+  theme: 'solidity',
+  lineNumbers: true,
+  mode: 'text/x-solidity',
+})</code></pre>
+          </div>
+        </div>
+        <p class="more">Script tags, themes and every option are in the <a href="https://github.com/alincode/codemirror-solidity#readme">README</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+        <div>
+          <h2 class="section-title">Used in the wild</h2>
+          <p class="section-lead">Solidity code shared on <a href="https://carbon.now.sh/kN5PIVd3SAzGLtrfiyyb">Carbon</a> is highlighted by codemirror-solidity, and it is downloaded from npm thousands of times a week.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="button primary" href="https://github.com/alincode/codemirror-solidity">Star on GitHub</a>
+          <a class="button" href="https://github.com/alincode/codemirror-solidity/issues">Report an issue</a>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>MIT licensed. Made by <a href="https://github.com/alincode">alincode</a>.</span>
+      <nav aria-label="Footer">
+        <a href="https://www.npmjs.com/package/codemirror-solidity">npm</a>
+        <a href="https://github.com/alincode/codemirror-solidity">GitHub</a>
+        <a href="https://github.com/alincode/codemirror-solidity/releases">Releases</a>
+        <a href="./demo/">Playground</a>
+      </nav>
+    </div>
+  </footer>
+
+<script type="text/plain" id="hero-example">
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.28;
+
+/// @title A minimal ether vault
+contract Vault {
+    error InsufficientBalance(uint256 balance);
+    event Withdrawn(address indexed to, uint256 amount);
+
+    mapping(address => uint256) public balanceOf;
+    bool transient locked;
+
+    modifier nonReentrant() {
+        require(!locked, "reentrant call");
+        locked = true;
+        _;
+        locked = false;
+    }
+
+    receive() external payable {
+        balanceOf[msg.sender] += msg.value;
+    }
+
+    function withdraw(uint256 amount) external nonReentrant {
+        uint256 balance = balanceOf[msg.sender];
+        if (amount > balance) {
+            revert InsufficientBalance(balance);
+        }
+        balanceOf[msg.sender] = balance - amount;
+        (bool ok, ) = msg.sender.call{value: amount}("");
+        require(ok, "transfer failed");
+        emit Withdrawn(msg.sender, amount);
+    }
+}
+</script>
+</body>
+</html>
