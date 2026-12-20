@@ -108,7 +108,7 @@
 47	operator	>
 47	number	0
 47	-	)
-48	functionName	Deposit
+48	variable	Deposit
 48	-	(
 48	variable-2	msg.sender
 48	-	,
