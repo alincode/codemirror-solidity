@@ -1,0 +1,54 @@
+.playground { padding-top: 40px; padding-bottom: 72px; }
+.playground h1 { margin: 0; max-width: none; font-size: clamp(28px, 4vw, 40px); }
+.playground .lead { margin: 8px 0 28px; font-size: 17px; }
+.playground h2 { margin: 40px 0 12px; font-size: 17px; font-weight: 600; }
+
+.nav-links a[aria-current="page"] { color: var(--text); }
+
+.controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+
+.segmented { display: inline-flex; gap: 2px; padding: 3px; background: var(--soft); border: 1px solid var(--border); border-radius: 10px; }
+.segmented button {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 14px var(--font-sans);
+  cursor: pointer;
+}
+.segmented button:hover { color: var(--text); }
+.segmented button[aria-pressed="true"] { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(20, 23, 31, 0.12); }
+
+[hidden] { display: none !important; }
+
+.editor { margin: 0; background: var(--soft); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.editor .cm-editor { background: transparent; font-size: 14px; }
+.editor .cm-editor.cm-focused { outline: none; }
+.editor .cm-content { font-family: var(--font-mono); padding: 20px 0; }
+.editor .cm-gutters { background: transparent; color: #b6bcc8; border: none; }
+.editor .cm-lineNumbers .cm-gutterElement { padding: 0 16px 0 20px; }
+.editor .cm-activeLine, .editor .cm-activeLineGutter { background: transparent; }
+
+.editor .CodeMirror { height: auto; background: transparent; font-family: var(--font-mono); font-size: 14px; line-height: 1.5; border: none; }
+.editor .CodeMirror-lines { padding: 20px 0; }
+.editor .CodeMirror-gutters { background: transparent; border: none; }
+.editor .CodeMirror-linenumber { color: #b6bcc8; padding: 0 12px 0 20px; }
+.editor .CodeMirror-activeline-background { background: transparent; }
+
+pre.usage {
+  margin: 0;
+  padding: 20px 24px;
+  overflow-x: auto;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.note { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 640px) {
+  .playground { padding-top: 24px; }
+  .editor .cm-editor, .editor .CodeMirror { font-size: 12px; }
+}

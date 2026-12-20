@@ -1,75 +1,53 @@
 <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground · codemirror-solidity</title>
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b7cfa'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../site/style.css">
+  <link rel="stylesheet" href="./codemirror.css">
+  <link rel="stylesheet" href="../solidity.css">
+  <link rel="stylesheet" href="./playground.css">
+  <script src="../solidity.js"></script>
+  <script src="./cm6.js"></script>
+</head>
+<body>
+  <header class="container nav">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M12 10l-6 6 6 6M20 10l6 6-6 6"/></svg>
+      codemirror-solidity
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="./" aria-current="page">Playground</a>
+      <a href="https://github.com/alincode/codemirror-solidity">GitHub</a>
+    </nav>
+  </header>
 
-<title>CodeMirror Solidity: CM6 and CM5 examples</title>
-<meta charset="utf-8" />
+  <main class="container playground">
+    <h1>Playground</h1>
+    <p class="lead">Pick an editor and a Solidity version.</p>
 
-<link rel="stylesheet" href="./codemirror.css">
-<link rel="stylesheet" href="../solidity.css">
-<script src="../solidity.js"></script>
-<script src="./cm6.js"></script>
-<!-- <script src="./node_modules/codemirror/addon/edit/matchbrackets.js"></script> -->
+    <div class="controls">
+      <div class="segmented tabs" aria-label="Editor">
+        <button type="button" data-engine="cm6">CodeMirror 6</button>
+        <button type="button" data-engine="cm5">CodeMirror 5</button>
+      </div>
+      <div class="segmented versions" aria-label="Solidity version">
+        <button type="button" data-version="0.4">0.4</button>
+        <button type="button" data-version="0.5">0.5</button>
+        <button type="button" data-version="0.6">0.6</button>
+        <button type="button" data-version="0.7">0.7</button>
+        <button type="button" data-version="0.8">0.8</button>
+        <button type="button" data-version="0.9">0.9</button>
+      </div>
+    </div>
 
-<style>
-  .CodeMirror {
-    border: 1px solid #999;
-    height: auto;
-  }
-  .cm-editor {
-    border: 1px solid #999;
-  }
-  .cm-editor.cm-focused {
-    outline: none;
-    border-color: #00f;
-  }
-  .tabs, .versions {
-    margin-bottom: 8px;
-  }
-  pre.usage {
-    background: #f6f8fa;
-    padding: 12px;
-    overflow-x: auto;
-  }
-  [hidden] {
-    display: none !important;
-  }
-  .tabs button,
-  .versions button {
-    font: inherit;
-    padding: 4px 12px;
-    border: 1px solid #999;
-    background: #fff;
-    cursor: pointer;
-  }
-  .tabs button[aria-pressed="true"],
-  .versions button[aria-pressed="true"] {
-    background: #00f;
-    border-color: #00f;
-    color: #fff;
-  }
-</style>
-
-
-<article>
-  <h2>Solidity highlighting for CodeMirror</h2>
-  <p>The same example contracts, in the CodeMirror 6 editor and in the CodeMirror 5 mode:</p>
-  <div class="tabs">
-    <button type="button" data-engine="cm6">CodeMirror 6</button>
-    <button type="button" data-engine="cm5">CodeMirror 5</button>
-  </div>
-  <p>Pick a Solidity version to see an example contract written for it:</p>
-  <div class="versions">
-    <button type="button" data-version="0.4">0.4</button>
-    <button type="button" data-version="0.5">0.5</button>
-    <button type="button" data-version="0.6">0.6</button>
-    <button type="button" data-version="0.7">0.7</button>
-    <button type="button" data-version="0.8">0.8</button>
-    <button type="button" data-version="0.9">0.9</button>
-  </div>
-
-  <div id="cm6-panel">
-    <div id="cm6-editor"></div>
-    <h3>Usage</h3>
-    <pre class="usage"><code>npm install codemirror codemirror-solidity
+    <div id="cm6-panel">
+      <div id="cm6-editor" class="editor"></div>
+      <h2>Usage</h2>
+      <pre class="usage"><code>npm install codemirror codemirror-solidity
 
 import { EditorView, basicSetup } from 'codemirror'
 import { solidity } from 'codemirror-solidity/cm6'
@@ -79,13 +57,12 @@ new EditorView({
   extensions: [basicSetup, solidity()],
   parent: document.body,
 })</code></pre>
-  </div>
+    </div>
 
-  <div id="cm5-panel" hidden>
-    <form><textarea id="code" name="code"></textarea></form>
-    <p><strong>MIME type:</strong> <code>text/x-solidity</code></p>
-    <h3>Usage</h3>
-    <pre class="usage"><code>npm install codemirror@5 codemirror-solidity
+    <div id="cm5-panel" hidden>
+      <form class="editor"><textarea id="code" name="code"></textarea></form>
+      <h2>Usage</h2>
+      <pre class="usage"><code>npm install codemirror@5 codemirror-solidity
 
 const CodeMirror = require('codemirror')
 require('codemirror-solidity')
@@ -95,8 +72,16 @@ CodeMirror.fromTextArea(document.getElementById('code'), {
   lineNumbers: true,
   mode: 'text/x-solidity',
 })</code></pre>
-  </div>
-</article>
+      <p class="note">MIME type: <code>text/x-solidity</code></p>
+    </div>
+  </main>
+
+  <footer class="container">
+    <div class="footer">
+      <span>MIT · <a href="https://github.com/alincode">alincode</a></span>
+      <a href="https://github.com/alincode/codemirror-solidity#readme">Docs</a>
+    </div>
+  </footer>
 
 <!-- One example per Solidity version. Each compiles with the newest compiler of that version. -->
 <script type="text/plain" class="example" data-version="0.4">
@@ -703,3 +688,5 @@ contract RateLimitedCounter layout at erc7201("example.counter") {
   window.addEventListener('hashchange', show);
   show();
 </script>
+</body>
+</html>
