@@ -23,7 +23,8 @@
     "./solidity": "./solidity.js",
     "./solidity.js": "./solidity.js",
     "./solidity.css": "./solidity.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./lezer": "./lezer/index.mjs"
   },
   "typesVersions": {
     "*": {
