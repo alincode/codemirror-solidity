@@ -8475,7 +8475,9 @@
 				continue: true,
 				switch: true,
 				case: true,
-				default: true
+				default: true,
+				new: true,
+				delete: true
 			};
 			let keywordsValueTypes = {
 				bool: true,
@@ -8557,6 +8559,24 @@
 				yulBuiltinsRemoved.add(`dup${i}`);
 				yulBuiltinsRemoved.add(`swap${i}`);
 			}
+			let keywordCategories = {};
+			function addKeywordCategory(category, words) {
+				for (const word of words.split(" ")) keywordCategories[word] = category;
+			}
+			addKeywordCategory("directive", "pragma solidity abicoder experimental import as from using global");
+			addKeywordCategory("declaration", "contract interface library abstract is function modifier constructor receive fallback event error struct enum returns layout at");
+			addKeywordCategory("visibility", "public private internal external");
+			addKeywordCategory("stateMutability", "pure view payable");
+			addKeywordCategory("dataLocation", "memory storage calldata transient");
+			addKeywordCategory("specifier", "constant immutable virtual override anonymous indexed");
+			addKeywordCategory("typeName", "address bool string byte");
+			addKeywordCategory("control", "if else while do for break continue return try catch switch case default emit unchecked assembly leave new delete");
+			function keywordStyle(word, state) {
+				if (word == "for" && state.usingDirective) return "keyword directive";
+				let category = keywordCategories.hasOwnProperty(word) ? keywordCategories[word] : null;
+				if (!category && (isValidInteger(word) || isValidBytes(word) || isValidFixed(word))) category = "typeName";
+				return category ? "keyword " + category : "keyword";
+			}
 			let natSpecTags = [
 				"title",
 				"author",
@@ -8568,8 +8588,6 @@
 				"custom"
 			];
 			let atoms = {
-				delete: true,
-				new: true,
 				true: true,
 				false: true
 			};
@@ -8598,6 +8616,81 @@
 					state.typeStage = state.typeDepth ? 2 : 3;
 				} else if (stage == 3 && text == ".") state.typeStage = 4;
 				else if (stage == 4 && typeInformationMembers.includes(text)) return "builtin";
+				return style;
+			}
+			const userDefinedType = "variable userDefinedType";
+			const functionHeaderWords = /* @__PURE__ */ new Set([
+				"function",
+				"constructor",
+				"modifier",
+				"receive",
+				"fallback"
+			]);
+			const definitionWords = /* @__PURE__ */ new Set([
+				"contract",
+				"interface",
+				"library",
+				"struct",
+				"enum",
+				"type",
+				"new"
+			]);
+			const afterTypeName = /* @__PURE__ */ new RegExp("^(?:\\s*\\[[^\\]\\n]*\\])*\\s+(?:memory|storage|calldata|public|private|internal|external|constant|immutable|override|indexed|transient|[A-Za-z_$])");
+			function followsDot(stream) {
+				return /\.\s*$/.test(stream.string.slice(0, stream.start));
+			}
+			function isUserDefinedType(previousWord, afterArrow, stream, state) {
+				if (definitionWords.has(previousWord)) return true;
+				if (previousWord == "using" || previousWord == "for" && state.usingDirective) return true;
+				if (state.inheritance && stream.match(/^\s*(?:[,{(]|$|\/\/|\/\*)/, false)) return true;
+				if (afterArrow && stream.match(/^\s*[)\]=]/, false)) return true;
+				if (stream.match(/^\s*=>/, false) && (previousWord == "mapping" || followsDot(stream))) return true;
+				if (state.importDirective && stream.match(/^\s*(?:[,}]|as\b)/, false)) return true;
+				if (state.functionHeader && state.context.type != ")" || inAssembly(state)) return false;
+				return !!stream.match(afterTypeName, false);
+			}
+			const skippedBetweenTypeAndName = /* @__PURE__ */ new Set([
+				"keyword dataLocation",
+				"keyword visibility",
+				"keyword stateMutability",
+				"keyword specifier"
+			]);
+			const definition = "variable def";
+			const fieldDefinition = "variable def property";
+			function endsType(text, style) {
+				return style == userDefinedType || style == "keyword typeName" && text != "mapping";
+			}
+			function startsNameList(text, style, state) {
+				if (text == "event" || text == "error" && style == "keyword declaration") return true;
+				return text == "let" && inAssembly(state);
+			}
+			function definitionStyle(state) {
+				return state.context.kind ? fieldDefinition : definition;
+			}
+			function trackDefinitions(stream, state, style) {
+				const text = stream.current();
+				if (state.bracketDepth) {
+					if (text == "[") state.bracketDepth++;
+					else if (text == "]" && --state.bracketDepth == 0) state.nameExpected = true;
+					return style;
+				}
+				const expected = state.nameExpected;
+				state.nameExpected = false;
+				state.followsMapping = state.afterMapping;
+				state.afterMapping = text == "mapping";
+				if (text == "struct" || text == "enum") state.blockKind = text;
+				if (expected) {
+					if (text == "[") {
+						state.bracketDepth = 1;
+						return style;
+					}
+					if (skippedBetweenTypeAndName.has(style)) {
+						state.nameExpected = true;
+						return style;
+					}
+					if (style == "variable") return definitionStyle(state);
+				} else if (style == "variable" && state.context.kind == "enum") return fieldDefinition;
+				state.nameExpected = endsType(text, style) || startsNameList(text, style, state);
 				return style;
 			}
 			function tokenBase(stream, state) {
@@ -8637,6 +8730,7 @@
 				}
 				if (isOperatorChar.test(ch)) {
 					stream.eatWhile(isOperatorChar);
+					state.afterArrow = stream.current() == "=>";
 					return "operator";
 				}
 				stream.eatWhile(/[\w\$_\xa1-\uffff]/);
@@ -8650,9 +8744,15 @@
 				if (cur == "using") state.usingDirective = true;
 				if (cur == "import") state.importDirective = true;
 				if (cur == "assembly") state.assemblyPending = true;
+				if (cur == "is") state.inheritance = true;
+				if (functionHeaderWords.has(cur)) state.functionHeader = true;
+				const previousWord = state.lastWord;
+				const afterArrow = state.afterArrow;
+				state.afterArrow = false;
 				let afterCatch = state.lastWord == "catch";
 				state.lastWord = cur;
 				if (afterCatch && (cur == "Error" || cur == "Panic") && stream.match(/^\s*\(/, false)) return "errorHandling";
+				if (prefixedStringLiteral(cur, stream)) return "string";
 				let contextStyle = contextualKeyword(cur, stream, state);
 				if (contextStyle) return contextStyle;
 				if (cur === "solidity" && state.lastToken == "pragma") {
@@ -8691,15 +8791,17 @@
 					return matchWholeWord(stream, `.${item}`);
 				})) return "abi";
 				if ((yulBuiltins.has(cur) || yulBuiltinsRemoved.has(cur)) && inAssembly(state)) return "builtin";
-				let style = updateHexLiterals(cur, stream);
-				if (style != null) return style;
 				if ((state.lastToken == "functionName(" || state.lastToken == "returns(") && stream.match(/^\s+[A-Za-z_$]/, false)) {
 					state.lastToken += "variable";
-					return "variable";
+					return userDefinedType;
 				}
 				if ((state.lastToken == "functionName(" || state.lastToken == "returns(") && state.contractList.propertyIsEnumerable(cur)) {
 					state.lastToken += "variable";
-					return "variable";
+					return userDefinedType;
+				}
+				if (state.lastToken == "returns(" && stream.match(/^\s*[,)]/, false)) {
+					state.lastToken += "variable";
+					return userDefinedType;
 				}
 				if (state.lastToken == "function") {
 					state.lastToken = "functionName";
@@ -8728,6 +8830,7 @@
 					state.lastToken = null;
 				}
 				if (state.grammar == "function") return "parameterValue";
+				if (isUserDefinedType(previousWord, afterArrow, stream, state)) return userDefinedType;
 				return "variable";
 			}
 			function tokenString(quote) {
@@ -8857,20 +8960,12 @@
 					return numberPart[0] % 8 === 0 && numberPart[0] <= 256 && numberPart[1] <= 80;
 				}
 			}
-			function updateHexLiterals(token, stream) {
-				if (token.match(/^hex/) && stream.peek() == "\"") {
-					let maybeEnd = false, ch, hexValue = "", stringAfterHex = "";
-					while (ch = stream.next()) {
-						stringAfterHex += ch;
-						if (ch == "\"" && maybeEnd) {
-							hexValue = stringAfterHex.substring(1, stringAfterHex.length - 1);
-							if (hexValue.match(/^[0-9a-fA-F]+$/)) return "number";
-							else stream.backUp(stringAfterHex.length);
-							break;
-						}
-						maybeEnd = maybeEnd || ch == "\"";
-					}
-				}
+			const stringLiteralBodies = {
+				hex: /^(?:"(?:[0-9a-fA-F]{2}(?:_?[0-9a-fA-F]{2})*)?"|'(?:[0-9a-fA-F]{2}(?:_?[0-9a-fA-F]{2})*)?')/,
+				unicode: /^(?:"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*')/
+			};
+			function prefixedStringLiteral(word, stream) {
+				return stringLiteralBodies.hasOwnProperty(word) && !!stream.match(stringLiteralBodies[word]);
 			}
 			function updateGarmmer(ch, state) {
 				if (ch == "," && state.para == "functionName(variable") state.para = "functionName(";
@@ -8882,12 +8977,14 @@
 						}
 					} else if (ch == "(") state.para += ch;
 				}
-				if (ch == "(" && state.lastToken == "functionName") state.lastToken += ch;
+				if (ch == "(" && state.lastToken == "function") state.lastToken = null;
+				else if (ch == "(" && state.lastToken == "functionName") state.lastToken += ch;
 				else if (ch == ")" && state.lastToken == "functionName(") state.lastToken = null;
 				else if (ch == "(" && state.lastToken == "returns") state.lastToken += ch;
 				else if (ch == ")" && (state.lastToken == "returns(" || state.lastToken == "returns(variable")) state.lastToken = null;
 				if (ch == "(" && state.lastToken == "address") state.lastToken += ch;
 				if (ch == ";") state.usingDirective = state.importDirective = false;
+				if (ch == "{" || ch == ";") state.inheritance = state.functionHeader = false;
 				curPunc = ch;
 				return null;
 			}
@@ -8942,18 +9039,27 @@
 					let style = (state.tokenize || tokenBase)(stream, state);
 					if (style == "comment" || curComment) return style;
 					style = typeInformationMember(stream.current(), style, state);
+					if (style == "keyword") style = keywordStyle(stream.current(), state);
+					style = trackDefinitions(stream, state, style);
 					if (ctx.align == null) ctx.align = true;
 					if (curPunc == "{") {
 						pushContext(state, stream.column(), "}");
+						state.context.kind = state.blockKind;
+						state.blockKind = null;
 						if (state.assemblyPending) {
 							state.context.assembly = true;
 							state.assemblyPending = false;
 						}
 					} else if (curPunc == "[") pushContext(state, stream.column(), "]");
-					else if (curPunc == "(") pushContext(state, stream.column(), ")");
-					else if (curPunc == "case") ctx.type = "case";
+					else if (curPunc == "(") {
+						pushContext(state, stream.column(), ")");
+						state.context.mapping = state.followsMapping;
+					} else if (curPunc == "case") ctx.type = "case";
 					else if (curPunc == "}" && ctx.type == "}") popContext(state);
-					else if (curPunc == ctx.type) popContext(state);
+					else if (curPunc == ctx.type) {
+						popContext(state);
+						if (ctx.mapping && curPunc == ")") state.nameExpected = true;
+					}
 					state.startOfLine = false;
 					return style;
 				},
