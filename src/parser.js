@@ -753,7 +753,9 @@ function createParser() {
       }
     }
 
-    if (ch == '(' && state.lastToken == 'functionName') {
+    if (ch == '(' && state.lastToken == 'function') {
+      state.lastToken = null
+    } else if (ch == '(' && state.lastToken == 'functionName') {
       state.lastToken += ch
     } else if (ch == ')' && state.lastToken == 'functionName(') {
       state.lastToken = null
