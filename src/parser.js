@@ -321,12 +321,16 @@ function createParser() {
       'constant|immutable|override|indexed|transient|[A-Za-z_$])'
   )
 
+  function followsDot(stream) {
+    return /\.\s*$/.test(stream.string.slice(0, stream.start))
+  }
+
   function isUserDefinedType(previousWord, afterArrow, stream, state) {
     if (definitionWords.has(previousWord)) return true
     if (previousWord == 'using' || (previousWord == 'for' && state.usingDirective)) return true
     if (state.inheritance && stream.match(/^\s*(?:[,{(]|$|\/\/|\/\*)/, false)) return true
     if (afterArrow && stream.match(/^\s*[)\]=]/, false)) return true
-    if (stream.match(/^\s*=>/, false)) return true
+    if (stream.match(/^\s*=>/, false) && (previousWord == 'mapping' || followsDot(stream))) return true
     if (state.importDirective && stream.match(/^\s*(?:[,}]|as\b)/, false)) return true
     if ((state.functionHeader && state.context.type != ')') || inAssembly(state)) return false
     return !!stream.match(afterTypeName, false)
@@ -753,7 +757,9 @@ function createParser() {
       }
     }
 
-    if (ch == '(' && state.lastToken == 'functionName') {
+    if (ch == '(' && state.lastToken == 'function') {
+      state.lastToken = null
+    } else if (ch == '(' && state.lastToken == 'functionName') {
       state.lastToken += ch
     } else if (ch == ')' && state.lastToken == 'functionName(') {
       state.lastToken = null

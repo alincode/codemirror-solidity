@@ -176,7 +176,7 @@
 77	keyword visibility	external
 77	keyword stateMutability	payable
 77	-	{
-78	functionName	buyTokens
+78	variable	buyTokens
 78	-	(
 78	variable-2	msg.sender
 78	-	)
