@@ -48,3 +48,12 @@ abstract contract Token layout at 0x10 is Ownable(msg.sender), IERC20 {
 library L { function h(uint x) internal pure returns (uint) { return x; } }
 interface I { function z() external; }
 contract Old { function() { throw; } uint y = now + 1 days; function k() { var q = 1; suicide(msg.sender); } }
+contract WithLayout layout at 2**255 - 42 {
+    uint x;
+    function f() public {
+        string memory s = "example" "another string";
+        bytes memory h = hex"aa" hex"bb";
+        a{b: c};
+    }
+}
+contract OldLabels { function() { assembly { loop: sub(gas, 1) } } }
