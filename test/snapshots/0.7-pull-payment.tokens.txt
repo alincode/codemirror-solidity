@@ -42,7 +42,7 @@
 30	-	{
 31	variable	_escrow
 31	operator	=
-31	atom	new
+31	keyword control	new
 31	variable userDefinedType	Escrow
 31	-	(
 31	-	)

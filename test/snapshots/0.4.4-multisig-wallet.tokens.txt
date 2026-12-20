@@ -343,7 +343,7 @@
 82	variable	data
 82	-	)
 82	-	;
-83	atom	delete
+83	keyword control	delete
 83	variable	txs
 83	-	[
 83	variable	_h
@@ -383,7 +383,7 @@
 93	variable	i
 93	-	)
 93	-	{
-94	atom	delete
+94	keyword control	delete
 94	variable	txs
 94	-	[
 94	variable	pendingsIndex
@@ -402,7 +402,7 @@
 97	-	}
 100	comment	// FIELDS
 102	comment	// pending transactions we have at present.
-103	keyword typeName	mapping
+103	keyword	mapping
 103	-	(
 103	keyword typeName	bytes32
 103	operator	=>

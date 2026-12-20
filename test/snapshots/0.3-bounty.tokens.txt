@@ -21,7 +21,7 @@
 14	keyword visibility	public
 14	variable def	claimed
 14	-	;
-15	keyword typeName	mapping
+15	keyword	mapping
 15	-	(
 15	keyword typeName	address
 15	operator	=>
@@ -53,7 +53,7 @@
 22	variable userDefinedType	Token
 22	variable def	target
 22	operator	=
-22	atom	new
+22	keyword control	new
 22	variable userDefinedType	Token
 22	-	(
 22	number	0

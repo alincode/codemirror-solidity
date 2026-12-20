@@ -26,7 +26,7 @@ const cases = [
   ['function f() public virtual override {}', 'virtual', 'keyword specifier'],
   ['uint256 x;', 'uint256', 'keyword typeName'],
   ['bytes32 x;', 'bytes32', 'keyword typeName'],
-  ['mapping(address => bool) m;', 'mapping', 'keyword typeName'],
+  ['mapping(address => bool) m;', 'mapping', 'keyword'],
   ['mapping(address => bool) m;', 'address', 'keyword typeName'],
   ['if (a) { return; }', 'if', 'keyword control'],
   ['if (a) { return; }', 'return', 'keyword control'],
