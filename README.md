@@ -71,7 +71,7 @@ const editor = CodeMirror.fromTextArea(document.getElementById('code'), {
 
 (The `.css` lines assume your bundler can import CSS. If it cannot, link the two stylesheets from your HTML instead.)
 
-The `demo/index.html` file in this project is a simple example of the script tag setup.
+The `demo/index.html` file in this project shows the script tag setup (CodeMirror 5) next to the CodeMirror 6 setup. To see CodeMirror 6 locally, run `npm run build:demo` as well.
 
 ### With CodeMirror 6
 

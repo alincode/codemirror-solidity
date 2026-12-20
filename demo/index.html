@@ -1,11 +1,12 @@
 <!doctype html>
 
-<title>CodeMirror: Solidity mode</title>
+<title>CodeMirror Solidity: CM6 and CM5 examples</title>
 <meta charset="utf-8" />
 
 <link rel="stylesheet" href="./codemirror.css">
 <link rel="stylesheet" href="../solidity.css">
 <script src="../solidity.js"></script>
+<script src="./cm6.js"></script>
 <!-- <script src="./node_modules/codemirror/addon/edit/matchbrackets.js"></script> -->
 
 <style>
@@ -13,9 +14,25 @@
     border: 1px solid #999;
     height: auto;
   }
-  .versions {
+  .cm-editor {
+    border: 1px solid #999;
+  }
+  .cm-editor.cm-focused {
+    outline: none;
+    border-color: #00f;
+  }
+  .tabs, .versions {
     margin-bottom: 8px;
   }
+  pre.usage {
+    background: #f6f8fa;
+    padding: 12px;
+    overflow-x: auto;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .tabs button,
   .versions button {
     font: inherit;
     padding: 4px 12px;
@@ -23,6 +40,7 @@
     background: #fff;
     cursor: pointer;
   }
+  .tabs button[aria-pressed="true"],
   .versions button[aria-pressed="true"] {
     background: #00f;
     border-color: #00f;
@@ -32,7 +50,12 @@
 
 
 <article>
-  <h2>Solidity mode</h2>
+  <h2>Solidity highlighting for CodeMirror</h2>
+  <p>The same example contracts, in the CodeMirror 6 editor and in the CodeMirror 5 mode:</p>
+  <div class="tabs">
+    <button type="button" data-engine="cm6">CodeMirror 6</button>
+    <button type="button" data-engine="cm5">CodeMirror 5</button>
+  </div>
   <p>Pick a Solidity version to see an example contract written for it:</p>
   <div class="versions">
     <button type="button" data-version="0.4">0.4</button>
@@ -42,9 +65,37 @@
     <button type="button" data-version="0.8">0.8</button>
     <button type="button" data-version="0.9">0.9</button>
   </div>
-  <form><textarea id="code" name="code"></textarea></form>
 
-  <p><strong>MIME type:</strong> <code>text/x-solidity</code></p>
+  <div id="cm6-panel">
+    <div id="cm6-editor"></div>
+    <h3>Usage</h3>
+    <pre class="usage"><code>npm install codemirror codemirror-solidity
+
+import { EditorView, basicSetup } from 'codemirror'
+import { solidity } from 'codemirror-solidity/cm6'
+
+new EditorView({
+  doc: 'contract A {}',
+  extensions: [basicSetup, solidity()],
+  parent: document.body,
+})</code></pre>
+  </div>
+
+  <div id="cm5-panel" hidden>
+    <form><textarea id="code" name="code"></textarea></form>
+    <p><strong>MIME type:</strong> <code>text/x-solidity</code></p>
+    <h3>Usage</h3>
+    <pre class="usage"><code>npm install codemirror@5 codemirror-solidity
+
+const CodeMirror = require('codemirror')
+require('codemirror-solidity')
+
+CodeMirror.fromTextArea(document.getElementById('code'), {
+  theme: 'solidity',
+  lineNumbers: true,
+  mode: 'text/x-solidity',
+})</code></pre>
+  </div>
 </article>
 
 <!-- One example per Solidity version. Each compiles with the newest compiler of that version. -->
@@ -592,7 +643,9 @@ contract RateLimitedCounter layout at erc7201("example.counter") {
     examples[el.dataset.version] = el.textContent.replace(/^\n|\n$/g, "");
   });
 
-  var editor = CodeMirror.fromTextArea(document.getElementById("code"), {
+  var cm6 = createSolidityEditor(document.getElementById("cm6-editor"), "");
+
+  var cm5 = CodeMirror.fromTextArea(document.getElementById("code"), {
     theme: "solidity",
     matchBrackets: true,
     indentUnit: 4,
@@ -604,23 +657,49 @@ contract RateLimitedCounter layout at erc7201("example.counter") {
     lineWrapping: true
   });
 
-  var buttons = document.querySelectorAll('.versions button');
+  var versionButtons = document.querySelectorAll('.versions button');
+  var engineButtons = document.querySelectorAll('.tabs button');
 
-  function show(version) {
-    if (!examples[version]) version = '0.9';
-    editor.setValue(examples[version]);
-    buttons.forEach(function (button) {
+  // The hash is "#cm6/0.8", "#cm5/0.8", or just "#0.8" (CodeMirror 6).
+  function selection() {
+    var parts = location.hash.slice(1).split('/');
+    var version = parts[parts.length - 1];
+    return {
+      engine: parts[0] === 'cm5' ? 'cm5' : 'cm6',
+      version: examples[version] ? version : '0.9'
+    };
+  }
+
+  function show() {
+    var engine = selection().engine;
+    var version = selection().version;
+
+    var code = examples[version];
+    cm6.dispatch({ changes: { from: 0, to: cm6.state.doc.length, insert: code } });
+    cm5.setValue(code);
+
+    document.getElementById('cm6-panel').hidden = engine !== 'cm6';
+    document.getElementById('cm5-panel').hidden = engine !== 'cm5';
+    if (engine === 'cm5') cm5.refresh();
+
+    engineButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.engine === engine));
+    });
+    versionButtons.forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.version === version));
     });
   }
 
-  buttons.forEach(function (button) {
+  engineButtons.forEach(function (button) {
     button.addEventListener('click', function () {
-      location.hash = button.dataset.version;
+      location.hash = button.dataset.engine + '/' + selection().version;
     });
   });
-  window.addEventListener('hashchange', function () {
-    show(location.hash.slice(1));
+  versionButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      location.hash = selection().engine + '/' + button.dataset.version;
+    });
   });
-  show(location.hash.slice(1));
+  window.addEventListener('hashchange', show);
+  show();
 </script>

@@ -28,6 +28,7 @@ jobs:
           node-version: lts/*
       - run: npm install
       - run: npm run build
+      - run: npm run build:demo
       - name: Assemble the site
         run: |
           mkdir -p _site
