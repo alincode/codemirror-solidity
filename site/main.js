@@ -27,6 +27,13 @@ function setUpUsageTabs() {
   }
 }
 
+function highlightUsage() {
+  for (const code of document.querySelectorAll('.code-panel code')) {
+    window.highlightJavaScript(code)
+  }
+}
+
 startHeroEditor()
+highlightUsage()
 setUpCopyButtons()
 setUpUsageTabs()
