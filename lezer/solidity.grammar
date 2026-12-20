@@ -69,7 +69,7 @@ ContractDeclaration {
   ContractBody
 }
 
-StorageLayout { ckw<"layout"> ckw<"at"> expression }
+StorageLayout { ckw<"layout"> ckw<"at"> expression ~brace }
 Inheritance { kw<"is"> commaSep<InheritanceItem> }
 InheritanceItem { TypePath ArgumentList? }
 
@@ -146,8 +146,8 @@ plainType {
 
 TypePath { UserType ("." PropertyName)* }
 UserType { identifier }
-VariableName { identifier }
-PropertyName { identifier }
+VariableName { identifier ~name }
+PropertyName { identifier ~name }
 VariableDefinition { identifier }
 FunctionDefinition { identifier }
 TypeDefinition { identifier }
@@ -211,9 +211,7 @@ LocalDeclaration { expression kw<"payable">? DataLocation? VariableDefinition ("
 expression[@isGroup=Expression] {
   Number |
   NumberWithUnit |
-  String |
-  HexString |
-  UnicodeString |
+  StringLiteral |
   Boolean |
   VariableName |
   Builtin |
@@ -249,6 +247,9 @@ NumberWithUnit {
   )
 }
 
+StringLiteral { stringPart (!call stringPart)* }
+stringPart { String | HexString | UnicodeString }
+
 ParenthesizedExpression { "(" expression ")" }
 TupleExpression { "(" tupleSlot ("," tupleSlot)+ ")" }
 tupleSlot { (expression (DataLocation? VariableDefinition)?)? }
@@ -257,8 +258,8 @@ NewExpression { kw<"new"> !prefix expression }
 
 MemberExpression { expression !member "." PropertyName }
 IndexExpression { expression !member "[" (expression (":" expression?)? | ":" expression?)? "]" }
-CallExpression { expression !call (CallOptions)? ArgumentList }
-CallOptions { !call "{" commaSep1<NamedArgument> "}" }
+CallExpression { expression !call ArgumentList | expression ~brace CallOptions (!call ArgumentList)? }
+CallOptions { "{" commaSep1<NamedArgument> "}" }
 
 ArgumentList { "(" (commaSep<expression> | "{" commaSep<NamedArgument> "}") ")" }
 NamedArgument { PropertyName ":" expression }
@@ -315,17 +316,20 @@ yulStatement {
   kw<"break"> |
   kw<"continue"> |
   YulReturn |
-  expression
+  YulLabel |
+  expression ~brace
 }
+
+YulLabel { VariableName ":" }
 
 YulReturn { kw<"return"> ArgumentList }
 
-YulVariable { ckw<"let"> commaSep1<VariableDefinition> (":=" expression)? }
-YulAssignment { commaSep1<expression> ":=" expression }
-YulIf { kw<"if"> expression YulBlock }
-YulFor { kw<"for"> YulBlock expression YulBlock YulBlock }
+YulVariable { ckw<"let"> commaSep1<VariableDefinition> (":=" expression ~brace)? }
+YulAssignment { commaSep1<expression> ":=" expression ~brace }
+YulIf { kw<"if"> expression ~brace YulBlock }
+YulFor { kw<"for"> YulBlock expression ~brace YulBlock YulBlock }
 YulSwitch { ckw<"switch"> expression (YulCase+ | YulCase* YulDefault) }
-YulCase { ckw<"case"> expression YulBlock }
+YulCase { ckw<"case"> expression ~brace YulBlock }
 YulDefault { ckw<"default"> YulBlock }
 YulFunction {
   kw<"function"> FunctionDefinition "(" commaSep<VariableDefinition> ")"
