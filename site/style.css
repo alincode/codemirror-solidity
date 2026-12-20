@@ -48,7 +48,8 @@ code { font-family: var(--font-mono); }
 .hero { padding-top: 72px; text-align: center; }
 
 h1 {
-  margin: 0;
+  max-width: 14em;
+  margin: 0 auto;
   font-size: clamp(36px, 6vw, 56px);
   line-height: 1.1;
   letter-spacing: -0.035em;
