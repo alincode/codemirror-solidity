@@ -1,4 +1,4 @@
-# Styling keywords by kind
+# Styling by kind
 
 Every keyword has the `cm-keyword` class, so a theme that colors keywords keeps working. Most keywords also get a second class that says what kind of keyword they are, so a theme can color each kind differently:
 
@@ -11,11 +11,13 @@ Every keyword has the `cm-keyword` class, so a theme that colors keywords keeps 
 | `cm-dataLocation`    | `memory`, `storage`, `calldata`, `transient`                                                                                               |
 | `cm-specifier`       | `constant`, `immutable`, `virtual`, `override`, `anonymous`, `indexed`                                                                     |
 | `cm-typeName`        | `address`, `bool`, `string`, `mapping`, `uint256` and the other `int`, `uint`, `bytes` and `fixed` types                                   |
-| `cm-control`         | `if`, `else`, `for`, `while`, `do`, `break`, `continue`, `return`, `try`, `catch`, `emit`, `unchecked`, `assembly`                         |
+| `cm-control`         | `if`, `else`, `for`, `while`, `do`, `break`, `continue`, `return`, `try`, `catch`, `emit`, `unchecked`, `assembly`, `new`, `delete`                   |
 
 The kinds follow the [Solidity grammar](https://docs.soliditylang.org/en/latest/grammar.html): directives are `pragmaDirective`, `importDirective` and `usingDirective`; `visibility`, `stateMutability` and `dataLocation` are grammar rules of the same names; `specifier` holds the other words that modify a definition.
 
 Names of contracts, interfaces, libraries, structs, enums and user-defined value types get `cm-variable cm-userDefinedType` where the grammar only allows a type name: their definitions, inheritance lists, `using` directives, `import {...}` lists, `new X`, `mapping` keys and values, and declarations such as `Position[] memory p`. A conversion such as `IERC20(token)` looks like a function call, so it keeps the plain `cm-variable` style.
+
+Names that a definition introduces get `cm-variable cm-def`: contracts' functions, modifiers, events, errors, state variables, locals and parameters. Struct members and enum values also get `cm-property`, so they are `cm-variable cm-def cm-property`. A theme that colors `cm-def` (CodeMirror's own themes do) colors all declared names; to leave them plain, use `.cm-def { color: inherit; }`.
 
 ```css
 .cm-s-solidity span.cm-keyword.cm-typeName {
