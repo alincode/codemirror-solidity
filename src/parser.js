@@ -131,6 +131,8 @@ function createParser() {
     switch: true,
     case: true,
     default: true,
+    new: true,
+    delete: true,
   }
 
   let keywordsValueTypes = {
@@ -253,10 +255,10 @@ function createParser() {
   addKeywordCategory('stateMutability', 'pure view payable')
   addKeywordCategory('dataLocation', 'memory storage calldata transient')
   addKeywordCategory('specifier', 'constant immutable virtual override anonymous indexed')
-  addKeywordCategory('typeName', 'address bool string byte mapping')
+  addKeywordCategory('typeName', 'address bool string byte')
   addKeywordCategory(
     'control',
-    'if else while do for break continue return try catch switch case default emit unchecked assembly leave'
+    'if else while do for break continue return try catch switch case default emit unchecked assembly leave new delete'
   )
 
   function keywordStyle(word, state) {
@@ -278,8 +280,6 @@ function createParser() {
   // ];
 
   let atoms = {
-    delete: true,
-    new: true,
     true: true,
     false: true,
     //  "iota": true, "nil": true, "append": true,
@@ -471,6 +471,8 @@ function createParser() {
     state.lastWord = cur
     if (afterCatch && (cur == 'Error' || cur == 'Panic') && stream.match(/^\s*\(/, false)) return 'errorHandling'
 
+    if (prefixedStringLiteral(cur, stream)) return 'string'
+
     let contextStyle = contextualKeyword(cur, stream, state)
     if (contextStyle) return contextStyle
 
@@ -540,9 +542,6 @@ function createParser() {
       return 'abi'
 
     if ((yulBuiltins.has(cur) || yulBuiltinsRemoved.has(cur)) && inAssembly(state)) return 'builtin'
-
-    let style = updateHexLiterals(cur, stream)
-    if (style != null) return style
 
     // In a parameter list, a name followed by another name is a type:
     // `Shares amount`, `IERC20 token`, `Position memory p`. This also covers
@@ -771,26 +770,13 @@ function createParser() {
     }
   }
 
-  function updateHexLiterals(token, stream) {
-    if (token.match(/^hex/) && stream.peek() == '"') {
-      let maybeEnd = false,
-        ch,
-        hexValue = '',
-        stringAfterHex = ''
-      while ((ch = stream.next())) {
-        stringAfterHex += ch
-        if (ch == '"' && maybeEnd) {
-          hexValue = stringAfterHex.substring(1, stringAfterHex.length - 1)
-          if (hexValue.match(/^[0-9a-fA-F]+$/)) {
-            return 'number'
-          } else {
-            stream.backUp(stringAfterHex.length)
-          }
-          break
-        }
-        maybeEnd = maybeEnd || ch == '"'
-      }
-    }
+  const stringLiteralBodies = {
+    hex: /^(?:"(?:[0-9a-fA-F]{2}(?:_?[0-9a-fA-F]{2})*)?"|'(?:[0-9a-fA-F]{2}(?:_?[0-9a-fA-F]{2})*)?')/,
+    unicode: /^(?:"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*')/,
+  }
+
+  function prefixedStringLiteral(word, stream) {
+    return stringLiteralBodies.hasOwnProperty(word) && !!stream.match(stringLiteralBodies[word])
   }
 
   function updateGarmmer(ch, state) {
