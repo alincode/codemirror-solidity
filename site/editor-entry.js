@@ -2,6 +2,8 @@ import { EditorState } from '@codemirror/state'
 import { EditorView, keymap, lineNumbers } from '@codemirror/view'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
 import { bracketMatching, syntaxHighlighting, defaultHighlightStyle } from '@codemirror/language'
+import { javascriptLanguage } from '@codemirror/lang-javascript'
+import { highlightCode } from '@lezer/highlight'
 import { solidity } from '../cm6.mjs'
 
 const quietTheme = EditorView.theme({
@@ -28,4 +30,20 @@ window.createSolidityEditor = function (parent, doc) {
       ],
     }),
   })
+}
+
+window.highlightJavaScript = function (element) {
+  const code = element.textContent
+  const fragment = document.createDocumentFragment()
+  const putText = (text, classes) => {
+    const node = document.createTextNode(text)
+    if (!classes) return fragment.append(node)
+    const span = document.createElement('span')
+    span.className = classes
+    span.append(node)
+    fragment.append(span)
+  }
+  const putBreak = () => fragment.append('\n')
+  highlightCode(code, javascriptLanguage.parser.parse(code), defaultHighlightStyle, putText, putBreak)
+  element.replaceChildren(fragment)
 }
