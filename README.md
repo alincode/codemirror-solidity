@@ -73,6 +73,19 @@ const editor = CodeMirror.fromTextArea(document.getElementById('code'), {
 
 The `demo/index.html` file in this project is a simple example of the script tag setup.
 
+### With CodeMirror 6
+
+CodeMirror 6 uses a Lezer grammar (`lezer/solidity.grammar`) instead of the CodeMirror 5 mode:
+
+```js
+import { EditorView, basicSetup } from 'codemirror'
+import { solidity } from 'codemirror-solidity/cm6'
+
+new EditorView({ doc: 'contract A {}', extensions: [basicSetup, solidity()], parent: document.body })
+```
+
+The CodeMirror 5 mode is unchanged. After editing the grammar, run `npm run build:lezer` and commit the regenerated `lezer/parser.mjs`.
+
 ### Styling keywords by kind
 
 Every keyword has the `cm-keyword` class, so a theme that colors keywords keeps working. Most keywords also get a second class that says what kind of keyword they are, so a theme can color each kind differently:
