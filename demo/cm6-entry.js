@@ -4,6 +4,7 @@ import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirro
 import { keymap } from '@codemirror/view'
 import { bracketMatching, syntaxHighlighting, defaultHighlightStyle } from '@codemirror/language'
 import { solidity } from '../cm6.mjs'
+import { highlightJavaScript } from '../site/highlight-javascript.js'
 
 window.createSolidityEditor = function (parent, doc) {
   return new EditorView({
@@ -23,3 +24,8 @@ window.createSolidityEditor = function (parent, doc) {
     }),
   })
 }
+
+// This script runs in <head>, so wait for the usage snippets to exist.
+document.addEventListener('DOMContentLoaded', () => {
+  for (const code of document.querySelectorAll('pre.usage code')) highlightJavaScript(code)
+})
