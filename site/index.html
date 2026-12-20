@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>codemirror-solidity: Solidity syntax highlighting for CodeMirror</title>
+  <meta name="description" content="Solidity syntax highlighting for CodeMirror 6 and CodeMirror 5. Keeps up with the latest Solidity release and still highlights code written for older compilers.">
+  <meta property="og:title" content="codemirror-solidity">
+  <meta property="og:description" content="Solidity syntax highlighting for CodeMirror 6 and CodeMirror 5, up to date with the latest Solidity release.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b7cfa'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./editor.js" defer></script>
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <header class="container nav">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M12 10l-6 6 6 6M20 10l6 6-6 6"/></svg>
+      codemirror-solidity
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="./demo/">Playground</a>
+      <a href="https://github.com/alincode/codemirror-solidity">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <h1>Syntax highlighting that keeps up with the latest Solidity</h1>
+      <p class="lead">For CodeMirror 6 and CodeMirror 5.</p>
+      <div class="install">
+        <code id="install-command">npm install codemirror-solidity</code>
+        <button class="copy" type="button" data-copy-target="install-command">Copy</button>
+      </div>
+      <div id="hero-editor" class="editor" aria-label="Live Solidity editor"></div>
+    </section>
+
+    <section class="container features" aria-label="Features">
+      <div class="feature">
+        <h2>Latest Solidity</h2>
+        <p>Checked against the official compiler.</p>
+      </div>
+      <div class="feature">
+        <h2>Old code too</h2>
+        <p>Removed keywords keep their colors.</p>
+      </div>
+      <div class="feature">
+        <h2>CodeMirror 6 and 5</h2>
+        <p>One package for both editors.</p>
+      </div>
+    </section>
+
+    <section id="get-started" class="container usage">
+      <div class="tab-list" role="tablist">
+        <button type="button" role="tab" aria-selected="true" aria-controls="usage-cm6" id="tab-cm6">CodeMirror 6</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="usage-cm5" id="tab-cm5">CodeMirror 5</button>
+      </div>
+      <div class="code-panel" id="usage-cm6" role="tabpanel" aria-labelledby="tab-cm6">
+        <button class="copy" type="button" data-copy-target="code-cm6">Copy</button>
+<pre><code id="code-cm6">import { EditorView, basicSetup } from 'codemirror'
+import { solidity } from 'codemirror-solidity/cm6'
+
+new EditorView({
+  extensions: [basicSetup, solidity()],
+  parent: document.body,
+})</code></pre>
+      </div>
+      <div class="code-panel" id="usage-cm5" role="tabpanel" aria-labelledby="tab-cm5" hidden>
+        <button class="copy" type="button" data-copy-target="code-cm5">Copy</button>
+<pre><code id="code-cm5">const CodeMirror = require('codemirror')
+require('codemirror-solidity')
+
+CodeMirror.fromTextArea(textarea, {
+  mode: 'text/x-solidity',
+})</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer">
+      <span>MIT · <a href="https://github.com/alincode">alincode</a></span>
+      <a href="https://github.com/alincode/codemirror-solidity#readme">Docs</a>
+    </div>
+  </footer>
+
+<script type="text/plain" id="hero-example">
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.28;
+
+/// @title A minimal ether vault
+contract Vault {
+    error InsufficientBalance(uint256 balance);
+    event Withdrawn(address indexed to, uint256 amount);
+
+    mapping(address => uint256) public balanceOf;
+    bool transient locked;
+
+    modifier nonReentrant() {
+        require(!locked, "reentrant call");
+        locked = true;
+        _;
+        locked = false;
+    }
+
+    function withdraw(uint256 amount) external nonReentrant {
+        uint256 balance = balanceOf[msg.sender];
+        if (amount > balance) {
+            revert InsufficientBalance(balance);
+        }
+        balanceOf[msg.sender] = balance - amount;
+        (bool ok, ) = msg.sender.call{value: amount}("");
+        require(ok, "transfer failed");
+        emit Withdrawn(msg.sender, amount);
+    }
+}
+</script>
+</body>
+</html>
