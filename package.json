@@ -6,6 +6,7 @@
     "index.js",
     "cm6.mjs",
     "cm6.d.mts",
+    "lezer/*.mjs",
     "src/parser.js",
     "solidity.js",
     "solidity.css"
@@ -22,7 +23,8 @@
     "./solidity": "./solidity.js",
     "./solidity.js": "./solidity.js",
     "./solidity.css": "./solidity.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./lezer": "./lezer/index.mjs"
   },
   "typesVersions": {
     "*": {
@@ -35,7 +37,8 @@
     "build": "rolldown scripts/browser.js --format iife --file solidity.js",
     "prepack": "npm run build",
     "test": "node --test test/*.test.js",
-    "test:update": "UPDATE_SNAPSHOTS=1 node --test test/*.test.js"
+    "test:update": "UPDATE_SNAPSHOTS=1 node --test test/*.test.js",
+    "build:lezer": "lezer-generator lezer/solidity.grammar -o lezer/parser.mjs"
   },
   "keywords": [
     "solidity",
@@ -58,12 +61,16 @@
   "peerDependencies": {
     "@codemirror/language": "^6.0.0",
     "@lezer/highlight": "^1.0.0",
-    "codemirror": "5.x"
+    "codemirror": "5.x",
+    "@lezer/lr": "^1.0.0"
   },
   "devDependencies": {
     "@codemirror/language": "^6.13.1",
     "@codemirror/state": "^6.5.0",
+    "@lezer/common": "^1.5.7",
+    "@lezer/generator": "^1.8.1",
     "@lezer/highlight": "^1.2.0",
+    "@lezer/lr": "^1.4.14",
     "codemirror": "^5.56.0",
     "rolldown": "^1.5.1"
   },
@@ -75,6 +82,9 @@
       "optional": true
     },
     "codemirror": {
+      "optional": true
+    },
+    "@lezer/lr": {
       "optional": true
     }
   }
