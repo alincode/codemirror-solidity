@@ -336,6 +336,57 @@ function createParser() {
     return !!stream.match(afterTypeName, false)
   }
 
+  const skippedBetweenTypeAndName = new Set([
+    'keyword dataLocation',
+    'keyword visibility',
+    'keyword stateMutability',
+    'keyword specifier',
+  ])
+  const definition = 'variable def'
+  const fieldDefinition = 'variable def property'
+
+  function endsType(text, style) {
+    return style == userDefinedType || (style == 'keyword typeName' && text != 'mapping')
+  }
+
+  function startsNameList(text, style, state) {
+    if (text == 'event' || (text == 'error' && style == 'keyword declaration')) return true
+    return text == 'let' && inAssembly(state)
+  }
+
+  function definitionStyle(state) {
+    return state.context.kind ? fieldDefinition : definition
+  }
+
+  function trackDefinitions(stream, state, style) {
+    const text = stream.current()
+    if (state.bracketDepth) {
+      if (text == '[') state.bracketDepth++
+      else if (text == ']' && --state.bracketDepth == 0) state.nameExpected = true
+      return style
+    }
+    const expected = state.nameExpected
+    state.nameExpected = false
+    state.followsMapping = state.afterMapping
+    state.afterMapping = text == 'mapping'
+    if (text == 'struct' || text == 'enum') state.blockKind = text
+    if (expected) {
+      if (text == '[') {
+        state.bracketDepth = 1
+        return style
+      }
+      if (skippedBetweenTypeAndName.has(style)) {
+        state.nameExpected = true
+        return style
+      }
+      if (style == 'variable') return definitionStyle(state)
+    } else if (style == 'variable' && state.context.kind == 'enum') {
+      return fieldDefinition
+    }
+    state.nameExpected = endsType(text, style) || startsNameList(text, style, state)
+    return style
+  }
+
   function tokenBase(stream, state) {
     let ch = stream.next()
 
@@ -837,19 +888,27 @@ function createParser() {
       if (style == 'comment' || curComment) return style
       style = typeInformationMember(stream.current(), style, state)
       if (style == 'keyword') style = keywordStyle(stream.current(), state)
+      style = trackDefinitions(stream, state, style)
       if (ctx.align == null) ctx.align = true
 
       if (curPunc == '{') {
         pushContext(state, stream.column(), '}')
+        state.context.kind = state.blockKind
+        state.blockKind = null
         if (state.assemblyPending) {
           state.context.assembly = true
           state.assemblyPending = false
         }
       } else if (curPunc == '[') pushContext(state, stream.column(), ']')
-      else if (curPunc == '(') pushContext(state, stream.column(), ')')
-      else if (curPunc == 'case') ctx.type = 'case'
+      else if (curPunc == '(') {
+        pushContext(state, stream.column(), ')')
+        state.context.mapping = state.followsMapping
+      } else if (curPunc == 'case') ctx.type = 'case'
       else if (curPunc == '}' && ctx.type == '}') popContext(state)
-      else if (curPunc == ctx.type) popContext(state)
+      else if (curPunc == ctx.type) {
+        popContext(state)
+        if (ctx.mapping && curPunc == ')') state.nameExpected = true
+      }
       state.startOfLine = false
       return style
     },

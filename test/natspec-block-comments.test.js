@@ -19,7 +19,9 @@ function tokens(source) {
 }
 
 test('a /** */ comment is a NatSpec comment', () => {
-  const source = ['/**', ' * @title SimpleVault', ' * @notice Deposit tokens.', ' */', 'contract SimpleVault {}'].join('\n')
+  const source = ['/**', ' * @title SimpleVault', ' * @notice Deposit tokens.', ' */', 'contract SimpleVault {}'].join(
+    '\n'
+  )
   assert.deepEqual(tokens(source).slice(0, 7), [
     '/**:doc',
     '*:doc',
@@ -38,7 +40,7 @@ test('code after a one-line /** */ comment is highlighted as code', () => {
     '@dev:docReserve',
     'x */:doc',
     'uint:keyword typeName',
-    'a:variable',
+    'a:variable def',
     ';:-',
   ])
 })

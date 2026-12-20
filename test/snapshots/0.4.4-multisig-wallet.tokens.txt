@@ -34,13 +34,13 @@
 21	variable userDefinedType	Transaction
 21	-	{
 22	keyword typeName	address
-22	variable	to
+22	variable def property	to
 22	-	;
 23	keyword typeName	uint
-23	variable	value
+23	variable def property	value
 23	-	;
 24	keyword typeName	bytes
-24	variable	data
+24	variable def property	data
 24	-	;
 25	-	}
 28	comment	// CONSTRUCTOR
@@ -362,7 +362,7 @@
 91	keyword visibility	internal
 91	-	{
 92	keyword typeName	uint
-92	variable	length
+92	variable def	length
 92	operator	=
 92	variable	pendingsIndex
 92	-	.
@@ -371,7 +371,7 @@
 93	keyword control	for
 93	-	(
 93	keyword typeName	uint
-93	variable	i
+93	variable def	i
 93	operator	=
 93	number	0
 93	-	;
@@ -408,6 +408,6 @@
 103	operator	=>
 103	variable userDefinedType	Transaction
 103	-	)
-103	variable	txs
+103	variable def	txs
 103	-	;
 104	-	}

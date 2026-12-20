@@ -10,7 +10,9 @@
 .cm-s-solidity span.cm-keyword.cm-typeName,
 .cm-s-solidity span.cm-variable.cm-userDefinedType { color: #085; }
 .cm-s-solidity span.cm-functionName,
-.cm-s-solidity span.cm-parameterValue { color: #00f; }
+.cm-s-solidity span.cm-parameterValue,
+.cm-s-solidity span.cm-variable.cm-def { color: #00f; }
+.cm-s-solidity span.cm-variable.cm-def.cm-property { color: #00c; }
 .cm-s-solidity span.cm-atom { color: #219; }
 .cm-s-solidity span.cm-number { color: #164; }
 .cm-s-solidity span.cm-string { color: #a11; }
