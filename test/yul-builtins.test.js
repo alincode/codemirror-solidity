@@ -33,7 +33,7 @@ test('EVM built-in functions inside assembly are highlighted', () => {
 
 test('names in assembly that are not built-ins keep their style', () => {
   const s = styles(block)
-  assert.equal(s.ptr, 'variable')
+  assert.equal(s.ptr, 'variable def')
   assert.equal(s.salt, 'variable')
   assert.equal(s.keccak256, 'mathematicalAndCryptographic')
 })

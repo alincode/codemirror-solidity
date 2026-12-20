@@ -45,12 +45,12 @@
 26	comment	// The token being sold
 27	variable userDefinedType	ERC20
 27	keyword visibility	public
-27	variable	token
+27	variable def	token
 27	-	;
 29	comment	// Address where funds are collected
 30	keyword typeName	address
 30	keyword visibility	public
-30	variable	wallet
+30	variable def	wallet
 30	-	;
 32	comment	// How many token units a buyer gets per wei.
 33	comment	// The rate is the conversion between wei and the smallest and indivisible token unit.
@@ -58,12 +58,12 @@
 35	comment	// 1 wei will give you 1 unit, or 0.001 TOK.
 36	keyword typeName	uint256
 36	keyword visibility	public
-36	variable	rate
+36	variable def	rate
 36	-	;
 38	comment	// Amount of wei raised
 39	keyword typeName	uint256
 39	keyword visibility	public
-39	variable	weiRaised
+39	variable def	weiRaised
 39	-	;
 41	doc	/**
 42	doc	* Event for token purchase logging
@@ -81,21 +81,21 @@
 46	doc	amount amount of tokens purchased
 47	doc	*/
 48	keyword declaration	event
-48	variable	TokenPurchase
+48	variable def	TokenPurchase
 48	-	(
 49	keyword typeName	address
 49	keyword specifier	indexed
-49	variable	purchaser
+49	variable def	purchaser
 49	-	,
 50	keyword typeName	address
 50	keyword specifier	indexed
-50	variable	beneficiary
+50	variable def	beneficiary
 50	-	,
 51	keyword typeName	uint256
-51	variable	value
+51	variable def	value
 51	-	,
 52	keyword typeName	uint256
-52	variable	amount
+52	variable def	amount
 53	-	)
 53	-	;
 55	doc	/**
@@ -112,13 +112,13 @@
 60	keyword declaration	constructor
 60	-	(
 60	keyword typeName	uint256
-60	variable	_rate
+60	variable def	_rate
 60	-	,
 60	keyword typeName	address
-60	variable	_wallet
+60	variable def	_wallet
 60	-	,
 60	variable userDefinedType	ERC20
-60	variable	_token
+60	variable def	_token
 60	-	)
 60	keyword visibility	public
 60	-	{
@@ -200,7 +200,7 @@
 85	keyword stateMutability	payable
 85	-	{
 87	keyword typeName	uint256
-87	variable	weiAmount
+87	variable def	weiAmount
 87	operator	=
 87	variable-2	msg.value
 87	-	;
@@ -213,7 +213,7 @@
 88	-	;
 90	comment	// calculate token amount to be created
 91	keyword typeName	uint256
-91	variable	tokens
+91	variable def	tokens
 91	operator	=
 91	variable	_getTokenAmount
 91	-	(

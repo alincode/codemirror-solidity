@@ -39,7 +39,7 @@
 23	keyword typeName	bytes32
 23	keyword visibility	private
 23	keyword specifier	constant
-23	variable	REENTRANCY_GUARD_STORAGE
+23	variable def	REENTRANCY_GUARD_STORAGE
 23	operator	=
 24	number	0x9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00
 24	-	;
@@ -49,7 +49,7 @@
 27	doc	Unauthorized reentrant call.
 28	doc	*/
 29	keyword declaration	error
-29	variable	ReentrancyGuardReentrantCall
+29	variable def	ReentrancyGuardReentrantCall
 29	-	(
 29	-	)
 29	-	;

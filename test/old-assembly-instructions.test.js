@@ -34,7 +34,7 @@ test('removed assembly instructions inside assembly are highlighted', () => {
 
 test('names that only look like removed instructions are not highlighted', () => {
   const s = styles('assembly { let dup17 := swap0 }')
-  assert.equal(s.dup17, 'variable')
+  assert.equal(s.dup17, 'variable def')
   assert.equal(s.swap0, 'variable')
 })
 

@@ -31,16 +31,16 @@
 18	doc	needed Minimum amount required to perform a transfer.
 19	doc	*/
 20	keyword declaration	error
-20	variable	ERC20InsufficientBalance
+20	variable def	ERC20InsufficientBalance
 20	-	(
 20	keyword typeName	address
-20	variable	sender
+20	variable def	sender
 20	-	,
 20	keyword typeName	uint256
-20	variable	balance
+20	variable def	balance
 20	-	,
 20	keyword typeName	uint256
-20	variable	needed
+20	variable def	needed
 20	-	)
 20	-	;
 22	doc	/**
@@ -52,10 +52,10 @@
 24	doc	sender Address whose tokens are being transferred.
 25	doc	*/
 26	keyword declaration	error
-26	variable	ERC20InvalidSender
+26	variable def	ERC20InvalidSender
 26	-	(
 26	keyword typeName	address
-26	variable	sender
+26	variable def	sender
 26	-	)
 26	-	;
 28	doc	/**
@@ -67,10 +67,10 @@
 30	doc	receiver Address to which tokens are being transferred.
 31	doc	*/
 32	keyword declaration	error
-32	variable	ERC20InvalidReceiver
+32	variable def	ERC20InvalidReceiver
 32	-	(
 32	keyword typeName	address
-32	variable	receiver
+32	variable def	receiver
 32	-	)
 32	-	;
 34	doc	/**
@@ -88,16 +88,16 @@
 38	doc	needed Minimum amount required to perform a transfer.
 39	doc	*/
 40	keyword declaration	error
-40	variable	ERC20InsufficientAllowance
+40	variable def	ERC20InsufficientAllowance
 40	-	(
 40	keyword typeName	address
-40	variable	spender
+40	variable def	spender
 40	-	,
 40	keyword typeName	uint256
-40	variable	allowance
+40	variable def	allowance
 40	-	,
 40	keyword typeName	uint256
-40	variable	needed
+40	variable def	needed
 40	-	)
 40	-	;
 42	doc	/**
@@ -109,10 +109,10 @@
 44	doc	approver Address initiating an approval operation.
 45	doc	*/
 46	keyword declaration	error
-46	variable	ERC20InvalidApprover
+46	variable def	ERC20InvalidApprover
 46	-	(
 46	keyword typeName	address
-46	variable	approver
+46	variable def	approver
 46	-	)
 46	-	;
 48	doc	/**
@@ -124,10 +124,10 @@
 50	doc	spender Address that may be allowed to operate on tokens without being their owner.
 51	doc	*/
 52	keyword declaration	error
-52	variable	ERC20InvalidSpender
+52	variable def	ERC20InvalidSpender
 52	-	(
 52	keyword typeName	address
-52	variable	spender
+52	variable def	spender
 52	-	)
 52	-	;
 53	-	}

@@ -19,7 +19,7 @@
 12	-	{
 14	keyword typeName	bool
 14	keyword visibility	public
-14	variable	claimed
+14	variable def	claimed
 14	-	;
 15	keyword typeName	mapping
 15	-	(
@@ -28,7 +28,7 @@
 15	keyword typeName	address
 15	-	)
 15	keyword visibility	public
-15	variable	researchers
+15	variable def	researchers
 15	-	;
 17	keyword declaration	function
 17	-	(
@@ -51,7 +51,7 @@
 21	-	)
 21	-	{
 22	variable userDefinedType	Token
-22	variable	target
+22	variable def	target
 22	operator	=
 22	atom	new
 22	variable userDefinedType	Token
@@ -78,7 +78,7 @@
 27	-	)
 27	-	{
 28	keyword typeName	address
-28	variable	researcher
+28	variable def	researcher
 28	operator	=
 28	variable	researchers
 28	-	[

@@ -49,7 +49,7 @@
 30	comment	// construction, since the code is only stored at the end of the
 31	comment	// constructor execution.
 33	keyword typeName	uint256
-33	variable	size
+33	variable def	size
 33	-	;
 34	comment	// solhint-disable-next-line no-inline-assembly
 35	keyword control	assembly
@@ -114,7 +114,7 @@
 58	comment	// solhint-disable-next-line avoid-low-level-calls, avoid-call-value
 59	-	(
 59	keyword typeName	bool
-59	variable	success
+59	variable def	success
 59	-	,
 59	-	)
 59	operator	=
@@ -331,11 +331,11 @@
 120	comment	// solhint-disable-next-line avoid-low-level-calls
 121	-	(
 121	keyword typeName	bool
-121	variable	success
+121	variable def	success
 121	-	,
 121	keyword typeName	bytes
 121	keyword dataLocation	memory
-121	variable	returndata
+121	variable def	returndata
 121	-	)
 121	operator	=
 121	variable	target
@@ -440,11 +440,11 @@
 144	comment	// solhint-disable-next-line avoid-low-level-calls
 145	-	(
 145	keyword typeName	bool
-145	variable	success
+145	variable def	success
 145	-	,
 145	keyword typeName	bytes
 145	keyword dataLocation	memory
-145	variable	returndata
+145	variable def	returndata
 145	-	)
 145	operator	=
 145	variable	target
@@ -542,11 +542,11 @@
 168	comment	// solhint-disable-next-line avoid-low-level-calls
 169	-	(
 169	keyword typeName	bool
-169	variable	success
+169	variable def	success
 169	-	,
 169	keyword typeName	bytes
 169	keyword dataLocation	memory
-169	variable	returndata
+169	variable def	returndata
 169	-	)
 169	operator	=
 169	variable	target
@@ -614,7 +614,7 @@
 182	keyword control	assembly
 182	-	{
 183	keyword	let
-183	variable	returndata_size
+183	variable def	returndata_size
 183	-	:
 183	operator	=
 183	builtin	mload

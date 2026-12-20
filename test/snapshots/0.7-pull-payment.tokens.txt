@@ -34,7 +34,7 @@
 27	-	{
 28	variable userDefinedType	Escrow
 28	keyword visibility	private
-28	variable	_escrow
+28	variable def	_escrow
 28	-	;
 30	keyword declaration	constructor
 30	-	(

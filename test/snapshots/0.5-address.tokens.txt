@@ -48,10 +48,10 @@
 28	comment	// and 0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470 is returned
 29	comment	// for accounts without code, i.e. `keccak256('')`
 30	keyword typeName	bytes32
-30	variable	codehash
+30	variable def	codehash
 30	-	;
 31	keyword typeName	bytes32
-31	variable	accountHash
+31	variable def	accountHash
 31	operator	=
 31	number	0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470
 31	-	;
@@ -158,7 +158,7 @@
 68	comment	// solhint-disable-next-line avoid-call-value
 69	-	(
 69	keyword typeName	bool
-69	variable	success
+69	variable def	success
 69	-	,
 69	-	)
 69	operator	=
