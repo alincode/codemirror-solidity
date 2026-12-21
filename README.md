@@ -23,14 +23,10 @@ require('codemirror/lib/codemirror.css')
 require('codemirror-solidity/solidity.css')
 require('codemirror-solidity')
 
-CodeMirror.fromTextArea(document.getElementById('code'), {
-  theme: 'solidity',
-  lineNumbers: true,
-  mode: 'text/x-solidity',
-})
+CodeMirror.fromTextArea(document.getElementById('code'), { mode: 'text/x-solidity', theme: 'solidity' })
 ```
 
-For the dark theme, load `codemirror-solidity/solidity-dark.css` instead and set `theme: 'solidity-dark'` (see [Themes](docs/themes.md)).
+For the dark theme, use `solidity-dark.css` and `theme: 'solidity-dark'`.
 
 Without a bundler, or with CodeMirror 6, see [Usage](docs/usage.md).
 
