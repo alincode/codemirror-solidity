@@ -1,0 +1,30 @@
+.cm-s-solidity-dark.CodeMirror { background: #0d1117; color: #e6edf3; }
+.cm-s-solidity-dark .CodeMirror-gutters { background: #0d1117; border-right: 1px solid #21262d; }
+.cm-s-solidity-dark .CodeMirror-linenumber { color: #6e7681; }
+.cm-s-solidity-dark .CodeMirror-cursor { border-left: 1px solid #e6edf3; }
+.cm-s-solidity-dark div.CodeMirror-selected { background: #264f78; }
+.cm-s-solidity-dark .CodeMirror-activeline-background { background: #161b22; }
+.cm-s-solidity-dark .CodeMirror-matchingbracket { outline: 1px solid #8b949e; color: #e6edf3 !important; }
+
+.cm-s-solidity-dark span.cm-keyword,
+.cm-s-solidity-dark span.cm-keyword.cm-directive,
+.cm-s-solidity-dark span.cm-keyword.cm-declaration,
+.cm-s-solidity-dark span.cm-keyword.cm-visibility,
+.cm-s-solidity-dark span.cm-keyword.cm-stateMutability,
+.cm-s-solidity-dark span.cm-keyword.cm-dataLocation,
+.cm-s-solidity-dark span.cm-keyword.cm-specifier,
+.cm-s-solidity-dark span.cm-keyword.cm-control,
+.cm-s-solidity-dark span.cm-etherUnit { color: #d2a8ff; }
+.cm-s-solidity-dark span.cm-keyword.cm-typeName,
+.cm-s-solidity-dark span.cm-variable.cm-userDefinedType { color: #56d4a0; }
+.cm-s-solidity-dark span.cm-functionName,
+.cm-s-solidity-dark span.cm-parameterValue,
+.cm-s-solidity-dark span.cm-variable.cm-def { color: #79b8ff; }
+.cm-s-solidity-dark span.cm-variable.cm-def.cm-property { color: #a5d6ff; }
+.cm-s-solidity-dark span.cm-atom { color: #b392f0; }
+.cm-s-solidity-dark span.cm-number { color: #7ee787; }
+.cm-s-solidity-dark span.cm-string { color: #ff9492; }
+.cm-s-solidity-dark span.cm-version { color: #ffa657; }
+.cm-s-solidity-dark span.cm-comment,
+.cm-s-solidity-dark span.cm-doc,
+.cm-s-solidity-dark span.cm-docReserve { color: #a08650; }
