@@ -39,6 +39,7 @@ The mode highlights the keywords of Solidity 0.9.0 and keeps highlighting words 
 ## Documentation
 
 - [Usage](docs/usage.md): script tag, bundler and CodeMirror 6
+- [Themes](docs/themes.md): the light and dark themes, and how to make your own
 - [Styling by kind](docs/styling.md): the `cm-*` classes a theme can color
 - [Upgrading from 0.3](docs/upgrading.md): what changes for custom themes and `solidity.css`
 - [Development](docs/development.md): tests, rebuilding `solidity.js`, updating keywords for a new Solidity release
