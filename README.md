@@ -30,6 +30,8 @@ CodeMirror.fromTextArea(document.getElementById('code'), {
 })
 ```
 
+For the dark theme, load `codemirror-solidity/solidity-dark.css` instead and set `theme: 'solidity-dark'` (see [Themes](docs/themes.md)).
+
 Without a bundler, or with CodeMirror 6, see [Usage](docs/usage.md).
 
 ## Supported Solidity versions
