@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r demo _site/demo
-          cp solidity.js solidity.css _site/
+          cp solidity.js solidity.css solidity-dark.css _site/
           cp site/index.html site/style.css site/main.js site/editor.js _site/
           mkdir _site/site
           cp site/style.css _site/site/
