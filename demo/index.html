@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../site/style.css">
   <link rel="stylesheet" href="./codemirror.css">
   <link rel="stylesheet" href="../solidity.css">
+  <link rel="stylesheet" href="../solidity-dark.css">
   <link rel="stylesheet" href="./playground.css">
   <script src="../solidity.js"></script>
   <script src="./cm6.js"></script>
@@ -33,6 +34,10 @@
       <div class="segmented tabs" aria-label="Editor">
         <button type="button" data-engine="cm6">CodeMirror 6</button>
         <button type="button" data-engine="cm5">CodeMirror 5</button>
+      </div>
+      <div class="segmented themes" aria-label="Theme">
+        <button type="button" data-theme="solidity">Light</button>
+        <button type="button" data-theme="solidity-dark">Dark</button>
       </div>
       <div class="segmented versions" aria-label="Solidity version">
         <button type="button" data-version="0.4">0.4</button>
@@ -644,19 +649,27 @@ contract RateLimitedCounter layout at erc7201("example.counter") {
 
   var versionButtons = document.querySelectorAll('.versions button');
   var engineButtons = document.querySelectorAll('.tabs button');
+  var themeButtons = document.querySelectorAll('.themes button');
 
-  // The hash is "#cm6/0.8", "#cm5/0.8", or just "#0.8" (CodeMirror 6).
+  // The hash is "#cm6/0.8", "#cm5/0.8", "#cm5/dark/0.8", or just "#0.8" (CodeMirror 6).
   function selection() {
     var parts = location.hash.slice(1).split('/');
     var version = parts[parts.length - 1];
+    var engine = parts[0] === 'cm5' ? 'cm5' : 'cm6';
     return {
-      engine: parts[0] === 'cm5' ? 'cm5' : 'cm6',
+      engine: engine,
+      theme: engine === 'cm5' && parts.indexOf('dark') !== -1 ? 'solidity-dark' : 'solidity',
       version: examples[version] ? version : '0.9'
     };
   }
 
+  function hashFor(engine, theme, version) {
+    return engine === 'cm5' && theme === 'solidity-dark' ? 'cm5/dark/' + version : engine + '/' + version;
+  }
+
   function show() {
     var engine = selection().engine;
+    var theme = selection().theme;
     var version = selection().version;
 
     var code = examples[version];
@@ -665,6 +678,9 @@ contract RateLimitedCounter layout at erc7201("example.counter") {
 
     document.getElementById('cm6-panel').hidden = engine !== 'cm6';
     document.getElementById('cm5-panel').hidden = engine !== 'cm5';
+    document.querySelector('.themes').hidden = engine !== 'cm5';
+    document.querySelector('#cm5-panel .editor').classList.toggle('dark', theme === 'solidity-dark');
+    cm5.setOption('theme', theme);
     if (engine === 'cm5') cm5.refresh();
 
     engineButtons.forEach(function (button) {
@@ -673,16 +689,24 @@ contract RateLimitedCounter layout at erc7201("example.counter") {
     versionButtons.forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.version === version));
     });
+    themeButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
+    });
   }
 
   engineButtons.forEach(function (button) {
     button.addEventListener('click', function () {
-      location.hash = button.dataset.engine + '/' + selection().version;
+      location.hash = hashFor(button.dataset.engine, selection().theme, selection().version);
     });
   });
   versionButtons.forEach(function (button) {
     button.addEventListener('click', function () {
-      location.hash = selection().engine + '/' + button.dataset.version;
+      location.hash = hashFor(selection().engine, selection().theme, button.dataset.version);
+    });
+  });
+  themeButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      location.hash = hashFor(selection().engine, button.dataset.theme, selection().version);
     });
   });
   window.addEventListener('hashchange', show);

@@ -9,7 +9,8 @@
     "lezer/*.mjs",
     "src/parser.js",
     "solidity.js",
-    "solidity.css"
+    "solidity.css",
+    "solidity-dark.css"
   ],
   "main": "index.js",
   "exports": {
@@ -23,6 +24,7 @@
     "./solidity": "./solidity.js",
     "./solidity.js": "./solidity.js",
     "./solidity.css": "./solidity.css",
+    "./solidity-dark.css": "./solidity-dark.css",
     "./package.json": "./package.json"
   },
   "typesVersions": {
