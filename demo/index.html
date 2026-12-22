@@ -70,6 +70,8 @@ new EditorView({
       <pre class="usage"><code>npm install codemirror@5 codemirror-solidity
 
 const CodeMirror = require('codemirror')
+require('codemirror/lib/codemirror.css')
+require('codemirror-solidity/solidity.css')
 require('codemirror-solidity')
 
 CodeMirror.fromTextArea(document.getElementById('code'), {
@@ -637,11 +639,8 @@ contract RateLimitedCounter layout at erc7201("example.counter") {
 
   var cm5 = CodeMirror.fromTextArea(document.getElementById("code"), {
     theme: "solidity",
-    matchBrackets: true,
     indentUnit: 4,
     lineNumbers: true,
-    tabSize: 8,
-    indentWithTabs: true,
     mode: "text/x-solidity",
     viewportMargin: Infinity,
     lineWrapping: true
