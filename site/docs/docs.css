@@ -1,0 +1,26 @@
+.doc { padding-top: 40px; padding-bottom: 72px; }
+.doc h1 { margin: 0 0 20px; max-width: none; font-size: clamp(28px, 4vw, 40px); }
+.doc h2 { margin: 48px 0 12px; font-size: 22px; letter-spacing: -0.01em; }
+.doc h3 { margin: 32px 0 8px; font-size: 17px; }
+.doc p { margin: 0 0 16px; }
+.doc a { color: var(--accent); }
+.doc a:hover { text-decoration: underline; }
+
+.doc code { font-size: 0.875em; }
+.doc :not(pre) > code { padding: 2px 5px; background: var(--soft); border-radius: 5px; overflow-wrap: anywhere; }
+.doc pre {
+  margin: 0 0 20px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.doc pre code { font-size: inherit; }
+
+.doc table { display: block; margin: 0 0 24px; overflow-x: auto; border-collapse: collapse; font-size: 15px; }
+.doc th, .doc td { padding: 10px 20px 10px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.doc th { font-weight: 600; }
+.doc td code { white-space: nowrap; }

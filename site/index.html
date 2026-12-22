@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./style.css">
   <script src="./editor.js" defer></script>
   <script src="./main.js" defer></script>
+  <script src="./nav-menu.js" defer></script>
 </head>
 <body>
   <header class="container nav">
@@ -22,6 +23,7 @@
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="./playground/">Playground</a>
+      {{docsMenu}}
       <a href="https://github.com/alincode/codemirror-solidity">GitHub</a>
     </nav>
   </header>
@@ -87,7 +89,7 @@ CodeMirror.fromTextArea(textarea, {
   <footer class="container">
     <div class="footer">
       <span>MIT · <a href="https://github.com/alincode">alincode</a></span>
-      <a href="https://github.com/alincode/codemirror-solidity#readme">Docs</a>
+      <a href="./docs/usage/">Docs</a>
     </div>
   </footer>
 
