@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
 import MarkdownIt from 'markdown-it'
-import { highlightCss, highlightJavaScript } from './highlight-html.mjs'
+import { highlightCss, highlightToHtml } from './highlight-html.mjs'
 import { renderKeywordPage } from './keyword-page.mjs'
 
 const repository = 'https://github.com/alincode/codemirror-solidity/blob/master/'
@@ -17,7 +17,7 @@ const pages = [...docs, keywords]
 
 const markdown = new MarkdownIt({
   html: true,
-  highlight: (code, language) => (language === 'js' ? highlightJavaScript(code) : ''),
+  highlight: highlightToHtml,
 })
 
 markdown.core.ruler.push('website_links', ({ tokens, env }) => {

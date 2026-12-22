@@ -55,6 +55,16 @@ test('every page links to the home page from the main navigation', () => {
   }
 })
 
+test('every js, css and html code block in the docs is colored', () => {
+  const pages = builtPages().filter((page) => page.startsWith('docs'))
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(site, page), 'utf8')
+    for (const [, language, code] of html.matchAll(/<code class="language-(js|css|html)">([\s\S]*?)<\/code>/g)) {
+      assert.match(code, /<span class="/, `a ${language} block in ${page} has no colors`)
+    }
+  }
+})
+
 test('links to other websites open in a new tab, links inside the website do not', () => {
   for (const page of builtPages()) {
     const html = fs.readFileSync(path.join(site, page), 'utf8').replace(/<!--[\s\S]*?-->/g, '')
