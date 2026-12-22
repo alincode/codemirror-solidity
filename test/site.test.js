@@ -25,7 +25,7 @@ function relativeLinks(html) {
 }
 
 function linkedFile(page, link) {
-  const target = path.join(site, path.dirname(page), link)
+  const target = path.join(site, path.dirname(page), link.split('?')[0])
   return link.endsWith('/') ? path.join(target, 'index.html') : target
 }
 
@@ -37,5 +37,12 @@ test('the built website links only to files that exist', () => {
       const file = linkedFile(page, link)
       assert.ok(file.startsWith(site) && fs.existsSync(file), `${page} links to ${link}, which does not exist`)
     }
+  }
+})
+
+test('stylesheets and scripts carry a version, so a new page never gets a cached old file', () => {
+  for (const page of builtPages()) {
+    const assets = relativeLinks(fs.readFileSync(path.join(site, page), 'utf8')).filter((link) => /\.(css|js)\b/.test(link))
+    for (const asset of assets) assert.match(asset, /\?v=[0-9a-f]{8}$/, `${page} links to ${asset}`)
   }
 })
