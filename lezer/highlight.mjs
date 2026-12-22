@@ -13,6 +13,7 @@ export const solidityHighlighting = styleTags({
   Builtin: t.standard(t.variableName),
   ElementaryType: t.typeName,
   'UserType PragmaName': t.typeName,
+  'ImportedName/VariableName': t.typeName,
   'TypeDefinition': t.definition(t.typeName),
   'FunctionDefinition': t.definition(t.function(t.variableName)),
   'VariableDefinition': t.definition(t.variableName),

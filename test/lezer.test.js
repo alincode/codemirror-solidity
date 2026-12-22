@@ -73,3 +73,15 @@ test('highlighting gives definitions and usages different tags', async () => {
   assert.match(classes.get('Vault'), /tok-typeName/)
   assert.match(classes.get('contract'), /tok-keyword/)
 })
+
+test('imported names are highlighted like the types they usually are', async () => {
+  const { highlightTree, classHighlighter } = await import('@lezer/highlight')
+  const { solidityLanguage } = await import('../lezer/index.mjs')
+  const source = 'import {IERC20, Ownable as Owned} from "./a.sol";'
+  const tree = solidityLanguage.parser.parse(source)
+  const classes = new Map()
+  highlightTree(tree, classHighlighter, (from, to, cls) => classes.set(source.slice(from, to), cls))
+  assert.match(classes.get('IERC20'), /tok-typeName/)
+  assert.match(classes.get('Ownable'), /tok-typeName/)
+  assert.doesNotMatch(classes.get('Owned') ?? '', /tok-typeName/)
+})
