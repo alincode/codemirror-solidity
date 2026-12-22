@@ -23,12 +23,10 @@ require('codemirror/lib/codemirror.css')
 require('codemirror-solidity/solidity.css')
 require('codemirror-solidity')
 
-CodeMirror.fromTextArea(document.getElementById('code'), {
-  theme: 'solidity',
-  lineNumbers: true,
-  mode: 'text/x-solidity',
-})
+CodeMirror.fromTextArea(document.getElementById('code'), { mode: 'text/x-solidity', theme: 'solidity' })
 ```
+
+For the dark theme, use `solidity-dark.css` and `theme: 'solidity-dark'`.
 
 Without a bundler, or with CodeMirror 6, see [Usage](docs/usage.md).
 
@@ -39,6 +37,7 @@ The mode highlights the keywords of Solidity 0.9.0 and keeps highlighting words 
 ## Documentation
 
 - [Usage](docs/usage.md): script tag, bundler and CodeMirror 6
+- [Themes](docs/themes.md): the light and dark themes, and how to make your own
 - [Styling by kind](docs/styling.md): the `cm-*` classes a theme can color
 - [Upgrading from 0.3](docs/upgrading.md): what changes for custom themes and `solidity.css`
 - [Development](docs/development.md): tests, rebuilding `solidity.js`, updating keywords for a new Solidity release
