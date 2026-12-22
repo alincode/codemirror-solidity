@@ -5,11 +5,32 @@
 [![Test](https://github.com/alincode/codemirror-solidity/actions/workflows/test.yml/badge.svg)](https://github.com/alincode/codemirror-solidity/actions/workflows/test.yml)
 [![license](https://img.shields.io/npm/l/codemirror-solidity.svg)](LICENSE)
 
-Solidity syntax highlighting for [CodeMirror 5](https://codemirror.net/5/) and [CodeMirror 6](https://codemirror.net/).
+Solidity syntax highlighting for [CodeMirror 6](https://codemirror.net/) and [CodeMirror 5](https://codemirror.net/5/).
 
-**[Website and live demo](https://alincode.github.io/codemirror-solidity/)** · [carbon demo](https://carbon.now.sh/kN5PIVd3SAzGLtrfiyyb)
+**[alincode.github.io/codemirror-solidity](https://alincode.github.io/codemirror-solidity/)**: try it in the [playground](https://alincode.github.io/codemirror-solidity/playground/), pick a theme, and read the [documentation](https://alincode.github.io/codemirror-solidity/docs/usage/).
+
+[![codemirror-solidity highlighting a Solidity contract](https://raw.githubusercontent.com/alincode/codemirror-solidity/master/docs/images/preview.png)](https://alincode.github.io/codemirror-solidity/)
 
 ## Quick start
+
+```sh
+npm install codemirror@6 codemirror-solidity
+```
+
+```js
+import { EditorView, basicSetup } from 'codemirror'
+import { solidity } from 'codemirror-solidity/cm6'
+
+new EditorView({
+  doc: 'contract A {}',
+  extensions: [basicSetup, solidity()],
+  parent: document.body,
+})
+```
+
+The default light colors work out of the box. For the dark theme (`solidityDark`) or any other CodeMirror 6 theme, see [Themes](https://alincode.github.io/codemirror-solidity/docs/themes/).
+
+### CodeMirror 5
 
 `codemirror` (version 5) is a peer dependency:
 
@@ -26,22 +47,20 @@ require('codemirror-solidity')
 CodeMirror.fromTextArea(document.getElementById('code'), { mode: 'text/x-solidity', theme: 'solidity' })
 ```
 
-For the dark theme, use `solidity-dark.css` and `theme: 'solidity-dark'`.
-
-Without a bundler, or with CodeMirror 6, see [Usage](docs/usage.md).
+For the dark theme, use `solidity-dark.css` and `theme: 'solidity-dark'`. Without a bundler, see [Usage](https://alincode.github.io/codemirror-solidity/docs/usage/).
 
 ## Supported Solidity versions
 
-The mode highlights the keywords of Solidity 0.9.0 and keeps highlighting words that newer versions removed (such as `szabo`, `now` and `throw`), so code written for old compilers looks as it did. [`keywords/HISTORY.md`](keywords/HISTORY.md) lists when each word was added or removed.
+The mode highlights the keywords of Solidity 0.9.0 and keeps highlighting words that newer versions removed (such as `szabo`, `now` and `throw`), so code written for old compilers looks as it did. The [keywords page](https://alincode.github.io/codemirror-solidity/keywords/) lists when each word was added or removed.
 
 ## Documentation
 
-- [Usage](docs/usage.md): script tag, bundler and CodeMirror 6
-- [Themes](docs/themes.md): the light and dark themes, and how to make your own
-- [Styling by kind](docs/styling.md): the `cm-*` classes a theme can color
-- [Upgrading from 0.3](docs/upgrading.md): what changes for custom themes and `solidity.css`
+- [Usage](https://alincode.github.io/codemirror-solidity/docs/usage/): CodeMirror 6, bundler and script tag
+- [Themes](https://alincode.github.io/codemirror-solidity/docs/themes/): the light and dark themes, and how to make your own
+- [Styling by kind](https://alincode.github.io/codemirror-solidity/docs/styling/): the `cm-*` classes a theme can color
+- [Upgrading from 0.3](https://alincode.github.io/codemirror-solidity/docs/upgrading/): what changes for custom themes and `solidity.css`
 - [Development](docs/development.md): tests, rebuilding `solidity.js`, updating keywords for a new Solidity release
-- [Keyword history](keywords/HISTORY.md)
+- [Keyword history](https://alincode.github.io/codemirror-solidity/keywords/)
 
 ## License
 
