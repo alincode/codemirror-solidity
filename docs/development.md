@@ -20,11 +20,17 @@ Other tests check single cases: keywords that are keywords only in one place, `p
 
 ## Rebuilding solidity.js
 
-`solidity.js` is built from `index.js` and `src/parser.js`. You do not need to rebuild it when you change them: `npm pack`/`npm publish` build it first (`prepack`), and the Pages workflow builds it for the demo site. The copy in the repository is refreshed in the release PR. To see your changes in `demo/index.html` locally, rebuild it:
+`solidity.js` is built from `index.js` and `src/parser.js`. You do not need to rebuild it when you change them: `npm pack`/`npm publish` build it first (`prepack`), and the website build makes its own copy. The copy in the repository is refreshed in the release PR.
+
+## The website
+
+The source of the [website](https://alincode.github.io/codemirror-solidity/) is in `site/`: the home page, and the Playground in `site/playground/`. To see your changes locally, build it and open `_site/index.html` or `_site/playground/index.html`:
 
 ```sh
-npm run build
+npm run build:site
 ```
+
+The Pages workflow runs the same command and deploys `_site`.
 
 ## After a new Solidity release
 

@@ -1,5 +1,4 @@
 node_modules
 .DS_Store
 package-lock.json
-demo/cm6.js
-site/editor.js
+_site

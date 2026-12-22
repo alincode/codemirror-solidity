@@ -3,8 +3,8 @@ import { EditorView, lineNumbers, highlightActiveLine } from '@codemirror/view'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
 import { keymap } from '@codemirror/view'
 import { bracketMatching, syntaxHighlighting, defaultHighlightStyle } from '@codemirror/language'
-import { solidity, solidityDark } from '../cm6.mjs'
-import { highlightJavaScript } from '../site/highlight-javascript.js'
+import { solidity, solidityDark } from '../../cm6.mjs'
+import { highlightJavaScript } from '../highlight-javascript.js'
 
 const themeSlot = new Compartment()
 const themes = { solidity: syntaxHighlighting(defaultHighlightStyle), 'solidity-dark': solidityDark }
