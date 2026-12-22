@@ -24,3 +24,14 @@
 .doc th, .doc td { padding: 10px 20px 10px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 .doc th { font-weight: 600; }
 .doc td code { white-space: nowrap; }
+
+.doc .release { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); }
+.doc .release h3 { margin: 0; font-size: 15px; }
+.doc .release p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; }
+.doc .release b { width: 68px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.doc .release a code { display: inline-block; white-space: nowrap; text-decoration: underline; text-decoration-color: transparent; }
+.doc .release a:hover { text-decoration: none; }
+.doc .release a:hover code { text-decoration-color: currentColor; }
+.doc .release a.added code { background: #e8f5ec; color: #165c2c; }
+.doc .release a.removed code { background: #fdecec; color: #9b1c1c; text-decoration: line-through; }
+.doc .release a.removed:hover code { text-decoration: line-through underline; }
