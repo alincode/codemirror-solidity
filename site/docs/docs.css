@@ -1,10 +1,4 @@
-.doc-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 24px 0 40px -14px; }
-.doc-tabs a { padding: 6px 14px; border-radius: 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
-.doc-tabs a:hover { color: var(--text); }
-.doc-tabs a[aria-current="page"] { background: var(--soft); color: var(--text); }
-
 .doc { padding-top: 40px; padding-bottom: 72px; }
-.doc-tabs + .doc { padding-top: 0; }
 .doc h1 { margin: 0 0 20px; max-width: none; font-size: clamp(28px, 4vw, 40px); }
 .doc h2 { margin: 48px 0 12px; font-size: 22px; letter-spacing: -0.01em; }
 .doc h3 { margin: 32px 0 8px; font-size: 17px; }
