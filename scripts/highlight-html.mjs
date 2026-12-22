@@ -1,12 +1,10 @@
-import { defaultHighlightStyle } from '@codemirror/language'
-import { javascriptLanguage } from '@codemirror/lang-javascript'
-import { highlightCode } from '@lezer/highlight'
+import { highlightRules, highlightSource } from '../site/code-languages.mjs'
 
 const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-export const highlightCss = defaultHighlightStyle.module.getRules()
+export const highlightCss = highlightRules
 
-export function highlightJavaScript(code) {
+export function highlightToHtml(code, language) {
   let html = ''
   const putText = (text, classes) => {
     html += classes ? `<span class="${classes}">${escapeHtml(text)}</span>` : escapeHtml(text)
@@ -14,6 +12,5 @@ export function highlightJavaScript(code) {
   const putBreak = () => {
     html += '\n'
   }
-  highlightCode(code, javascriptLanguage.parser.parse(code), defaultHighlightStyle, putText, putBreak)
-  return html
+  return highlightSource(code, language, putText, putBreak) ? html : ''
 }
