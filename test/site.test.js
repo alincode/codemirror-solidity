@@ -46,3 +46,11 @@ test('stylesheets and scripts carry a version, so a new page never gets a cached
     for (const asset of assets) assert.match(asset, /\?v=[0-9a-f]{8}$/, `${page} links to ${asset}`)
   }
 })
+
+test('every page links to the home page from the main navigation', () => {
+  for (const page of builtPages()) {
+    const navigation = fs.readFileSync(path.join(site, page), 'utf8').match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0]
+    const links = relativeLinks(navigation).map((link) => path.resolve(path.join(site, path.dirname(page)), link))
+    assert.ok(links.includes(path.resolve(site)), `${page} has no Home link in the navigation`)
+  }
+})
