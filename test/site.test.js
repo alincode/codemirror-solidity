@@ -56,3 +56,14 @@ test('every js, css and html code block in the docs is colored', () => {
     }
   }
 })
+
+test('links to other websites open in a new tab, links inside the website do not', () => {
+  for (const page of builtPages()) {
+    const html = fs.readFileSync(path.join(site, page), 'utf8').replace(/<!--[\s\S]*?-->/g, '')
+    for (const [anchor, href] of html.matchAll(/<a\s[^>]*?href="([^"]*)"[^>]*>/g).map((match) => [match[0], match[1]])) {
+      const external = /^https?:/.test(href) && !href.startsWith('https://alincode.github.io/codemirror-solidity/')
+      assert.strictEqual(/target="_blank"/.test(anchor), external, `${page}: ${anchor}`)
+      if (external) assert.match(anchor, /rel="noopener"/, `${page}: ${anchor}`)
+    }
+  }
+})
