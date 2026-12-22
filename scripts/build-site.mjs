@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'rolldown'
 import { addDocsMenu, writeDocsPages } from './docs-pages.mjs'
+import { openExternalLinksInNewTab } from './external-links.mjs'
 import { versionAssets } from './version-assets.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -29,4 +30,5 @@ for (const [entry, bundle] of Object.entries(bundles)) {
     logLevel: 'warn',
   })
 }
+openExternalLinksInNewTab(output)
 versionAssets(output)
