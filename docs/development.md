@@ -40,3 +40,9 @@ The Pages workflow runs the same command and deploys `_site`.
 node scripts/solidity-keywords.js v0.9.1
 npm test
 ```
+
+The Keywords page of the website links each change in `keywords/HISTORY.md` to its source in the Solidity repository. After `HISTORY.md` changes, regenerate those links from a clone of the Solidity repository and check the new ones by hand:
+
+```sh
+node scripts/keyword-sources.mjs /tmp/solidity
+```

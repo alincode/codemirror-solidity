@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
 import MarkdownIt from 'markdown-it'
 import { highlightCss, highlightJavaScript } from './highlight-html.mjs'
+import { renderKeywordPage } from './keyword-page.mjs'
 
 const repository = 'https://github.com/alincode/codemirror-solidity/blob/master/'
 
@@ -65,7 +66,17 @@ function fillTemplate(template, values) {
   return template.replace(/\{\{(\w+)\}\}/g, (_, name) => values[name])
 }
 
+function contentOf(page, read) {
+  if (page === keywords) return renderKeywordPage(read(page.source), JSON.parse(read('keywords/sources.json')))
+  return markdown.render(read(page.source), { page })
+}
+
+function footerLinkOf(page) {
+  return page === keywords ? '' : `<a href="${repository}${page.source}">View this page on GitHub</a>`
+}
+
 export function writeDocsPages(root, output) {
+  const read = (file) => readFileSync(join(root, file), 'utf8')
   const template = readFileSync(join(root, 'site/docs/template.html'), 'utf8')
   for (const page of pages) {
     const html = fillTemplate(template, {
@@ -73,8 +84,8 @@ export function writeDocsPages(root, output) {
       root: rootFrom(page),
       keywordsCurrent: currentIf(page === keywords),
       docsMenu: docsMenu(page),
-      content: markdown.render(readFileSync(join(root, page.source), 'utf8'), { page }),
-      source: repository + page.source,
+      content: contentOf(page, read),
+      footerLink: footerLinkOf(page),
     })
     const file = join(output, page.path, 'index.html')
     mkdirSync(dirname(file), { recursive: true })
