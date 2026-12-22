@@ -10,7 +10,7 @@ updates:
     versioning-strategy: increase
     ignore:
       # This package is a CodeMirror 5 mode. codemirror 6 is a different API,
-      # and the peerDependency range ("5.x") is part of the public contract,
+      # and the peerDependency range ("5.x || 6.x") is part of the public contract,
       # so CodeMirror is updated by hand only.
       - dependency-name: codemirror
     groups:

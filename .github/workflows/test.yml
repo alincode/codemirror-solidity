@@ -18,3 +18,4 @@ jobs:
           node-version: lts/*
       - run: npm install
       - run: npm test
+      - run: scripts/check-install.sh
