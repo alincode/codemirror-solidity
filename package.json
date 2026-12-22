@@ -36,8 +36,7 @@
   },
   "scripts": {
     "build": "rolldown scripts/browser.js --format iife --file solidity.js",
-    "build:demo": "rolldown demo/cm6-entry.js --format iife --file demo/cm6.js",
-    "build:site": "rolldown site/editor-entry.js --format iife --minify --file site/editor.js",
+    "build:site": "node scripts/build-site.mjs",
     "prepack": "npm run build",
     "test": "node --test test/*.test.js",
     "test:update": "UPDATE_SNAPSHOTS=1 node --test test/*.test.js",

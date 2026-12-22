@@ -1,0 +1,41 @@
+const { test, before, after } = require('node:test')
+const assert = require('node:assert')
+const { execFileSync } = require('node:child_process')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+
+const root = path.join(__dirname, '..')
+let site
+
+before(() => {
+  site = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'))
+  execFileSync('node', ['scripts/build-site.mjs', site], { cwd: root })
+})
+
+after(() => fs.rmSync(site, { recursive: true, force: true }))
+
+function builtPages() {
+  return fs.readdirSync(site, { recursive: true }).filter((file) => file.endsWith('.html'))
+}
+
+function relativeLinks(html) {
+  const withoutComments = html.replace(/<!--[\s\S]*?-->/g, '')
+  return [...withoutComments.matchAll(/(?:href|src)="(\.[^"#]*)/g)].map((match) => match[1])
+}
+
+function linkedFile(page, link) {
+  const target = path.join(site, path.dirname(page), link)
+  return link.endsWith('/') ? path.join(target, 'index.html') : target
+}
+
+test('the built website links only to files that exist', () => {
+  for (const page of builtPages()) {
+    const links = relativeLinks(fs.readFileSync(path.join(site, page), 'utf8'))
+    assert.ok(links.length > 0, `${page} has no relative links`)
+    for (const link of links) {
+      const file = linkedFile(page, link)
+      assert.ok(file.startsWith(site) && fs.existsSync(file), `${page} links to ${link}, which does not exist`)
+    }
+  }
+})
