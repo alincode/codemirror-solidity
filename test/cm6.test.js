@@ -32,3 +32,15 @@ test('CodeMirror 6 indents the line after an opening brace', async () => {
   assert.equal(indentOf(4), 4)
   assert.equal(indentOf(5), 2)
 })
+
+test('CodeMirror 6 dark theme colors keywords, types, numbers, comments and strings', async () => {
+  const { highlightTree } = await import('@lezer/highlight')
+  const { syntaxTree, highlightingFor } = await import('@codemirror/language')
+  const { EditorState } = await import('@codemirror/state')
+  const { solidity, solidityDark } = await import('../cm6.mjs')
+  const doc = 'contract A { uint x = 1; /* c */ string s = "a"; }'
+  const state = EditorState.create({ doc, extensions: [solidity(), solidityDark] })
+  const colored = new Set()
+  highlightTree(syntaxTree(state), { style: (tags) => highlightingFor(state, tags) }, (from, to) => colored.add(doc.slice(from, to)))
+  for (const word of ['contract', 'uint', '1', '/* c */', '"a"']) assert.ok(colored.has(word), word)
+})

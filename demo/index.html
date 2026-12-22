@@ -650,20 +650,20 @@ contract RateLimitedCounter layout at erc7201("example.counter") {
   var engineButtons = document.querySelectorAll('.tabs button');
   var themeButtons = document.querySelectorAll('.themes button');
 
-  // The hash is "#cm6/0.8", "#cm5/0.8", "#cm5/dark/0.8", or just "#0.8" (CodeMirror 6).
+  // The hash is "#cm6/0.8", "#cm6/dark/0.8", "#cm5/0.8", "#cm5/dark/0.8", or just "#0.8" (CodeMirror 6).
   function selection() {
     var parts = location.hash.slice(1).split('/');
     var version = parts[parts.length - 1];
     var engine = parts[0] === 'cm5' ? 'cm5' : 'cm6';
     return {
       engine: engine,
-      theme: engine === 'cm5' && parts.indexOf('dark') !== -1 ? 'solidity-dark' : 'solidity',
+      theme: parts.indexOf('dark') !== -1 ? 'solidity-dark' : 'solidity',
       version: examples[version] ? version : '0.9'
     };
   }
 
   function hashFor(engine, theme, version) {
-    return engine === 'cm5' && theme === 'solidity-dark' ? 'cm5/dark/' + version : engine + '/' + version;
+    return theme === 'solidity-dark' ? engine + '/dark/' + version : engine + '/' + version;
   }
 
   function show() {
@@ -677,8 +677,10 @@ contract RateLimitedCounter layout at erc7201("example.counter") {
 
     document.getElementById('cm6-panel').hidden = engine !== 'cm6';
     document.getElementById('cm5-panel').hidden = engine !== 'cm5';
-    document.querySelector('.themes').hidden = engine !== 'cm5';
-    document.querySelector('#cm5-panel .editor').classList.toggle('dark', theme === 'solidity-dark');
+    document.querySelectorAll('.editor').forEach(function (editor) {
+      editor.classList.toggle('dark', theme === 'solidity-dark');
+    });
+    setSolidityTheme(cm6, theme);
     cm5.setOption('theme', theme);
     if (engine === 'cm5') cm5.refresh();
 
