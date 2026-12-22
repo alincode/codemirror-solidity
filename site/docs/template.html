@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="{{root}}style.css">
   <link rel="stylesheet" href="{{root}}docs/docs.css">
   <link rel="stylesheet" href="{{root}}docs/highlight.css">
+  <script src="{{root}}nav-menu.js" defer></script>
 </head>
 <body>
   <header class="container nav">
@@ -18,15 +19,12 @@
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="{{root}}playground/">Playground</a>
-      <a href="{{root}}docs/usage/" aria-current="page">Docs</a>
+      {{docsMenu}}
       <a href="https://github.com/alincode/codemirror-solidity">GitHub</a>
     </nav>
   </header>
 
   <main class="container">
-    <nav class="doc-tabs" aria-label="Docs">
-      {{tabs}}
-    </nav>
     <article class="doc">
 {{content}}
     </article>

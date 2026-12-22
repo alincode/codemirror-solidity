@@ -36,13 +36,24 @@ function rootFrom(page) {
   return '../'.repeat(page.path.split('/').length - 1)
 }
 
-function tabsFor(page) {
-  return docs
-    .map(({ path, label }) => {
-      const current = path === page.path ? ' aria-current="page"' : ''
-      return `<a href="${rootFrom(page)}${path}"${current}>${label}</a>`
-    })
-    .join('\n      ')
+function docsMenu(page) {
+  const links = docs.map(({ path, label }) => {
+    const current = path === page.path ? ' aria-current="page"' : ''
+    return `          <a href="${rootFrom(page)}${path}"${current}>${label}</a>`
+  })
+  return [
+    '<details class="nav-menu">',
+    '        <summary>Docs</summary>',
+    '        <div class="nav-menu-items">',
+    ...links,
+    '        </div>',
+    '      </details>',
+  ].join('\n')
+}
+
+export function addDocsMenu(output, path) {
+  const file = join(output, path, 'index.html')
+  writeFileSync(file, readFileSync(file, 'utf8').replace('{{docsMenu}}', docsMenu({ path })))
 }
 
 function fillTemplate(template, values) {
@@ -55,7 +66,7 @@ export function writeDocsPages(root, output) {
     const html = fillTemplate(template, {
       title: page.label,
       root: rootFrom(page),
-      tabs: tabsFor(page),
+      docsMenu: docsMenu(page),
       content: markdown.render(readFileSync(join(root, page.source), 'utf8'), { page }),
       source: repository + page.source,
     })
