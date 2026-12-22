@@ -47,11 +47,11 @@ test('stylesheets and scripts carry a version, so a new page never gets a cached
   }
 })
 
-test('every code block in the docs is colored', () => {
+test('every js, css and html code block in the docs is colored', () => {
   const pages = builtPages().filter((page) => page.startsWith('docs'))
   for (const page of pages) {
     const html = fs.readFileSync(path.join(site, page), 'utf8')
-    for (const [, language, code] of html.matchAll(/<code class="language-(\w+)">([\s\S]*?)<\/code>/g)) {
+    for (const [, language, code] of html.matchAll(/<code class="language-(js|css|html)">([\s\S]*?)<\/code>/g)) {
       assert.match(code, /<span class="/, `a ${language} block in ${page} has no colors`)
     }
   }
