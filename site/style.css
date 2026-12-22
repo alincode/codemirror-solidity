@@ -45,6 +45,9 @@ code { font-family: var(--font-mono); }
 
 .nav-links { display: flex; gap: 28px; color: var(--muted); font-size: 15px; }
 .nav-links a[aria-current="page"] { color: var(--text); }
+.github-link { display: flex; align-items: center; }
+.github-link svg { width: 20px; height: 20px; fill: currentColor; }
+.github-link:hover { color: var(--text); }
 
 .nav-menu { position: relative; }
 .nav-menu summary { list-style: none; cursor: pointer; white-space: nowrap; }

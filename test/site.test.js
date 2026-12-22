@@ -47,6 +47,14 @@ test('stylesheets and scripts carry a version, so a new page never gets a cached
   }
 })
 
+test('every page links to the home page from the main navigation', () => {
+  for (const page of builtPages()) {
+    const navigation = fs.readFileSync(path.join(site, page), 'utf8').match(/<nav class="nav-links"[\s\S]*?<\/nav>/)[0]
+    const links = relativeLinks(navigation).map((link) => path.resolve(path.join(site, path.dirname(page)), link))
+    assert.ok(links.includes(path.resolve(site)), `${page} has no Home link in the navigation`)
+  }
+})
+
 test('every js, css and html code block in the docs is colored', () => {
   const pages = builtPages().filter((page) => page.startsWith('docs'))
   for (const page of pages) {
