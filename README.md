@@ -30,9 +30,9 @@ new EditorView({
 
 The default light colors work out of the box. For the dark theme (`solidityDark`) or any other CodeMirror 6 theme, see [Themes](https://alincode.github.io/codemirror-solidity/docs/themes/).
 
-### CodeMirror 5
+### CodeMirror 5 (legacy)
 
-`codemirror` (version 5) is a peer dependency:
+CodeMirror 5 is being phased out, so new projects should use CodeMirror 6 above. The CodeMirror 5 mode stays for existing projects. `codemirror` (version 5) is a peer dependency:
 
 ```sh
 npm install codemirror@5 codemirror-solidity
@@ -55,10 +55,10 @@ The mode highlights the keywords of Solidity 0.9.0 and keeps highlighting words 
 
 ## Documentation
 
-- [Usage](https://alincode.github.io/codemirror-solidity/docs/usage/): CodeMirror 6, bundler and script tag
-- [Themes](https://alincode.github.io/codemirror-solidity/docs/themes/): the light and dark themes, and how to make your own
-- [Styling by kind](https://alincode.github.io/codemirror-solidity/docs/styling/): the `cm-*` classes a theme can color
-- [Upgrading from 0.3](https://alincode.github.io/codemirror-solidity/docs/upgrading/): what changes for custom themes and `solidity.css`
+- [Usage](https://alincode.github.io/codemirror-solidity/docs/usage/): CodeMirror 6 first, then CodeMirror 5 with a bundler or a script tag
+- [Themes](https://alincode.github.io/codemirror-solidity/docs/themes/): the light and dark themes for CodeMirror 6 (and 5), and how to make your own
+- [Styling by kind](https://alincode.github.io/codemirror-solidity/docs/styling/): the CodeMirror 6 tags and the CodeMirror 5 `cm-*` classes a theme can color
+- [Upgrading from 0.3](https://alincode.github.io/codemirror-solidity/docs/upgrading/): what changes for CodeMirror 5 custom themes and `solidity.css`
 - [Development](docs/development.md): tests, rebuilding `solidity.js`, updating keywords for a new Solidity release
 - [Keyword history](https://alincode.github.io/codemirror-solidity/keywords/)
 

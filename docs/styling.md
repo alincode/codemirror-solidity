@@ -1,5 +1,7 @@
 # Styling by kind
 
+CodeMirror 6 themes color the `@lezer/highlight` tags that `solidity()` produces, listed in [`lezer/highlight.mjs`](../lezer/highlight.mjs); see [Themes](themes.md). The `cm-*` classes below are what the CodeMirror 5 mode (being phased out) emits.
+
 Every keyword has the `cm-keyword` class, so a theme that colors keywords keeps working. Most keywords also get a second class that says what kind of keyword they are, so a theme can color each kind differently:
 
 | Class                | Keywords (examples)                                                                                                                        |
