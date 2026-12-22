@@ -1,5 +1,7 @@
 # Upgrading from 0.3 to 0.4
 
+This page is about the CodeMirror 5 mode, which is being phased out. CodeMirror 6 support is new in 0.4, so there is nothing to change for it.
+
 Your code keeps working: every import path of 0.3.0 still resolves, and no `cm-*` class that the CodeMirror 5 mode emitted was removed. Tokens only gain classes, so a theme that colors `cm-keyword` or `cm-variable` still colors them. What changes is how some tokens look.
 
 ## If you use `solidity.css`
