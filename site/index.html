@@ -31,7 +31,7 @@
       <h1>Syntax highlighting that keeps up with the latest Solidity</h1>
       <p class="lead">For CodeMirror 6 and CodeMirror 5.</p>
       <div class="install">
-        <code id="install-command">npm install codemirror-solidity</code>
+        <code id="install-command">npm install codemirror@6 codemirror-solidity</code>
         <button class="copy" type="button" data-copy-target="install-command">Copy</button>
       </div>
       <div id="hero-editor" class="editor" aria-label="Live Solidity editor"></div>
@@ -69,11 +69,16 @@ new EditorView({
       </div>
       <div class="code-panel" id="usage-cm5" role="tabpanel" aria-labelledby="tab-cm5" hidden>
         <button class="copy" type="button" data-copy-target="code-cm5">Copy</button>
-<pre><code id="code-cm5">const CodeMirror = require('codemirror')
+<pre><code id="code-cm5">// npm install codemirror@5 codemirror-solidity
+const CodeMirror = require('codemirror')
+require('codemirror/lib/codemirror.css')
+require('codemirror-solidity/solidity.css')
 require('codemirror-solidity')
 
+const textarea = document.querySelector('textarea')
 CodeMirror.fromTextArea(textarea, {
   mode: 'text/x-solidity',
+  theme: 'solidity',
 })</code></pre>
       </div>
     </section>
