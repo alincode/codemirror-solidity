@@ -63,7 +63,7 @@ export function addDocsMenu(output, path) {
 }
 
 function fillTemplate(template, values) {
-  return template.replace(/\{\{(\w+)\}\}/g, (_, name) => values[name])
+  return template.replace(/\{\{(\w+)\}\}/g, (placeholder, name) => values[name] ?? placeholder)
 }
 
 function contentOf(page, read) {
