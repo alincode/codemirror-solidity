@@ -21,7 +21,7 @@ function builtPages() {
 
 function relativeLinks(html) {
   const withoutComments = html.replace(/<!--[\s\S]*?-->/g, '')
-  return [...withoutComments.matchAll(/(?:href|src)="(\.[^"#]*)/g)].map((match) => match[1])
+  return [...withoutComments.matchAll(/(?:href|src)="(?!https?:|data:|#)([^"#]*)/g)].map((match) => match[1])
 }
 
 function linkedFile(page, link) {

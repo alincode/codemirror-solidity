@@ -1,0 +1,67 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, posix } from 'node:path'
+import MarkdownIt from 'markdown-it'
+import { highlightCss, highlightJavaScript } from './highlight-html.mjs'
+
+const repository = 'https://github.com/alincode/codemirror-solidity/blob/master/'
+
+const docs = [
+  { source: 'docs/usage.md', path: 'docs/usage/', label: 'Usage' },
+  { source: 'docs/themes.md', path: 'docs/themes/', label: 'Themes' },
+  { source: 'docs/styling.md', path: 'docs/styling/', label: 'Styling' },
+  { source: 'docs/upgrading.md', path: 'docs/upgrading/', label: 'Upgrading' },
+]
+
+const markdown = new MarkdownIt({
+  html: true,
+  highlight: (code, language) => (language === 'js' ? highlightJavaScript(code) : ''),
+})
+
+markdown.core.ruler.push('website_links', ({ tokens, env }) => {
+  for (const token of tokens.flatMap((block) => block.children ?? [])) {
+    if (token.type === 'link_open') token.attrSet('href', websiteLink(token.attrGet('href'), env.page))
+  }
+})
+
+function websiteLink(href, page) {
+  if (/^([a-z]+:|#)/i.test(href)) return href
+  const [file, hash] = href.split('#')
+  const target = posix.join(posix.dirname(page.source), file)
+  const targetPage = docs.find(({ source }) => source === target)
+  const url = targetPage ? rootFrom(page) + targetPage.path : repository + target
+  return hash ? `${url}#${hash}` : url
+}
+
+function rootFrom(page) {
+  return '../'.repeat(page.path.split('/').length - 1)
+}
+
+function tabsFor(page) {
+  return docs
+    .map(({ path, label }) => {
+      const current = path === page.path ? ' aria-current="page"' : ''
+      return `<a href="${rootFrom(page)}${path}"${current}>${label}</a>`
+    })
+    .join('\n      ')
+}
+
+function fillTemplate(template, values) {
+  return template.replace(/\{\{(\w+)\}\}/g, (_, name) => values[name])
+}
+
+export function writeDocsPages(root, output) {
+  const template = readFileSync(join(root, 'site/docs/template.html'), 'utf8')
+  for (const page of docs) {
+    const html = fillTemplate(template, {
+      title: page.label,
+      root: rootFrom(page),
+      tabs: tabsFor(page),
+      content: markdown.render(readFileSync(join(root, page.source), 'utf8'), { page }),
+      source: repository + page.source,
+    })
+    const file = join(output, page.path, 'index.html')
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, html)
+  }
+  writeFileSync(join(output, 'docs/highlight.css'), highlightCss)
+}
