@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'rolldown'
 import { addDocsMenu, writeDocsPages } from './docs-pages.mjs'
+import { versionAssets } from './version-assets.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const output = process.argv[2] ?? join(root, '_site')
@@ -28,3 +29,4 @@ for (const [entry, bundle] of Object.entries(bundles)) {
     logLevel: 'warn',
   })
 }
+versionAssets(output)
