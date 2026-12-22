@@ -3,7 +3,7 @@ import { EditorView, keymap, lineNumbers } from '@codemirror/view'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
 import { bracketMatching, syntaxHighlighting, defaultHighlightStyle } from '@codemirror/language'
 import { solidity } from '../cm6.mjs'
-import { highlightJavaScript } from './highlight-javascript.js'
+import { highlightElement } from './highlight-element.js'
 
 const quietTheme = EditorView.theme({
   '&': { fontSize: '14px' },
@@ -31,4 +31,4 @@ window.createSolidityEditor = function (parent, doc) {
   })
 }
 
-window.highlightJavaScript = highlightJavaScript
+window.highlightElement = highlightElement

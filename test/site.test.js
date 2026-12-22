@@ -46,3 +46,13 @@ test('stylesheets and scripts carry a version, so a new page never gets a cached
     for (const asset of assets) assert.match(asset, /\?v=[0-9a-f]{8}$/, `${page} links to ${asset}`)
   }
 })
+
+test('every code block in the docs is colored', () => {
+  const pages = builtPages().filter((page) => page.startsWith('docs'))
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(site, page), 'utf8')
+    for (const [, language, code] of html.matchAll(/<code class="language-(\w+)">([\s\S]*?)<\/code>/g)) {
+      assert.match(code, /<span class="/, `a ${language} block in ${page} has no colors`)
+    }
+  }
+})

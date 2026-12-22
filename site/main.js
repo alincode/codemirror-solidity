@@ -28,8 +28,8 @@ function setUpUsageTabs() {
 }
 
 function highlightUsage() {
-  for (const code of document.querySelectorAll('.code-panel code')) {
-    window.highlightJavaScript(code)
+  for (const code of document.querySelectorAll('code[data-language]')) {
+    window.highlightElement(code)
   }
 }
 
