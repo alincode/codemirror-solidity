@@ -11,6 +11,8 @@ const docs = [
   { source: 'docs/styling.md', path: 'docs/styling/', label: 'Styling' },
   { source: 'docs/upgrading.md', path: 'docs/upgrading/', label: 'Upgrading' },
 ]
+const keywords = { source: 'keywords/HISTORY.md', path: 'keywords/', label: 'Keywords' }
+const pages = [...docs, keywords]
 
 const markdown = new MarkdownIt({
   html: true,
@@ -27,7 +29,7 @@ function websiteLink(href, page) {
   if (/^([a-z]+:|#)/i.test(href)) return href
   const [file, hash] = href.split('#')
   const target = posix.join(posix.dirname(page.source), file)
-  const targetPage = docs.find(({ source }) => source === target)
+  const targetPage = pages.find(({ source }) => source === target)
   const url = targetPage ? rootFrom(page) + targetPage.path : repository + target
   return hash ? `${url}#${hash}` : url
 }
@@ -36,13 +38,15 @@ function rootFrom(page) {
   return '../'.repeat(page.path.split('/').length - 1)
 }
 
+function currentIf(condition) {
+  return condition ? ' aria-current="page"' : ''
+}
+
 function tabsFor(page) {
-  return docs
-    .map(({ path, label }) => {
-      const current = path === page.path ? ' aria-current="page"' : ''
-      return `<a href="${rootFrom(page)}${path}"${current}>${label}</a>`
-    })
-    .join('\n      ')
+  const links = docs.map(
+    ({ path, label }) => `      <a href="${rootFrom(page)}${path}"${currentIf(path === page.path)}>${label}</a>`
+  )
+  return ['<nav class="doc-tabs" aria-label="Docs">', ...links, '    </nav>'].join('\n')
 }
 
 function fillTemplate(template, values) {
@@ -51,11 +55,13 @@ function fillTemplate(template, values) {
 
 export function writeDocsPages(root, output) {
   const template = readFileSync(join(root, 'site/docs/template.html'), 'utf8')
-  for (const page of docs) {
+  for (const page of pages) {
     const html = fillTemplate(template, {
       title: page.label,
       root: rootFrom(page),
-      tabs: tabsFor(page),
+      docsCurrent: currentIf(docs.includes(page)),
+      keywordsCurrent: currentIf(page === keywords),
+      tabs: docs.includes(page) ? tabsFor(page) : '',
       content: markdown.render(readFileSync(join(root, page.source), 'utf8'), { page }),
       source: repository + page.source,
     })

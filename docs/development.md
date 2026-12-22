@@ -24,7 +24,7 @@ Other tests check single cases: keywords that are keywords only in one place, `p
 
 ## The website
 
-The source of the [website](https://alincode.github.io/codemirror-solidity/) is in `site/`: the home page, the Playground in `site/playground/`, and the template of the Docs pages in `site/docs/`. The text of the Docs pages comes from the Markdown files in `docs/`, listed in `scripts/docs-pages.mjs`. To see your changes locally, build it and open `_site/index.html` or `_site/playground/index.html`:
+The source of the [website](https://alincode.github.io/codemirror-solidity/) is in `site/`: the home page, the Playground in `site/playground/`, and the template of the Docs and Keywords pages in `site/docs/`. The text of those pages comes from the Markdown files in `docs/` and from `keywords/HISTORY.md`, listed in `scripts/docs-pages.mjs`. To see your changes locally, build it and open `_site/index.html` or `_site/playground/index.html`:
 
 ```sh
 npm run build:site

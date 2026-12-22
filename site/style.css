@@ -144,6 +144,7 @@ h1 {
 @media (max-width: 640px) {
   .hero { padding-top: 40px; }
   .brand { font-size: 15px; }
+  .nav { flex-wrap: wrap; gap: 8px 16px; height: auto; padding-top: 16px; padding-bottom: 16px; }
   .nav-links { gap: 16px; font-size: 14px; }
   .editor .cm-editor { font-size: 12px; }
   .features { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 56px; padding-bottom: 56px; }

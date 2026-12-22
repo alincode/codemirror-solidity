@@ -18,15 +18,14 @@
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="{{root}}playground/">Playground</a>
-      <a href="{{root}}docs/usage/" aria-current="page">Docs</a>
+      <a href="{{root}}docs/usage/"{{docsCurrent}}>Docs</a>
+      <a href="{{root}}keywords/"{{keywordsCurrent}}>Keywords</a>
       <a href="https://github.com/alincode/codemirror-solidity">GitHub</a>
     </nav>
   </header>
 
   <main class="container">
-    <nav class="doc-tabs" aria-label="Docs">
-      {{tabs}}
-    </nav>
+    {{tabs}}
     <article class="doc">
 {{content}}
     </article>
