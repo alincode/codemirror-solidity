@@ -10,22 +10,22 @@
   <meta property="og:type" content="website">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b7cfa'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./editor.js" defer></script>
-  <script src="./main.js" defer></script>
-  <script src="./nav-menu.js" defer></script>
+  <link rel="stylesheet" href="{{root}}style.css">
+  <script src="{{root}}editor.js" defer></script>
+  <script src="{{root}}main.js" defer></script>
+  <script src="{{root}}nav-menu.js" defer></script>
 </head>
 <body>
   <header class="container nav">
-    <a class="brand" href="./">
+    <a class="brand" href="{{root}}">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M12 10l-6 6 6 6M20 10l6 6-6 6"/></svg>
       codemirror-solidity
     </a>
     <nav class="nav-links" aria-label="Main">
-      <a href="./" aria-current="page">Home</a>
-      <a href="./playground/">Playground</a>
+      <a href="{{root}}" aria-current="page">Home</a>
+      <a href="{{root}}playground/">Playground</a>
       {{docsMenu}}
-      <a href="./keywords/">Keywords</a>
+      <a href="{{root}}keywords/">Keywords</a>
       {{githubLink}}
     </nav>
   </header>
@@ -91,7 +91,7 @@ CodeMirror.fromTextArea(textarea, {
   <footer class="container">
     <div class="footer">
       <span>MIT · <a href="https://github.com/alincode">alincode</a></span>
-      <a href="./docs/usage/">Docs</a>
+      <a href="{{root}}docs/usage/">Docs</a>
     </div>
   </footer>
 
