@@ -28,6 +28,7 @@ These have no machine-readable source; versions are from `Changelog.md` and the 
 | `global` | `using L for T global;` | 0.8.13 |
 | `transient` | `uint transient x;` | 0.8.27 |
 | `layout`, `at` | `contract C layout at 0x1234 {}` | 0.8.29 |
+| `leave` | `leave;` in a Yul function (`Token.h` lists it only from 0.7.1) | 0.6.0 |
 
 ### Globals, members and built-in errors
 
@@ -40,14 +41,14 @@ These have no machine-readable source; versions are from `Changelog.md` and the 
 | `log0` to `log4` | v0.1.2 (see note) | 0.8.0 |
 | `gasleft` | 0.4.22 | |
 | `abi.encode`, `abi.encodePacked`, `abi.encodeWithSelector`, `abi.encodeWithSignature` | 0.4.22 | |
-| `abi.decode` | 0.4.24 | |
+| `abi.decode` | 0.5.0 | |
 | `abi.encodeCall` | 0.8.11 | |
 | `block.chainid` | 0.8.0 | |
 | `address.code`, `address.codehash` | 0.8.0 | |
 | `block.basefee` | 0.8.7 | |
 | `block.prevrandao` | 0.8.18 | |
 | `block.blobbasefee`, `blobhash` | 0.8.24 | |
-| `block.slotnum` | 0.8.38 | |
+| `block.slotnum` | 0.8.37 | |
 | `Error` (only after `catch`) | 0.6.0 | |
 | `Panic` (only after `catch`) | 0.8.1 | |
 
