@@ -63,6 +63,8 @@
   "license": "MIT",
   "peerDependencies": {
     "@codemirror/language": "^6.0.0",
+    "@codemirror/state": "^6.0.0",
+    "@codemirror/view": "^6.0.0",
     "@lezer/highlight": "^1.0.0",
     "codemirror": "5.x || 6.x",
     "@lezer/lr": "^1.0.0"
@@ -82,6 +84,12 @@
   },
   "peerDependenciesMeta": {
     "@codemirror/language": {
+      "optional": true
+    },
+    "@codemirror/state": {
+      "optional": true
+    },
+    "@codemirror/view": {
       "optional": true
     },
     "@lezer/highlight": {

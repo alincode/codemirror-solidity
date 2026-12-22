@@ -1,6 +1,6 @@
 # Themes
 
-The package ships two themes for CodeMirror 5. For CodeMirror 6 it only provides the language; use any CodeMirror 6 theme for the colors.
+The package ships a dark theme for both CodeMirror 5 and CodeMirror 6, next to the default light colors.
 
 ## CodeMirror 5
 
@@ -24,9 +24,20 @@ editor.setOption('theme', dark ? 'solidity-dark' : 'solidity')
 
 ## CodeMirror 6
 
-`solidity()` tags the code with the standard `@lezer/highlight` tags, so any CodeMirror 6 theme works without changes. Add the theme next to `solidity()` in `extensions`, as you would for any other language.
+| Theme           | Extension                         |
+| --------------- | --------------------------------- |
+| Light (default) | none: the default highlight style |
+| Dark            | `solidityDark`                    |
 
-For your own colors, see "Your own theme" below.
+`solidityDark` sets the background and the colors, with the same palette as the CodeMirror 5 dark theme. Add it next to `solidity()` in `extensions`:
+
+```js
+import { solidity, solidityDark } from 'codemirror-solidity/cm6'
+
+extensions: [solidity(), solidityDark]
+```
+
+`solidity()` tags the code with the standard `@lezer/highlight` tags, so any other CodeMirror 6 theme works too. For your own colors, see "Your own theme" below.
 
 ## Your own theme
 
