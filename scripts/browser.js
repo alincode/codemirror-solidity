@@ -1,2 +1,2 @@
-window.CodeMirror = require("codemirror");
-require("../index");
+window.CodeMirror = require('codemirror')
+require('../index')

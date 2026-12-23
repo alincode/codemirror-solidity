@@ -1,0 +1,13 @@
+# Generated
+solidity.js
+lezer/parser.mjs
+lezer/parser.terms.mjs
+_site
+package-lock.json
+
+# Only JavaScript is formatted
+*.md
+*.css
+*.html
+*.json
+*.yml

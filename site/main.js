@@ -9,7 +9,9 @@ function setUpCopyButtons() {
       const text = document.getElementById(button.dataset.copyTarget).textContent
       await navigator.clipboard.writeText(text)
       button.textContent = 'Copied'
-      setTimeout(() => { button.textContent = 'Copy' }, 1500)
+      setTimeout(() => {
+        button.textContent = 'Copy'
+      }, 1500)
     })
   }
 }

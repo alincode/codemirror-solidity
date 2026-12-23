@@ -18,6 +18,13 @@ git diff test/snapshots
 
 Other tests check single cases: keywords that are keywords only in one place, `pragma` lines, member names such as `msg.sender`, removed words, and what the npm package contains.
 
+CI also checks the JavaScript formatting and that `lezer/parser.mjs` matches `lezer/solidity.grammar`. Before you push, run:
+
+```sh
+npm run format
+npm run build:lezer
+```
+
 ## Rebuilding solidity.js
 
 `solidity.js` is built from `index.js` and `src/parser.js`. You do not need to rebuild it when you change them: `npm pack`/`npm publish` build it first (`prepack`), and the website build makes its own copy. The copy in the repository is refreshed in the release PR.

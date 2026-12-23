@@ -2,7 +2,12 @@ import { changeId, keywordChanges } from './keyword-changes.mjs'
 
 const byNewestVersion = (a, b) => b.localeCompare(a, 'en', { numeric: true })
 const seriesOf = (version) => version.split('.').slice(0, 2).join('.')
-const fileIn = (url) => url.match(/\/blob\/(v[\d.]+)\/([^?]+)/).slice(1).reverse().join(' at ')
+const fileIn = (url) =>
+  url
+    .match(/\/blob\/(v[\d.]+)\/([^?]+)/)
+    .slice(1)
+    .reverse()
+    .join(' at ')
 
 function chip(change, sources) {
   const url = sources[changeId(change)]

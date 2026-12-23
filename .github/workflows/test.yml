@@ -16,6 +16,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-      - run: npm install
+      - run: npm ci
+      - run: npm run format:check
+      - name: Check that lezer/parser.mjs matches the grammar
+        run: npm run build:lezer && git diff --exit-code lezer
       - run: npm test
       - run: scripts/check-install.sh
