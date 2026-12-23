@@ -33,6 +33,101 @@ test('CodeMirror 6 indents the line after an opening brace', async () => {
   assert.equal(indentOf(5), 2)
 })
 
+const indentationSamples = {
+  'a closing parenthesis lines up with the line that opened it': `
+contract A {
+    function f(
+        uint a
+    ) public {
+        g(
+            a
+        );
+    }
+}`,
+  'struct, enum and import lists are indented': `
+import {
+    A,
+    B
+} from "x";
+contract C {
+    struct S {
+        uint a;
+    }
+    enum E {
+        X
+    }
+}`,
+  'function attributes on their own lines are indented, the body is not': `
+contract A {
+    function f(
+        uint a
+    )
+        external
+        returns (uint)
+    {
+        a;
+    }
+    constructor()
+        B(1)
+    {
+        x;
+    }
+    modifier m()
+        virtual
+    {
+        _;
+    }
+}`,
+  'a statement without braces is indented under its condition': `
+contract A {
+    function f() public {
+        if (a)
+            b;
+        else
+            c;
+        if (a) {
+            b;
+        }
+        else {
+            c;
+        }
+        for (;;)
+            d;
+        while (a)
+            e;
+    }
+}`,
+  'bracketed expressions over several lines are indented': `
+contract A {
+    function f() public {
+        x = [
+            1
+        ];
+        (
+            a,
+            b
+        ) = g();
+        t.call{
+            value: 1
+        }(2);
+    }
+}`,
+}
+
+for (const [name, sample] of Object.entries(indentationSamples)) {
+  test(`CodeMirror 6 indentation: ${name}`, async () => {
+    const cm6 = await loadCodeMirror6()
+    const { indentUnit } = await import('@codemirror/language')
+    const doc = sample.trim()
+    const state = cm6.EditorState.create({ doc, extensions: [cm6.solidity(), indentUnit.of('    ')] })
+    const reindented = doc.split('\n').map((text, index) => {
+      const indent = cm6.getIndentation(state, state.doc.line(index + 1).from)
+      return ' '.repeat(indent) + text.trimStart()
+    })
+    assert.equal(reindented.join('\n'), doc)
+  })
+}
+
 test('CodeMirror 6 dark theme colors keywords, types, numbers, comments and strings', async () => {
   const { highlightTree } = await import('@lezer/highlight')
   const { syntaxTree, highlightingFor } = await import('@codemirror/language')
