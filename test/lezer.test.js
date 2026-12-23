@@ -63,6 +63,12 @@ test('an anonymous function and a function-typed variable are told apart', async
   assert.ok(names.some((name) => name.startsWith('FunctionType')))
 })
 
+test('a unit in parentheses is not read as a declared name', async () => {
+  const source = 'contract A { uint x = (1 ether); }'
+  const names = nodeNames(await parse(source), source)
+  assert.ok(names.includes('Unit ether'))
+})
+
 test('highlighting gives definitions and usages different tags', async () => {
   const { highlightTree, classHighlighter } = await import('@lezer/highlight')
   const { solidityLanguage } = await import('../lezer/index.mjs')
