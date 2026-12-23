@@ -10,9 +10,10 @@ const solidityDarkTheme = EditorView.theme(
     '&': { backgroundColor: background, color: text },
     '.cm-content': { caretColor: text },
     '.cm-cursor, .cm-dropCursor': { borderLeftColor: text },
-    '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': {
-      backgroundColor: '#264f78',
-    },
+    '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection':
+      {
+        backgroundColor: '#264f78',
+      },
     '.cm-activeLine': { backgroundColor: '#161b22' },
     '.cm-gutters': { backgroundColor: background, color: '#6e7681', border: 'none', borderRight: '1px solid #21262d' },
     '.cm-activeLineGutter': { backgroundColor: '#161b22' },
@@ -21,7 +22,7 @@ const solidityDarkTheme = EditorView.theme(
       outline: '1px solid #8b949e',
     },
   },
-  { dark: true },
+  { dark: true }
 )
 
 const solidityDarkHighlightStyle = HighlightStyle.define([

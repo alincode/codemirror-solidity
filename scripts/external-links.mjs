@@ -14,7 +14,7 @@ export function openExternalLinksInNewTab(output) {
   for (const page of pages) {
     const file = join(output, page)
     const html = readFileSync(file, 'utf8').replace(externalAnchor, (anchor, attributes) =>
-      opensInNewTab(attributes) ? `<a ${attributes} target="_blank" rel="noopener">` : anchor,
+      opensInNewTab(attributes) ? `<a ${attributes} target="_blank" rel="noopener">` : anchor
     )
     writeFileSync(file, html)
   }

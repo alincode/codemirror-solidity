@@ -32,7 +32,11 @@ const picked = {
 }
 
 const git = (...args) =>
-  execFileSync('git', ['-C', clone, ...args], { encoding: 'utf8', maxBuffer: 1 << 27, stdio: ['ignore', 'pipe', 'ignore'] })
+  execFileSync('git', ['-C', clone, ...args], {
+    encoding: 'utf8',
+    maxBuffer: 1 << 27,
+    stdio: ['ignore', 'pipe', 'ignore'],
+  })
 
 function linesAt(tag, file) {
   try {

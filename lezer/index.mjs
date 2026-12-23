@@ -1,4 +1,12 @@
-import { LRLanguage, LanguageSupport, indentNodeProp, foldNodeProp, foldInside, delimitedIndent, continuedIndent } from '@codemirror/language'
+import {
+  LRLanguage,
+  LanguageSupport,
+  indentNodeProp,
+  foldNodeProp,
+  foldInside,
+  delimitedIndent,
+  continuedIndent,
+} from '@codemirror/language'
 import { parser } from './parser.mjs'
 
 function foldBraces(node) {
