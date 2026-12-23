@@ -1,0 +1,527 @@
+1	comment	// Copied from OpenZeppelin Contracts v3.4.2 (MIT License)
+2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.4.2/contracts/utils/Address.sol
+3	comment	// SPDX-License-Identifier: MIT
+5	keyword	pragma
+5	typeName	solidity
+5	string2	>=0.6.2 <0.8.0
+5	punctuation	;
+7	comment	/**\n * @dev Collection of functions related to the address type\n */
+10	keyword	library
+10	typeName	Address
+10	punctuation	{
+11	comment	/**\n     * @dev Returns true if `account` is a contract.\n     *\n     * [IMPORTANT]\n     * ====\n     * It is unsafe to assume that an address for which this function returns\n     * false is an externally-owned account (EOA) and not a contract.\n     *\n     * Among others, `isContract` will return false for the following\n     * types of addresses:\n     *\n     *  - an externally-owned account\n     *  - a contract in construction\n     *  - an address where a contract will be created\n     *  - an address where a contract lived, but was destroyed\n     * ====\n     */
+28	keyword	function
+28	variableName definition	isContract
+28	punctuation	(
+28	typeName	address
+28	variableName definition	account
+28	punctuation	)
+28	keyword	internal
+28	keyword	view
+28	keyword	returns
+28	punctuation	(
+28	typeName	bool
+28	punctuation	)
+28	punctuation	{
+29	comment	// This method relies on extcodesize, which returns 0 for contracts in
+30	comment	// construction, since the code is only stored at the end of the
+31	comment	// constructor execution.
+33	typeName	uint256
+33	variableName definition	size
+33	punctuation	;
+34	comment	// solhint-disable-next-line no-inline-assembly
+35	keyword	assembly
+35	punctuation	{
+35	variableName	size
+35	variableName	extcodesize
+35	punctuation	(
+35	variableName	account
+35	punctuation	)
+35	punctuation	}
+36	keyword	return
+36	variableName	size
+36	number	0
+36	punctuation	;
+37	punctuation	}
+39	comment	/**\n     * @dev Replacement for Solidity's `transfer`: sends `amount` wei to\n     * `recipient`, forwarding all available gas and reverting on errors.\n     *\n     * https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost\n     * of certain opcodes, possibly making contracts go over the 2300 gas limit\n     * imposed by `transfer`, making them unable to receive funds via\n     * `transfer`. {sendValue} removes this limitation.\n     *\n     * https://diligence.consensys.net/posts/2019/09/stop-using-soliditys-transfer-now/[Learn more].\n     *\n     * IMPORTANT: because control is transferred to `recipient`, care must be\n     * taken to not create reentrancy vulnerabilities. Consider using\n     * {ReentrancyGuard} or the\n     * https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].\n     */
+55	keyword	function
+55	variableName definition	sendValue
+55	punctuation	(
+55	typeName	address
+55	keyword	payable
+55	variableName definition	recipient
+55	punctuation	,
+55	typeName	uint256
+55	variableName definition	amount
+55	punctuation	)
+55	keyword	internal
+55	punctuation	{
+56	variableName	require
+56	punctuation	(
+56	typeName	address
+56	punctuation	(
+56	variableName	this
+56	punctuation	)
+56	punctuation	.
+56	propertyName	balance
+56	variableName	amount
+56	punctuation	,
+56	string	"Address: insufficient balance"
+56	punctuation	)
+56	punctuation	;
+58	comment	// solhint-disable-next-line avoid-low-level-calls, avoid-call-value
+59	punctuation	(
+59	typeName	bool
+59	variableName definition	success
+59	punctuation	,
+59	punctuation	)
+59	variableName	recipient
+59	punctuation	.
+59	propertyName	call
+59	punctuation	{
+59	propertyName	value
+59	variableName	amount
+59	punctuation	}
+59	punctuation	(
+59	string	""
+59	punctuation	)
+59	punctuation	;
+60	variableName	require
+60	punctuation	(
+60	variableName	success
+60	punctuation	,
+60	string	"Address: unable to send value, recipient may have reverted"
+60	punctuation	)
+60	punctuation	;
+61	punctuation	}
+63	comment	/**\n     * @dev Performs a Solidity function call using a low level `call`. A\n     * plain`call` is an unsafe replacement for a function call: use this\n     * function instead.\n     *\n     * If `target` reverts with a revert reason, it is bubbled up by this\n     * function (like regular Solidity function calls).\n     *\n     * Returns the raw returned data. To convert to the expected return value,\n     * use https://solidity.readthedocs.io/en/latest/units-and-global-variables.html?highlight=abi.decode#abi-encoding-and-decoding-functions[`abi.decode`].\n     *\n     * Requirements:\n     *\n     * - `target` must be a contract.\n     * - calling `target` with `data` must not revert.\n     *\n     * _Available since v3.1._\n     */
+81	keyword	function
+81	variableName definition	functionCall
+81	punctuation	(
+81	typeName	address
+81	variableName definition	target
+81	punctuation	,
+81	typeName	bytes
+81	keyword	memory
+81	variableName definition	data
+81	punctuation	)
+81	keyword	internal
+81	keyword	returns
+81	punctuation	(
+81	typeName	bytes
+81	keyword	memory
+81	punctuation	)
+81	punctuation	{
+82	keyword	return
+82	variableName	functionCall
+82	punctuation	(
+82	variableName	target
+82	punctuation	,
+82	variableName	data
+82	punctuation	,
+82	string	"Address: low-level call failed"
+82	punctuation	)
+82	punctuation	;
+83	punctuation	}
+85	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`], but with\n     * `errorMessage` as a fallback revert reason when `target` reverts.\n     *\n     * _Available since v3.1._\n     */
+91	keyword	function
+91	variableName definition	functionCall
+91	punctuation	(
+91	typeName	address
+91	variableName definition	target
+91	punctuation	,
+91	typeName	bytes
+91	keyword	memory
+91	variableName definition	data
+91	punctuation	,
+91	typeName	string
+91	keyword	memory
+91	variableName definition	errorMessage
+91	punctuation	)
+91	keyword	internal
+91	keyword	returns
+91	punctuation	(
+91	typeName	bytes
+91	keyword	memory
+91	punctuation	)
+91	punctuation	{
+92	keyword	return
+92	variableName	functionCallWithValue
+92	punctuation	(
+92	variableName	target
+92	punctuation	,
+92	variableName	data
+92	punctuation	,
+92	number	0
+92	punctuation	,
+92	variableName	errorMessage
+92	punctuation	)
+92	punctuation	;
+93	punctuation	}
+95	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but also transferring `value` wei to `target`.\n     *\n     * Requirements:\n     *\n     * - the calling contract must have an ETH balance of at least `value`.\n     * - the called Solidity function must be `payable`.\n     *\n     * _Available since v3.1._\n     */
+106	keyword	function
+106	variableName definition	functionCallWithValue
+106	punctuation	(
+106	typeName	address
+106	variableName definition	target
+106	punctuation	,
+106	typeName	bytes
+106	keyword	memory
+106	variableName definition	data
+106	punctuation	,
+106	typeName	uint256
+106	variableName definition	value
+106	punctuation	)
+106	keyword	internal
+106	keyword	returns
+106	punctuation	(
+106	typeName	bytes
+106	keyword	memory
+106	punctuation	)
+106	punctuation	{
+107	keyword	return
+107	variableName	functionCallWithValue
+107	punctuation	(
+107	variableName	target
+107	punctuation	,
+107	variableName	data
+107	punctuation	,
+107	variableName	value
+107	punctuation	,
+107	string	"Address: low-level call with value failed"
+107	punctuation	)
+107	punctuation	;
+108	punctuation	}
+110	comment	/**\n     * @dev Same as {xref-Address-functionCallWithValue-address-bytes-uint256-}[`functionCallWithValue`], but\n     * with `errorMessage` as a fallback revert reason when `target` reverts.\n     *\n     * _Available since v3.1._\n     */
+116	keyword	function
+116	variableName definition	functionCallWithValue
+116	punctuation	(
+116	typeName	address
+116	variableName definition	target
+116	punctuation	,
+116	typeName	bytes
+116	keyword	memory
+116	variableName definition	data
+116	punctuation	,
+116	typeName	uint256
+116	variableName definition	value
+116	punctuation	,
+116	typeName	string
+116	keyword	memory
+116	variableName definition	errorMessage
+116	punctuation	)
+116	keyword	internal
+116	keyword	returns
+116	punctuation	(
+116	typeName	bytes
+116	keyword	memory
+116	punctuation	)
+116	punctuation	{
+117	variableName	require
+117	punctuation	(
+117	typeName	address
+117	punctuation	(
+117	variableName	this
+117	punctuation	)
+117	punctuation	.
+117	propertyName	balance
+117	variableName	value
+117	punctuation	,
+117	string	"Address: insufficient balance for call"
+117	punctuation	)
+117	punctuation	;
+118	variableName	require
+118	punctuation	(
+118	variableName	isContract
+118	punctuation	(
+118	variableName	target
+118	punctuation	)
+118	punctuation	,
+118	string	"Address: call to non-contract"
+118	punctuation	)
+118	punctuation	;
+120	comment	// solhint-disable-next-line avoid-low-level-calls
+121	punctuation	(
+121	typeName	bool
+121	variableName definition	success
+121	punctuation	,
+121	typeName	bytes
+121	keyword	memory
+121	variableName definition	returndata
+121	punctuation	)
+121	variableName	target
+121	punctuation	.
+121	propertyName	call
+121	punctuation	{
+121	propertyName	value
+121	variableName	value
+121	punctuation	}
+121	punctuation	(
+121	variableName	data
+121	punctuation	)
+121	punctuation	;
+122	keyword	return
+122	variableName	_verifyCallResult
+122	punctuation	(
+122	variableName	success
+122	punctuation	,
+122	variableName	returndata
+122	punctuation	,
+122	variableName	errorMessage
+122	punctuation	)
+122	punctuation	;
+123	punctuation	}
+125	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but performing a static call.\n     *\n     * _Available since v3.3._\n     */
+131	keyword	function
+131	variableName definition	functionStaticCall
+131	punctuation	(
+131	typeName	address
+131	variableName definition	target
+131	punctuation	,
+131	typeName	bytes
+131	keyword	memory
+131	variableName definition	data
+131	punctuation	)
+131	keyword	internal
+131	keyword	view
+131	keyword	returns
+131	punctuation	(
+131	typeName	bytes
+131	keyword	memory
+131	punctuation	)
+131	punctuation	{
+132	keyword	return
+132	variableName	functionStaticCall
+132	punctuation	(
+132	variableName	target
+132	punctuation	,
+132	variableName	data
+132	punctuation	,
+132	string	"Address: low-level static call failed"
+132	punctuation	)
+132	punctuation	;
+133	punctuation	}
+135	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],\n     * but performing a static call.\n     *\n     * _Available since v3.3._\n     */
+141	keyword	function
+141	variableName definition	functionStaticCall
+141	punctuation	(
+141	typeName	address
+141	variableName definition	target
+141	punctuation	,
+141	typeName	bytes
+141	keyword	memory
+141	variableName definition	data
+141	punctuation	,
+141	typeName	string
+141	keyword	memory
+141	variableName definition	errorMessage
+141	punctuation	)
+141	keyword	internal
+141	keyword	view
+141	keyword	returns
+141	punctuation	(
+141	typeName	bytes
+141	keyword	memory
+141	punctuation	)
+141	punctuation	{
+142	variableName	require
+142	punctuation	(
+142	variableName	isContract
+142	punctuation	(
+142	variableName	target
+142	punctuation	)
+142	punctuation	,
+142	string	"Address: static call to non-contract"
+142	punctuation	)
+142	punctuation	;
+144	comment	// solhint-disable-next-line avoid-low-level-calls
+145	punctuation	(
+145	typeName	bool
+145	variableName definition	success
+145	punctuation	,
+145	typeName	bytes
+145	keyword	memory
+145	variableName definition	returndata
+145	punctuation	)
+145	variableName	target
+145	punctuation	.
+145	propertyName	staticcall
+145	punctuation	(
+145	variableName	data
+145	punctuation	)
+145	punctuation	;
+146	keyword	return
+146	variableName	_verifyCallResult
+146	punctuation	(
+146	variableName	success
+146	punctuation	,
+146	variableName	returndata
+146	punctuation	,
+146	variableName	errorMessage
+146	punctuation	)
+146	punctuation	;
+147	punctuation	}
+149	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but performing a delegate call.\n     *\n     * _Available since v3.4._\n     */
+155	keyword	function
+155	variableName definition	functionDelegateCall
+155	punctuation	(
+155	typeName	address
+155	variableName definition	target
+155	punctuation	,
+155	typeName	bytes
+155	keyword	memory
+155	variableName definition	data
+155	punctuation	)
+155	keyword	internal
+155	keyword	returns
+155	punctuation	(
+155	typeName	bytes
+155	keyword	memory
+155	punctuation	)
+155	punctuation	{
+156	keyword	return
+156	variableName	functionDelegateCall
+156	punctuation	(
+156	variableName	target
+156	punctuation	,
+156	variableName	data
+156	punctuation	,
+156	string	"Address: low-level delegate call failed"
+156	punctuation	)
+156	punctuation	;
+157	punctuation	}
+159	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],\n     * but performing a delegate call.\n     *\n     * _Available since v3.4._\n     */
+165	keyword	function
+165	variableName definition	functionDelegateCall
+165	punctuation	(
+165	typeName	address
+165	variableName definition	target
+165	punctuation	,
+165	typeName	bytes
+165	keyword	memory
+165	variableName definition	data
+165	punctuation	,
+165	typeName	string
+165	keyword	memory
+165	variableName definition	errorMessage
+165	punctuation	)
+165	keyword	internal
+165	keyword	returns
+165	punctuation	(
+165	typeName	bytes
+165	keyword	memory
+165	punctuation	)
+165	punctuation	{
+166	variableName	require
+166	punctuation	(
+166	variableName	isContract
+166	punctuation	(
+166	variableName	target
+166	punctuation	)
+166	punctuation	,
+166	string	"Address: delegate call to non-contract"
+166	punctuation	)
+166	punctuation	;
+168	comment	// solhint-disable-next-line avoid-low-level-calls
+169	punctuation	(
+169	typeName	bool
+169	variableName definition	success
+169	punctuation	,
+169	typeName	bytes
+169	keyword	memory
+169	variableName definition	returndata
+169	punctuation	)
+169	variableName	target
+169	punctuation	.
+169	propertyName	delegatecall
+169	punctuation	(
+169	variableName	data
+169	punctuation	)
+169	punctuation	;
+170	keyword	return
+170	variableName	_verifyCallResult
+170	punctuation	(
+170	variableName	success
+170	punctuation	,
+170	variableName	returndata
+170	punctuation	,
+170	variableName	errorMessage
+170	punctuation	)
+170	punctuation	;
+171	punctuation	}
+173	keyword	function
+173	variableName definition	_verifyCallResult
+173	punctuation	(
+173	typeName	bool
+173	variableName definition	success
+173	punctuation	,
+173	typeName	bytes
+173	keyword	memory
+173	variableName definition	returndata
+173	punctuation	,
+173	typeName	string
+173	keyword	memory
+173	variableName definition	errorMessage
+173	punctuation	)
+173	keyword	private
+173	keyword	pure
+173	keyword	returns
+173	punctuation	(
+173	typeName	bytes
+173	keyword	memory
+173	punctuation	)
+173	punctuation	{
+174	keyword	if
+174	punctuation	(
+174	variableName	success
+174	punctuation	)
+174	punctuation	{
+175	keyword	return
+175	variableName	returndata
+175	punctuation	;
+176	punctuation	}
+176	keyword	else
+176	punctuation	{
+177	comment	// Look for revert reason and bubble it up if present
+178	keyword	if
+178	punctuation	(
+178	variableName	returndata
+178	punctuation	.
+178	propertyName	length
+178	number	0
+178	punctuation	)
+178	punctuation	{
+179	comment	// The easiest way to bubble the revert reason is using memory via assembly
+181	comment	// solhint-disable-next-line no-inline-assembly
+182	keyword	assembly
+182	punctuation	{
+183	variableName	let
+183	variableName	returndata_size
+183	variableName	mload
+183	punctuation	(
+183	variableName	returndata
+183	punctuation	)
+184	variableName	revert
+184	punctuation	(
+184	variableName	add
+184	punctuation	(
+184	number	32
+184	punctuation	,
+184	variableName	returndata
+184	punctuation	)
+184	punctuation	,
+184	variableName	returndata_size
+184	punctuation	)
+185	punctuation	}
+186	punctuation	}
+186	keyword	else
+186	punctuation	{
+187	variableName	revert
+187	punctuation	(
+187	variableName	errorMessage
+187	punctuation	)
+187	punctuation	;
+188	punctuation	}
+189	punctuation	}
+190	punctuation	}
+191	punctuation	}

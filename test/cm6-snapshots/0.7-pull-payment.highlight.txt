@@ -1,0 +1,98 @@
+1	comment	// Copied from OpenZeppelin Contracts v3.4.2-solc-0.7 (MIT License)
+2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.4.2-solc-0.7/contracts/payment/PullPayment.sol
+3	comment	// SPDX-License-Identifier: MIT
+5	keyword	pragma
+5	typeName	solidity
+5	string2	^0.7.0
+5	punctuation	;
+7	keyword	import
+7	string	"./escrow/Escrow.sol"
+7	punctuation	;
+9	comment	/**\n * @dev Simple implementation of a\n * https://consensys.github.io/smart-contract-best-practices/recommendations/#favor-pull-over-push-for-external-calls[pull-payment]\n * strategy, where the paying contract doesn't interact directly with the\n * receiver account, which must withdraw its payments itself.\n *\n * Pull-payments are often considered the best practice when it comes to sending\n * Ether, security-wise. It prevents recipients from blocking execution, and\n * eliminates reentrancy concerns.\n *\n * TIP: If you would like to learn more about reentrancy and alternative ways\n * to protect against it, check out our blog post\n * https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].\n *\n * To use, derive from the `PullPayment` contract, and use {_asyncTransfer}\n * instead of Solidity's `transfer` function. Payees can query their due\n * payments with {payments}, and retrieve them with {withdrawPayments}.\n */
+27	keyword	abstract
+27	keyword	contract
+27	typeName	PullPayment
+27	punctuation	{
+28	typeName	Escrow
+28	keyword	private
+28	variableName definition	_escrow
+28	punctuation	;
+30	keyword	constructor
+30	punctuation	(
+30	punctuation	)
+30	punctuation	{
+31	variableName	_escrow
+31	keyword	new
+31	variableName	Escrow
+31	punctuation	(
+31	punctuation	)
+31	punctuation	;
+32	punctuation	}
+34	comment	/**\n     * @dev Withdraw accumulated payments, forwarding all gas to the recipient.\n     *\n     * Note that _any_ account can call this function, not just the `payee`.\n     * This means that contracts unaware of the `PullPayment` protocol can still\n     * receive funds this way, by having a separate account call\n     * {withdrawPayments}.\n     *\n     * WARNING: Forwarding all gas opens the door to reentrancy vulnerabilities.\n     * Make sure you trust the recipient, or are either following the\n     * checks-effects-interactions pattern or using {ReentrancyGuard}.\n     *\n     * @param payee Whose payments will be withdrawn.\n     */
+48	keyword	function
+48	variableName definition	withdrawPayments
+48	punctuation	(
+48	typeName	address
+48	keyword	payable
+48	variableName definition	payee
+48	punctuation	)
+48	keyword	public
+48	keyword	virtual
+48	punctuation	{
+49	variableName	_escrow
+49	punctuation	.
+49	propertyName	withdraw
+49	punctuation	(
+49	variableName	payee
+49	punctuation	)
+49	punctuation	;
+50	punctuation	}
+52	comment	/**\n     * @dev Returns the payments owed to an address.\n     * @param dest The creditor's address.\n     */
+56	keyword	function
+56	variableName definition	payments
+56	punctuation	(
+56	typeName	address
+56	variableName definition	dest
+56	punctuation	)
+56	keyword	public
+56	keyword	view
+56	keyword	returns
+56	punctuation	(
+56	typeName	uint256
+56	punctuation	)
+56	punctuation	{
+57	keyword	return
+57	variableName	_escrow
+57	punctuation	.
+57	propertyName	depositsOf
+57	punctuation	(
+57	variableName	dest
+57	punctuation	)
+57	punctuation	;
+58	punctuation	}
+60	comment	/**\n     * @dev Called by the payer to store the sent amount as credit to be pulled.\n     * Funds sent in this way are stored in an intermediate {Escrow} contract, so\n     * there is no danger of them being spent before withdrawal.\n     *\n     * @param dest The destination address of the funds.\n     * @param amount The amount to transfer.\n     */
+68	keyword	function
+68	variableName definition	_asyncTransfer
+68	punctuation	(
+68	typeName	address
+68	variableName definition	dest
+68	punctuation	,
+68	typeName	uint256
+68	variableName definition	amount
+68	punctuation	)
+68	keyword	internal
+68	keyword	virtual
+68	punctuation	{
+69	variableName	_escrow
+69	punctuation	.
+69	propertyName	deposit
+69	punctuation	{
+69	propertyName	value
+69	variableName	amount
+69	punctuation	}
+69	punctuation	(
+69	variableName	dest
+69	punctuation	)
+69	punctuation	;
+70	punctuation	}
+71	punctuation	}

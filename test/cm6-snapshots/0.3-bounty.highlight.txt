@@ -1,0 +1,117 @@
+1	comment	// Copied from OpenZeppelin Contracts at commit 570d6cb9 (2016-10-05, before Solidity 0.4; MIT License)
+2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/570d6cb94024a15fa8fcc1c9d994795ec6ef0819/contracts/Bounty.sol
+3	keyword	import
+3	string	'./PullPaymentCapable.sol'
+3	punctuation	;
+4	keyword	import
+4	string	'./Token.sol'
+4	punctuation	;
+6	comment	/*\n * Bounty\n * This bounty will pay out if you can cause a Token's balance\n * to be lower than its totalSupply, which would mean that it doesn't \n * have sufficient ether for everyone to withdraw.\n */
+12	keyword	contract
+12	typeName	Bounty
+12	keyword	is
+12	typeName	PullPaymentCapable
+12	punctuation	{
+14	typeName	bool
+14	keyword	public
+14	variableName definition	claimed
+14	punctuation	;
+15	keyword	mapping
+15	punctuation	(
+15	typeName	address
+15	typeName	address
+15	punctuation	)
+15	keyword	public
+15	variableName definition	researchers
+15	punctuation	;
+17	keyword	function
+17	punctuation	(
+17	punctuation	)
+17	punctuation	{
+18	keyword	if
+18	punctuation	(
+18	variableName	claimed
+18	punctuation	)
+18	keyword	throw
+18	punctuation	;
+19	punctuation	}
+21	keyword	function
+21	variableName definition	createTarget
+21	punctuation	(
+21	punctuation	)
+21	keyword	returns
+21	punctuation	(
+21	typeName	Token
+21	punctuation	)
+21	punctuation	{
+22	variableName	Token
+22	variableName definition	target
+22	keyword	new
+22	variableName	Token
+22	punctuation	(
+22	number	0
+22	punctuation	)
+22	punctuation	;
+23	variableName	researchers
+23	punctuation	[
+23	variableName	target
+23	punctuation	]
+23	variableName	msg
+23	punctuation	.
+23	propertyName	sender
+23	punctuation	;
+24	keyword	return
+24	variableName	target
+24	punctuation	;
+25	punctuation	}
+27	keyword	function
+27	variableName definition	claim
+27	punctuation	(
+27	typeName	Token
+27	variableName definition	target
+27	punctuation	)
+27	punctuation	{
+28	typeName	address
+28	variableName definition	researcher
+28	variableName	researchers
+28	punctuation	[
+28	variableName	target
+28	punctuation	]
+28	punctuation	;
+29	keyword	if
+29	punctuation	(
+29	variableName	researcher
+29	number	0
+29	punctuation	)
+29	keyword	throw
+29	punctuation	;
+30	comment	// check Token contract invariants
+31	keyword	if
+31	punctuation	(
+31	variableName	target
+31	punctuation	.
+31	propertyName	totalSupply
+31	punctuation	(
+31	punctuation	)
+31	variableName	target
+31	punctuation	.
+31	propertyName	balance
+31	punctuation	)
+31	punctuation	{
+32	keyword	throw
+32	punctuation	;
+33	punctuation	}
+34	variableName	asyncSend
+34	punctuation	(
+34	variableName	researcher
+34	punctuation	,
+34	variableName	this
+34	punctuation	.
+34	propertyName	balance
+34	punctuation	)
+34	punctuation	;
+35	variableName	claimed
+35	bool	true
+35	punctuation	;
+36	punctuation	}
+38	punctuation	}
