@@ -1,0 +1,412 @@
+1	comment	// Copied from OpenZeppelin Contracts v1.0.0 (MIT License)
+2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v1.0.0/contracts/MultisigWallet.sol
+3	keyword	pragma
+3	typeName	solidity
+3	string2	^0.4.4
+3	punctuation	;
+6	keyword	import
+6	string	"./Multisig.sol"
+6	punctuation	;
+7	keyword	import
+7	string	"./Shareable.sol"
+7	punctuation	;
+8	keyword	import
+8	string	"./DayLimit.sol"
+8	punctuation	;
+11	comment	/*\n * MultisigWallet\n * usage:\n * bytes32 h = Wallet(w).from(oneOwner).execute(to, value, data);\n * Wallet(w).from(anotherOwner).confirm(h);\n */
+17	keyword	contract
+17	typeName	MultisigWallet
+17	keyword	is
+17	typeName	Multisig
+17	punctuation	,
+17	typeName	Shareable
+17	punctuation	,
+17	typeName	DayLimit
+17	punctuation	{
+18	comment	// TYPES
+20	comment	// Transaction structure to remember details of transaction lest it need be saved for a later call.
+21	keyword	struct
+21	typeName	Transaction
+21	punctuation	{
+22	typeName	address
+22	propertyName definition	to
+22	punctuation	;
+23	typeName	uint
+23	propertyName definition	value
+23	punctuation	;
+24	typeName	bytes
+24	propertyName definition	data
+24	punctuation	;
+25	punctuation	}
+28	comment	// CONSTRUCTOR
+30	comment	// just pass on the owner array to the multiowned and
+31	comment	// the limit to daylimit
+32	keyword	function
+32	variableName definition	MultisigWallet
+32	punctuation	(
+32	typeName	address
+32	punctuation	[
+32	punctuation	]
+32	variableName definition	_owners
+32	punctuation	,
+32	typeName	uint
+32	variableName definition	_required
+32	punctuation	,
+32	typeName	uint
+32	variableName definition	_daylimit
+32	punctuation	)
+33	typeName	Shareable
+33	punctuation	(
+33	variableName	_owners
+33	punctuation	,
+33	variableName	_required
+33	punctuation	)
+34	typeName	DayLimit
+34	punctuation	(
+34	variableName	_daylimit
+34	punctuation	)
+34	punctuation	{
+34	punctuation	}
+37	comment	// METHODS
+39	comment	// kills the contract sending everything to `_to`.
+40	keyword	function
+40	variableName definition	kill
+40	punctuation	(
+40	typeName	address
+40	variableName definition	_to
+40	punctuation	)
+40	typeName	onlymanyowners
+40	punctuation	(
+40	variableName	sha3
+40	punctuation	(
+40	variableName	msg
+40	punctuation	.
+40	propertyName	data
+40	punctuation	)
+40	punctuation	)
+40	keyword	external
+40	punctuation	{
+41	variableName	suicide
+41	punctuation	(
+41	variableName	_to
+41	punctuation	)
+41	punctuation	;
+42	punctuation	}
+44	comment	// gets called when no other function matches
+45	keyword	function
+45	punctuation	(
+45	punctuation	)
+45	keyword	payable
+45	punctuation	{
+46	comment	// just being sent some cash?
+47	keyword	if
+47	punctuation	(
+47	variableName	msg
+47	punctuation	.
+47	propertyName	value
+47	number	0
+47	punctuation	)
+48	variableName	Deposit
+48	punctuation	(
+48	variableName	msg
+48	punctuation	.
+48	propertyName	sender
+48	punctuation	,
+48	variableName	msg
+48	punctuation	.
+48	propertyName	value
+48	punctuation	)
+48	punctuation	;
+49	punctuation	}
+51	comment	// Outside-visible transact entry point. Executes transaction immediately if below daily spend limit.
+52	comment	// If not, goes into multisig process. We provide a hash on return to allow the sender to provide
+53	comment	// shortcuts for the other confirmations (allowing them to avoid replicating the _to, _value
+54	comment	// and _data arguments). They still get the option of using them if they want, anyways.
+55	keyword	function
+55	variableName definition	execute
+55	punctuation	(
+55	typeName	address
+55	variableName definition	_to
+55	punctuation	,
+55	typeName	uint
+55	variableName definition	_value
+55	punctuation	,
+55	typeName	bytes
+55	variableName definition	_data
+55	punctuation	)
+55	keyword	external
+55	typeName	onlyOwner
+55	keyword	returns
+55	punctuation	(
+55	typeName	bytes32
+55	variableName definition	_r
+55	punctuation	)
+55	punctuation	{
+56	comment	// first, take the opportunity to check that we're under the daily limit.
+57	keyword	if
+57	punctuation	(
+57	variableName	underLimit
+57	punctuation	(
+57	variableName	_value
+57	punctuation	)
+57	punctuation	)
+57	punctuation	{
+58	variableName	SingleTransact
+58	punctuation	(
+58	variableName	msg
+58	punctuation	.
+58	propertyName	sender
+58	punctuation	,
+58	variableName	_value
+58	punctuation	,
+58	variableName	_to
+58	punctuation	,
+58	variableName	_data
+58	punctuation	)
+58	punctuation	;
+59	comment	// yes - just execute the call.
+60	keyword	if
+60	punctuation	(
+60	variableName	_to
+60	punctuation	.
+60	propertyName	call
+60	punctuation	.
+60	propertyName	value
+60	punctuation	(
+60	variableName	_value
+60	punctuation	)
+60	punctuation	(
+60	variableName	_data
+60	punctuation	)
+60	punctuation	)
+60	punctuation	{
+61	keyword	throw
+61	punctuation	;
+62	punctuation	}
+63	keyword	return
+63	number	0
+63	punctuation	;
+64	punctuation	}
+65	comment	// determine our operation hash.
+66	variableName	_r
+66	variableName	sha3
+66	punctuation	(
+66	variableName	msg
+66	punctuation	.
+66	propertyName	data
+66	punctuation	,
+66	variableName	block
+66	punctuation	.
+66	propertyName	number
+66	punctuation	)
+66	punctuation	;
+67	keyword	if
+67	punctuation	(
+67	variableName	confirm
+67	punctuation	(
+67	variableName	_r
+67	punctuation	)
+67	variableName	txs
+67	punctuation	[
+67	variableName	_r
+67	punctuation	]
+67	punctuation	.
+67	propertyName	to
+67	number	0
+67	punctuation	)
+67	punctuation	{
+68	variableName	txs
+68	punctuation	[
+68	variableName	_r
+68	punctuation	]
+68	punctuation	.
+68	propertyName	to
+68	variableName	_to
+68	punctuation	;
+69	variableName	txs
+69	punctuation	[
+69	variableName	_r
+69	punctuation	]
+69	punctuation	.
+69	propertyName	value
+69	variableName	_value
+69	punctuation	;
+70	variableName	txs
+70	punctuation	[
+70	variableName	_r
+70	punctuation	]
+70	punctuation	.
+70	propertyName	data
+70	variableName	_data
+70	punctuation	;
+71	variableName	ConfirmationNeeded
+71	punctuation	(
+71	variableName	_r
+71	punctuation	,
+71	variableName	msg
+71	punctuation	.
+71	propertyName	sender
+71	punctuation	,
+71	variableName	_value
+71	punctuation	,
+71	variableName	_to
+71	punctuation	,
+71	variableName	_data
+71	punctuation	)
+71	punctuation	;
+72	punctuation	}
+73	punctuation	}
+75	comment	// confirm a transaction through just the hash. we use the previous transactions map, txs, in order
+76	comment	// to determine the body of the transaction from the hash provided.
+77	keyword	function
+77	variableName definition	confirm
+77	punctuation	(
+77	typeName	bytes32
+77	variableName definition	_h
+77	punctuation	)
+77	typeName	onlymanyowners
+77	punctuation	(
+77	variableName	_h
+77	punctuation	)
+77	keyword	returns
+77	punctuation	(
+77	typeName	bool
+77	punctuation	)
+77	punctuation	{
+78	keyword	if
+78	punctuation	(
+78	variableName	txs
+78	punctuation	[
+78	variableName	_h
+78	punctuation	]
+78	punctuation	.
+78	propertyName	to
+78	number	0
+78	punctuation	)
+78	punctuation	{
+79	keyword	if
+79	punctuation	(
+79	variableName	txs
+79	punctuation	[
+79	variableName	_h
+79	punctuation	]
+79	punctuation	.
+79	propertyName	to
+79	punctuation	.
+79	propertyName	call
+79	punctuation	.
+79	propertyName	value
+79	punctuation	(
+79	variableName	txs
+79	punctuation	[
+79	variableName	_h
+79	punctuation	]
+79	punctuation	.
+79	propertyName	value
+79	punctuation	)
+79	punctuation	(
+79	variableName	txs
+79	punctuation	[
+79	variableName	_h
+79	punctuation	]
+79	punctuation	.
+79	propertyName	data
+79	punctuation	)
+79	punctuation	)
+79	punctuation	{
+80	keyword	throw
+80	punctuation	;
+81	punctuation	}
+82	variableName	MultiTransact
+82	punctuation	(
+82	variableName	msg
+82	punctuation	.
+82	propertyName	sender
+82	punctuation	,
+82	variableName	_h
+82	punctuation	,
+82	variableName	txs
+82	punctuation	[
+82	variableName	_h
+82	punctuation	]
+82	punctuation	.
+82	propertyName	value
+82	punctuation	,
+82	variableName	txs
+82	punctuation	[
+82	variableName	_h
+82	punctuation	]
+82	punctuation	.
+82	propertyName	to
+82	punctuation	,
+82	variableName	txs
+82	punctuation	[
+82	variableName	_h
+82	punctuation	]
+82	punctuation	.
+82	propertyName	data
+82	punctuation	)
+82	punctuation	;
+83	keyword	delete
+83	variableName	txs
+83	punctuation	[
+83	variableName	_h
+83	punctuation	]
+83	punctuation	;
+84	keyword	return
+84	bool	true
+84	punctuation	;
+85	punctuation	}
+86	punctuation	}
+89	comment	// INTERNAL METHODS
+91	keyword	function
+91	variableName definition	clearPending
+91	punctuation	(
+91	punctuation	)
+91	keyword	internal
+91	punctuation	{
+92	typeName	uint
+92	variableName definition	length
+92	variableName	pendingsIndex
+92	punctuation	.
+92	propertyName	length
+92	punctuation	;
+93	keyword	for
+93	punctuation	(
+93	typeName	uint
+93	variableName definition	i
+93	number	0
+93	punctuation	;
+93	variableName	i
+93	variableName	length
+93	punctuation	;
+93	variableName	i
+93	punctuation	)
+93	punctuation	{
+94	keyword	delete
+94	variableName	txs
+94	punctuation	[
+94	variableName	pendingsIndex
+94	punctuation	[
+94	variableName	i
+94	punctuation	]
+94	punctuation	]
+94	punctuation	;
+95	punctuation	}
+96	variableName	super
+96	punctuation	.
+96	propertyName	clearPending
+96	punctuation	(
+96	punctuation	)
+96	punctuation	;
+97	punctuation	}
+100	comment	// FIELDS
+102	comment	// pending transactions we have at present.
+103	keyword	mapping
+103	punctuation	(
+103	typeName	bytes32
+103	typeName	Transaction
+103	punctuation	)
+103	variableName definition	txs
+103	punctuation	;
+104	punctuation	}
