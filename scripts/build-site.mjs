@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'rolldown'
 import { addDocsMenu, writeDocsPages } from './docs-pages.mjs'
 import { openExternalLinksInNewTab } from './external-links.mjs'
+import { addPageMetadata } from './page-metadata.mjs'
 import { addGithubLink } from './shared-parts.mjs'
 import { versionAssets } from './version-assets.mjs'
 
@@ -34,3 +35,4 @@ for (const [entry, bundle] of Object.entries(bundles)) {
 }
 openExternalLinksInNewTab(output)
 versionAssets(output)
+addPageMetadata(root, output)
