@@ -9,3 +9,9 @@ export function addGithubLink(root, output) {
     writeFileSync(file, readFileSync(file, 'utf8').replaceAll('{{githubLink}}', link))
   }
 }
+
+export function fillRoot(output, path) {
+  const file = join(output, path, 'index.html')
+  const root = '../'.repeat(path.split('/').length - 1) || './'
+  writeFileSync(file, readFileSync(file, 'utf8').replaceAll('{{root}}', root))
+}

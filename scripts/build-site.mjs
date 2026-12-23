@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'rolldown'
 import { addDocsMenu, writeDocsPages } from './docs-pages.mjs'
 import { openExternalLinksInNewTab } from './external-links.mjs'
-import { addGithubLink } from './shared-parts.mjs'
+import { addGithubLink, fillRoot } from './shared-parts.mjs'
 import { versionAssets } from './version-assets.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -32,7 +32,10 @@ rmSync(output, { recursive: true, force: true })
 for (const page of pages) cpSync(join(root, 'site', page), join(output, page))
 for (const stylesheet of packageStylesheets) cpSync(join(root, stylesheet), join(output, stylesheet))
 writeDocsPages(root, output)
-for (const path of ['', 'playground/']) addDocsMenu(output, path)
+for (const path of ['', 'playground/']) {
+  addDocsMenu(output, path)
+  fillRoot(output, path)
+}
 addGithubLink(root, output)
 for (const [entry, bundle] of Object.entries(bundles)) {
   await build({
