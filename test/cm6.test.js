@@ -205,6 +205,8 @@ test('CodeMirror 6 dark theme colors keywords, types, numbers, comments and stri
   const doc = 'contract A { uint x = 1; /* c */ string s = "a"; }'
   const state = EditorState.create({ doc, extensions: [solidity(), solidityDark] })
   const colored = new Set()
-  highlightTree(syntaxTree(state), { style: (tags) => highlightingFor(state, tags) }, (from, to) => colored.add(doc.slice(from, to)))
+  highlightTree(syntaxTree(state), { style: (tags) => highlightingFor(state, tags) }, (from, to) =>
+    colored.add(doc.slice(from, to))
+  )
   for (const word of ['contract', 'uint', '1', '/* c */', '"a"']) assert.ok(colored.has(word), word)
 })

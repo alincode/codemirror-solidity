@@ -11,7 +11,16 @@ import { versionAssets } from './version-assets.mjs'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const output = process.argv[2] ?? join(root, '_site')
 
-const pages = ['index.html', 'style.css', 'main.js', 'nav-menu.js', 'playground/index.html', 'playground/codemirror.css', 'playground/playground.css', 'docs/docs.css']
+const pages = [
+  'index.html',
+  'style.css',
+  'main.js',
+  'nav-menu.js',
+  'playground/index.html',
+  'playground/codemirror.css',
+  'playground/playground.css',
+  'docs/docs.css',
+]
 const packageStylesheets = ['solidity.css', 'solidity-dark.css']
 const bundles = {
   'scripts/browser.js': 'solidity.js',

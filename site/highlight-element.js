@@ -11,5 +11,6 @@ export function highlightElement(element) {
     fragment.append(span)
   }
   const putBreak = () => fragment.append('\n')
-  if (highlightSource(element.textContent, element.dataset.language, putText, putBreak)) element.replaceChildren(fragment)
+  if (highlightSource(element.textContent, element.dataset.language, putText, putBreak))
+    element.replaceChildren(fragment)
 }

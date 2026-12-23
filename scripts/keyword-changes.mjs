@@ -28,7 +28,10 @@ function tableRows(markdown) {
       columns = null
       continue
     }
-    const cells = line.slice(1, -1).split('|').map((cell) => cell.trim())
+    const cells = line
+      .slice(1, -1)
+      .split('|')
+      .map((cell) => cell.trim())
     if (!columns) columns = cells
     else if (!/^[|\-: ]+$/.test(line)) {
       rows.push({ heading, ...Object.fromEntries(columns.map((column, index) => [column, cells[index]])) })
