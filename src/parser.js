@@ -395,7 +395,7 @@ function createParser() {
       return state.tokenize(stream, state)
     }
 
-    if (isVersion(stream, state)) return 'version'
+    if (isVersion(ch, stream, state)) return 'version'
 
     if (
       ch == '.' &&
@@ -722,12 +722,14 @@ function createParser() {
     return stream.match(new RegExp('^' + text.replace('.', '\\.') + '(?![\\w$])'))
   }
 
-  function isVersion(stream, state) {
+  function isVersion(ch, stream, state) {
     if (state.lastToken == 'pragma solidity') {
       state.lastToken = null
       return (
         !state.startOfLine &&
-        (stream.match(/[\^{0}][0-9\.]+/) || stream.match(/[\>\=]+?[\s]*[0-9\.]+[\s]*[\<]?[\s]*[0-9\.]+/))
+        ((/\d/.test(ch) && stream.match(/^\d*(\.\d+)+/)) ||
+          stream.match(/[\^{0}][0-9\.]+/) ||
+          stream.match(/[\>\=]+?[\s]*[0-9\.]+[\s]*[\<]?[\s]*[0-9\.]+/))
       )
     }
   }
