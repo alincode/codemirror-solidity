@@ -40,7 +40,9 @@
     "prepack": "npm run build",
     "test": "node --test test/*.test.js",
     "test:update": "UPDATE_SNAPSHOTS=1 node --test test/*.test.js",
-    "build:lezer": "lezer-generator lezer/solidity.grammar -o lezer/parser.mjs"
+    "build:lezer": "lezer-generator lezer/solidity.grammar -o lezer/parser.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [
     "solidity",
@@ -89,6 +91,7 @@
     "@lezer/lr": "^1.4.14",
     "codemirror": "^5.56.0",
     "markdown-it": "^15.2.0",
+    "prettier": "^3.10.3",
     "rolldown": "^1.5.1"
   },
   "peerDependenciesMeta": {
