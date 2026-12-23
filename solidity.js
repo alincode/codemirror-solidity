@@ -8699,7 +8699,7 @@
 					state.tokenize = tokenString(ch);
 					return state.tokenize(stream, state);
 				}
-				if (isVersion(stream, state)) return "version";
+				if (isVersion(ch, stream, state)) return "version";
 				if (ch == "." && keywordsMembersOfAddressType.some(function(item) {
 					return matchWholeWord(stream, item);
 				})) return "addressFunction";
@@ -8724,10 +8724,7 @@
 						return "comment";
 					}
 				}
-				if (isNegativeChar.test(ch)) {
-					if (isNumber(stream.peek(), stream)) return "number";
-					return "operator";
-				}
+				if (isNegativeChar.test(ch)) return "operator";
 				if (isOperatorChar.test(ch)) {
 					stream.eatWhile(isOperatorChar);
 					state.afterArrow = stream.current() == "=>";
@@ -8925,10 +8922,10 @@
 			function matchWholeWord(stream, text) {
 				return stream.match(new RegExp("^" + text.replace(".", "\\.") + "(?![\\w$])"));
 			}
-			function isVersion(stream, state) {
+			function isVersion(ch, stream, state) {
 				if (state.lastToken == "pragma solidity") {
 					state.lastToken = null;
-					return !state.startOfLine && (stream.match(/[\^{0}][0-9\.]+/) || stream.match(/[\>\=]+?[\s]*[0-9\.]+[\s]*[\<]?[\s]*[0-9\.]+/));
+					return !state.startOfLine && (/\d/.test(ch) && stream.match(/^\d*(\.\d+)+/) || stream.match(/[\^{0}][0-9\.]+/) || stream.match(/[\>\=]+?[\s]*[0-9\.]+[\s]*[\<]?[\s]*[0-9\.]+/));
 				}
 			}
 			function isNumber(ch, stream) {
