@@ -64,8 +64,7 @@ usingOperator { "+" | "-" | "*" | "/" | "%" | "&" | "|" | "^" | "~" | "==" | "!=
 
 ContractDeclaration {
   kw<"abstract">? (kw<"contract"> | kw<"interface"> | kw<"library">) TypeDefinition
-  StorageLayout?
-  Inheritance?
+  (StorageLayout Inheritance? | Inheritance StorageLayout?)?
   ContractBody
 }
 
@@ -153,7 +152,7 @@ FunctionDefinition { identifier }
 TypeDefinition { identifier }
 PropertyDefinition { identifier }
 ElementaryType { elementaryName }
-PayableType { ElementaryType kw<"payable"> }
+PayableType { ElementaryType !fnattr kw<"payable"> }
 
 MappingType { kw<"mapping"> "(" Type VariableDefinition? "=>" Type VariableDefinition? ")" }
 
@@ -204,7 +203,9 @@ ContinueStatement { kw<"continue"> ";" }
 UncheckedBlock { kw<"unchecked"> Block }
 ExpressionStatement { expression ";" }
 
-LocalDeclaration { expression kw<"payable">? DataLocation? VariableDefinition ("=" expression)? ";" }
+functionTypeOrArray { FunctionType | functionTypeOrArray "[" expression? "]" }
+
+LocalDeclaration { (expression | functionTypeOrArray) DataLocation? VariableDefinition ("=" expression)? ";" }
 
 // Expressions
 
@@ -216,6 +217,7 @@ expression[@isGroup=Expression] {
   VariableName |
   Builtin |
   ElementaryType |
+  PayableType |
   ParenthesizedExpression |
   TupleExpression |
   ArrayExpression |
@@ -240,7 +242,7 @@ Builtin {
 }
 
 unit<term> { @extend[@name=Unit]<identifier, term> }
-NumberWithUnit {
+NumberWithUnit[@dynamicPrecedence=1] {
   Number (
     unit<"wei"> | unit<"gwei"> | unit<"ether"> | unit<"finney"> | unit<"szabo"> |
     unit<"seconds"> | unit<"minutes"> | unit<"hours"> | unit<"days"> | unit<"weeks"> | unit<"years">
@@ -251,12 +253,14 @@ StringLiteral { stringPart (!call stringPart)* }
 stringPart { String | HexString | UnicodeString }
 
 ParenthesizedExpression { "(" expression ")" }
-TupleExpression { "(" tupleSlot ("," tupleSlot)+ ")" }
+TupleExpression { "(" (tupleSlot ("," tupleSlot)+ | expression DataLocation? VariableDefinition)? ")" }
 tupleSlot { (expression (DataLocation? VariableDefinition)?)? }
 ArrayExpression { "[" commaSep<expression> "]" }
-NewExpression { kw<"new"> !prefix expression }
+NewExpression { kw<"new"> !prefix (expression | createdFunctionType) }
+createdFunctionType[@name=FunctionType] { kw<"function"> ParameterList (!fnattr visMut)* (!fnattr Returns)? }
 
-MemberExpression { expression !member "." PropertyName }
+MemberExpression { expression !member "." (PropertyName | typeNamedProperty) }
+typeNamedProperty[@name=PropertyName] { elementaryName }
 IndexExpression { expression !member "[" (expression (":" expression?)? | ":" expression?)? "]" }
 CallExpression { expression !call ArgumentList | expression ~brace CallOptions (!call ArgumentList)? }
 CallOptions { "{" commaSep1<NamedArgument> "}" }
