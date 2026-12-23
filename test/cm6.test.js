@@ -97,6 +97,27 @@ contract A {
             e;
     }
 }`,
+  'a condition over several lines closes under its keyword': `
+contract A {
+    function f() public {
+        if (
+            a
+        ) {
+            b;
+        }
+    }
+}`,
+  'a statement that continues on the next line is indented': `
+contract A {
+    bytes32 constant H =
+        keccak256("x");
+    function f() public {
+        uint x = a ||
+            b;
+        return
+            x;
+    }
+}`,
   'bracketed expressions over several lines are indented': `
 contract A {
     function f() public {
@@ -127,6 +148,12 @@ for (const [name, sample] of Object.entries(indentationSamples)) {
     assert.equal(reindented.join('\n'), doc)
   })
 }
+
+test('CodeMirror 6 leaves the indentation of block comments alone', async () => {
+  const cm6 = await loadCodeMirror6()
+  const state = cm6.EditorState.create({ doc: 'contract A {\n  /**\n   * x\n   */\n}', extensions: [cm6.solidity()] })
+  assert.equal(cm6.getIndentation(state, state.doc.line(3).from), null)
+})
 
 test('CodeMirror 6 dark theme colors keywords, types, numbers, comments and strings', async () => {
   const { highlightTree } = await import('@lezer/highlight')
