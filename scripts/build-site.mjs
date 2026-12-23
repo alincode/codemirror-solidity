@@ -2,6 +2,7 @@ import { cpSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'rolldown'
+import { addPageMetadata } from './page-metadata.mjs'
 import { addDocsMenu, writeDocsPages } from './docs-pages.mjs'
 import { openExternalLinksInNewTab } from './external-links.mjs'
 import { addGithubLink, fillRoot } from './shared-parts.mjs'
@@ -46,3 +47,4 @@ for (const [entry, bundle] of Object.entries(bundles)) {
 }
 openExternalLinksInNewTab(output)
 versionAssets(output)
+addPageMetadata(root, output)

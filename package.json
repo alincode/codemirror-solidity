@@ -1,7 +1,7 @@
 {
   "name": "codemirror-solidity",
   "version": "0.5.0",
-  "description": "codemirror solidity mode",
+  "description": "Solidity syntax highlighting for CodeMirror 6 and CodeMirror 5",
   "files": [
     "index.js",
     "cm6.mjs",
@@ -46,7 +46,14 @@
   },
   "keywords": [
     "solidity",
-    "codemirror"
+    "codemirror",
+    "codemirror6",
+    "codemirror5",
+    "syntax-highlighting",
+    "lezer",
+    "ethereum",
+    "smart-contracts",
+    "editor"
   ],
   "author": {
     "name": "alincode",

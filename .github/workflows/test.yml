@@ -19,4 +19,6 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm test
+      - name: Check that lezer/parser.mjs matches the grammar
+        run: npm run build:lezer && git diff --exit-code lezer
       - run: scripts/check-install.sh
