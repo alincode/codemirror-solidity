@@ -433,10 +433,7 @@ function createParser() {
       }
     }
 
-    if (isNegativeChar.test(ch)) {
-      if (isNumber(stream.peek(), stream)) return 'number'
-      return 'operator'
-    }
+    if (isNegativeChar.test(ch)) return 'operator'
 
     if (isOperatorChar.test(ch)) {
       stream.eatWhile(isOperatorChar)
