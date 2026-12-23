@@ -36,3 +36,9 @@ test('abicoder and experimental pragmas are highlighted with their values', () =
 test('abicoder used as a name is not a keyword', () => {
   assert.doesNotMatch(styleOf('uint abicoder = 1;', 'abicoder')[0] ?? '', /\bkeyword\b/)
 })
+
+test('a pinned version without an operator is a version', () => {
+  for (const version of ['0.8.20', '0.4.0']) {
+    assert.deepEqual(styleOf(`pragma solidity ${version};`, version), ['version'])
+  }
+})
