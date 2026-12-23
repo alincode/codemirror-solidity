@@ -155,6 +155,48 @@ test('CodeMirror 6 leaves the indentation of block comments alone', async () => 
   assert.equal(cm6.getIndentation(state, state.doc.line(3).from), null)
 })
 
+test('CodeMirror 6 folds contracts, functions, structs, enums, import lists and block comments', async () => {
+  const cm6 = await loadCodeMirror6()
+  const { foldable } = await import('@codemirror/language')
+  const doc = `import {
+    A
+} from "a.sol";
+/**
+ * Doc
+ */
+contract C {
+    /*
+     * Note
+     */
+    struct S {
+        uint a;
+    }
+    enum E {
+        X
+    }
+    /// One line
+    function f() public {
+        g();
+    }
+}`
+  const state = cm6.EditorState.create({ doc, extensions: [cm6.solidity()] })
+  const folded = []
+  for (let number = 1; number <= state.doc.lines; number++) {
+    const line = state.doc.line(number)
+    const range = foldable(state, line.from, line.to)
+    if (range) folded.push(doc.slice(line.from, range.from).trim() + '…' + doc.slice(range.to).split('\n')[0])
+  }
+  assert.deepEqual(folded, [
+    'import {…} from "a.sol";',
+    '/*…*/',
+    'contract C {…}',
+    '/*…*/',
+    'struct S {…}',
+    'enum E {…}',
+    'function f() public {…}',
+  ])
+})
+
 test('CodeMirror 6 dark theme colors keywords, types, numbers, comments and strings', async () => {
   const { highlightTree } = await import('@lezer/highlight')
   const { syntaxTree, highlightingFor } = await import('@codemirror/language')

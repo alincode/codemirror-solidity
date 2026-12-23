@@ -1,6 +1,16 @@
 import { LRLanguage, LanguageSupport, indentNodeProp, foldNodeProp, foldInside, delimitedIndent, continuedIndent } from '@codemirror/language'
 import { parser } from './parser.mjs'
 
+function foldBraces(node) {
+  const open = node.getChild('{')
+  const close = node.getChild('}')
+  return open && close && { from: open.to, to: close.from }
+}
+
+function foldComment({ from, to }) {
+  return { from: from + '/*'.length, to: to - '*/'.length }
+}
+
 export const solidityLanguage = LRLanguage.define({
   name: 'solidity',
   parser: parser.configure({
@@ -19,6 +29,8 @@ export const solidityLanguage = LRLanguage.define({
       }),
       foldNodeProp.add({
         'ContractBody Block YulBlock': foldInside,
+        'StructDeclaration EnumDeclaration ImportDirective': foldBraces,
+        'BlockComment DocComment': foldComment,
       }),
     ],
   }),
