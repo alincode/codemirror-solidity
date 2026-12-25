@@ -8592,6 +8592,7 @@
 				false: true
 			};
 			let isOperatorChar = /[+\-*&^%:=<>!|\/~]/;
+			const assignmentOperator = /^([-+*/%&|^:]|<<|>>)?=$/;
 			let isNegativeChar = /[-]/;
 			let curPunc;
 			let curComment;
@@ -8667,6 +8668,13 @@
 			function definitionStyle(state) {
 				return state.context.kind ? fieldDefinition : definition;
 			}
+			const declarationKeywords = /* @__PURE__ */ new Set([
+				"function",
+				"constructor",
+				"modifier",
+				"fallback",
+				"receive"
+			]);
 			function trackDefinitions(stream, state, style) {
 				const text = stream.current();
 				if (state.bracketDepth) {
@@ -8704,6 +8712,7 @@
 					return matchWholeWord(stream, item);
 				})) return "addressFunction";
 				if (isNumber(ch, stream)) return "number";
+				if (ch == ":" && stream.eat("=")) return "operator";
 				if (/[\[\]{}\(\),;\:\.]/.test(ch)) return updateGarmmer(ch, state);
 				if (ch == "/") {
 					if (stream.eat("*")) {
@@ -8726,7 +8735,7 @@
 				}
 				if (isNegativeChar.test(ch)) return "operator";
 				if (isOperatorChar.test(ch)) {
-					stream.eatWhile(isOperatorChar);
+					while (!stream.match(/^\/[\/*]/, false) && stream.eat(isOperatorChar));
 					state.afterArrow = stream.current() == "=>";
 					return "operator";
 				}
@@ -8932,8 +8941,7 @@
 				if (/[\d\.]/.test(ch)) {
 					if (ch == ".") {
 						if (!stream.match(/^[0-9]+([eE][\-+]?[0-9]+)?/)) return false;
-					} else if (ch == "0") stream.match(/^[xX][0-9a-fA-F_]+/) || stream.match(/^0[0-7]+/);
-					else stream.match(/^[0-9_]*\.?[0-9_]*([eE][\-+]?[0-9_]+)?/);
+					} else if (!(ch == "0" && stream.match(/^[xX][0-9a-fA-F_]+/))) stream.match(/^[0-9_]*\.?[0-9_]*([eE][\-+]?[0-9_]+)?/);
 					return true;
 				}
 			}
@@ -8985,6 +8993,16 @@
 				curPunc = ch;
 				return null;
 			}
+			function trackBody(text, state) {
+				state.bodyExpected = text == "else" || text == "do";
+				const condition = state.condition;
+				if (condition) {
+					if (text == ")" && state.context == condition) {
+						state.bodyExpected = true;
+						state.condition = null;
+					} else if ((text == "{" || text == ";") && state.context == condition) state.condition = null;
+				} else if (text == "if" || text == "for" || text == "while") state.condition = state.context;
+			}
 			function Context(indented, column, type, align, prev) {
 				this.indented = indented;
 				this.column = column;
@@ -9000,6 +9018,14 @@
 				let t = state.context.type;
 				if (t == ")" || t == "]" || t == "}") state.indented = state.context.indented;
 				return state.context = state.context.prev;
+			}
+			function trackHeader(text, state) {
+				const context = state.context;
+				if ((context.type == "}" && context.kind != "enum" || context.type == "top") && declarationKeywords.has(text)) state.header = {
+					context,
+					indented: state.indented
+				};
+				else if (state.header && state.header.context == context && (text == "{" || text == ";")) state.header = null;
 			}
 			return {
 				startState: function(indentUnit, basecolumn) {
@@ -9038,11 +9064,15 @@
 					style = typeInformationMember(stream.current(), style, state);
 					if (style == "keyword") style = keywordStyle(stream.current(), state);
 					style = trackDefinitions(stream, state, style);
+					state.valueExpected = assignmentOperator.test(stream.current());
 					if (ctx.align == null) ctx.align = true;
+					const header = state.header;
+					trackHeader(stream.current(), state);
 					if (curPunc == "{") {
 						pushContext(state, stream.column(), "}");
 						state.context.kind = state.blockKind;
 						state.blockKind = null;
+						if (header && header.context == ctx) state.context.indented = header.indented;
 						if (state.assemblyPending) {
 							state.context.assembly = true;
 							state.assemblyPending = false;
@@ -9057,17 +9087,21 @@
 						popContext(state);
 						if (ctx.mapping && curPunc == ")") state.nameExpected = true;
 					}
+					trackBody(stream.current(), state);
 					state.startOfLine = false;
 					return style;
 				},
 				indent: function(state, textAfter) {
 					if (state.tokenize != tokenBase && state.tokenize != null) return null;
+					if (state.bodyExpected && !/^\{/.test(textAfter)) return state.indented + state.indentUnit;
 					let ctx = state.context, firstChar = textAfter && textAfter.charAt(0);
+					if (state.valueExpected) return state.indented + state.indentUnit;
 					if (ctx.type == "case" && /^(?:case|default)\b/.test(textAfter)) {
 						state.context.type = "}";
 						return ctx.indented;
 					}
 					let closing = firstChar == ctx.type;
+					if (state.header && state.header.context == ctx && firstChar != "{" && !closing) return state.header.indented + state.indentUnit;
 					if (ctx.align) return ctx.column + (closing ? 0 : 1);
 					else return ctx.indented + (closing ? 0 : state.indentUnit);
 				}

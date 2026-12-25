@@ -1,6 +1,6 @@
 {
   "name": "codemirror-solidity",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Solidity syntax highlighting for CodeMirror 6 and CodeMirror 5",
   "files": [
     "index.js",
