@@ -59,8 +59,7 @@
 33	keyword control	assembly
 33	-	{
 33	variable	codehash
-33	-	:
-33	operator	=
+33	operator	:=
 33	builtin	extcodehash
 33	-	(
 33	variable	account

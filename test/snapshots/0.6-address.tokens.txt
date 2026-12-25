@@ -55,8 +55,7 @@
 35	keyword control	assembly
 35	-	{
 35	variable	size
-35	-	:
-35	operator	=
+35	operator	:=
 35	builtin	extcodesize
 35	-	(
 35	variable	account
@@ -615,8 +614,7 @@
 182	-	{
 183	keyword	let
 183	variable def	returndata_size
-183	-	:
-183	operator	=
+183	operator	:=
 183	builtin	mload
 183	-	(
 183	variable	returndata

@@ -57,8 +57,7 @@
 32	comment	// out and outsize are 0 because we don't know the size yet.
 33	keyword	let
 33	variable def	result
-33	-	:
-33	operator	=
+33	operator	:=
 33	builtin	delegatecall
 33	-	(
 33	builtin	gas
