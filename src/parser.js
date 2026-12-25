@@ -289,6 +289,7 @@ function createParser() {
   }
 
   let isOperatorChar = /[+\-*&^%:=<>!|\/~]/
+  const assignmentOperator = /^([-+*/%&|^:]|<<|>>)?=$/
   let isNegativeChar = /[-]/
 
   let curPunc
@@ -829,8 +830,6 @@ function createParser() {
     if (t == ')' || t == ']' || t == '}') state.indented = state.context.indented
     return (state.context = state.context.prev)
   }
-
-  const assignmentOperator = /^([-+*/%&|^:]|<<|>>)?=$/
 
   // Interface
   return {
