@@ -289,6 +289,7 @@ function createParser() {
   }
 
   let isOperatorChar = /[+\-*&^%:=<>!|\/~]/
+  const assignmentOperator = /^([-+*/%&|^:]|<<|>>)?=$/
   let isNegativeChar = /[-]/
 
   let curPunc
@@ -903,6 +904,7 @@ function createParser() {
       style = typeInformationMember(stream.current(), style, state)
       if (style == 'keyword') style = keywordStyle(stream.current(), state)
       style = trackDefinitions(stream, state, style)
+      state.valueExpected = assignmentOperator.test(stream.current())
       if (ctx.align == null) ctx.align = true
       const header = state.header
       trackHeader(stream.current(), state)
@@ -936,6 +938,7 @@ function createParser() {
       if (state.bodyExpected && !/^\{/.test(textAfter)) return state.indented + state.indentUnit
       let ctx = state.context,
         firstChar = textAfter && textAfter.charAt(0)
+      if (state.valueExpected) return state.indented + state.indentUnit
       if (ctx.type == 'case' && /^(?:case|default)\b/.test(textAfter)) {
         state.context.type = '}'
         return ctx.indented
