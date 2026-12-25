@@ -34,6 +34,20 @@ test('CodeMirror 6 indents the line after an opening brace', async () => {
 })
 
 const indentationSamples = {
+  'struct literals and named arguments are indented like a block': `
+contract A {
+    function f() public {
+        S memory s = S({
+            a: 1
+        });
+        g(1, S({
+            a: 1
+        }), 2);
+        emit E(S({
+            a: 1
+        }));
+    }
+}`,
   'a closing parenthesis lines up with the line that opened it': `
 contract A {
     function f(
