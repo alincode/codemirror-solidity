@@ -436,7 +436,7 @@ function createParser() {
     if (isNegativeChar.test(ch)) return 'operator'
 
     if (isOperatorChar.test(ch)) {
-      stream.eatWhile(isOperatorChar)
+      while (!stream.match(/^\/[\/*]/, false) && stream.eat(isOperatorChar));
       state.afterArrow = stream.current() == '=>'
       return 'operator'
     }
