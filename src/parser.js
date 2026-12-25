@@ -874,6 +874,7 @@ function createParser() {
       style = typeInformationMember(stream.current(), style, state)
       if (style == 'keyword') style = keywordStyle(stream.current(), state)
       style = trackDefinitions(stream, state, style)
+      state.valueExpected = stream.current() == '='
       if (ctx.align == null) ctx.align = true
 
       if (curPunc == '{') {
@@ -902,6 +903,7 @@ function createParser() {
       if (state.tokenize != tokenBase && state.tokenize != null) return null
       let ctx = state.context,
         firstChar = textAfter && textAfter.charAt(0)
+      if (state.valueExpected) return state.indented + state.indentUnit
       if (ctx.type == 'case' && /^(?:case|default)\b/.test(textAfter)) {
         state.context.type = '}'
         return ctx.indented
