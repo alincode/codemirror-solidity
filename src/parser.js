@@ -736,9 +736,7 @@ function createParser() {
       if (ch == '.') {
         // A `.` that is not followed by a digit is a member access, not a number.
         if (!stream.match(/^[0-9]+([eE][\-+]?[0-9]+)?/)) return false
-      } else if (ch == '0') {
-        stream.match(/^[xX][0-9a-fA-F_]+/) || stream.match(/^0[0-7]+/)
-      } else {
+      } else if (!(ch == '0' && stream.match(/^[xX][0-9a-fA-F_]+/))) {
         stream.match(/^[0-9_]*\.?[0-9_]*([eE][\-+]?[0-9_]+)?/)
       }
       return true
