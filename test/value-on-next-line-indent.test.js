@@ -24,3 +24,12 @@ test('a value on the line after = is indented one level', () => {
     lines.map((line) => line.length - line.trimStart().length)
   )
 })
+
+test('the value of a compound or assembly assignment is indented too', () => {
+  for (const operator of ['+=', '<<=', ':=']) {
+    const indents = indentation(`x ${operator}\n    y`).trim().split('\n')
+    assert.equal(indents[1], '2\t4', operator)
+  }
+  const comparison = indentation('x <=\ny').trim().split('\n')
+  assert.equal(comparison[1], '2\t0')
+})

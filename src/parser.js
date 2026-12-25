@@ -830,6 +830,8 @@ function createParser() {
     return (state.context = state.context.prev)
   }
 
+  const assignmentOperator = /^([-+*/%&|^:]|<<|>>)?=$/
+
   // Interface
   return {
     startState: function (indentUnit, basecolumn) {
@@ -874,7 +876,7 @@ function createParser() {
       style = typeInformationMember(stream.current(), style, state)
       if (style == 'keyword') style = keywordStyle(stream.current(), state)
       style = trackDefinitions(stream, state, style)
-      state.valueExpected = stream.current() == '='
+      state.valueExpected = assignmentOperator.test(stream.current())
       if (ctx.align == null) ctx.align = true
 
       if (curPunc == '{') {
