@@ -14,6 +14,5 @@ const numbersOf = (source) =>
     .map(([, text]) => text)
 
 test('a number starting with 0 is not split', () => {
-  for (const number of ['0', '0.5', '0.5e-3', '0e5', '0xAb_cd'])
-    assert.deepEqual(numbersOf(`x = ${number};`), [number])
+  for (const number of ['0', '0.5', '0.5e-3', '0e5', '0xAb_cd']) assert.deepEqual(numbersOf(`x = ${number};`), [number])
 })
