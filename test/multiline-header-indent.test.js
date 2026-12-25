@@ -40,3 +40,17 @@ test('a multi-line function header keeps its indentation', () => {
     '}',
   ])
 })
+
+test('an enum value named like a declaration does not open a header', () => {
+  assertKeepsIndentation([
+    'contract C {',
+    '    enum Kind {',
+    '        fallback,',
+    '        other',
+    '    }',
+    '    function f()',
+    '        public',
+    '    {}',
+    '}',
+  ])
+})

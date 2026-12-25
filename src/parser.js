@@ -836,10 +836,11 @@ function createParser() {
   // `returns` written on their own lines can be indented under it.
   function trackHeader(text, state) {
     const context = state.context
-    if (state.header) {
-      if (state.header.context == context && (text == '{' || text == ';')) state.header = null
-    } else if (declarationKeywords.has(text) && (context.type == '}' || context.type == 'top')) {
+    const atDeclaration = (context.type == '}' && context.kind != 'enum') || context.type == 'top'
+    if (atDeclaration && declarationKeywords.has(text)) {
       state.header = { context, indented: state.indented }
+    } else if (state.header && state.header.context == context && (text == '{' || text == ';')) {
+      state.header = null
     }
   }
 
