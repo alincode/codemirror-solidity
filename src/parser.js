@@ -407,6 +407,8 @@ function createParser() {
 
     if (isNumber(ch, stream)) return 'number'
 
+    if (ch == ':' && stream.eat('=')) return 'operator'
+
     if (/[\[\]{}\(\),;\:\.]/.test(ch)) {
       return updateGarmmer(ch, state)
     }
