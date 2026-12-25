@@ -9,6 +9,14 @@ import {
 } from '@codemirror/language'
 import { parser } from './parser.mjs'
 
+const parenthesized = delimitedIndent({ closing: ')' })
+const namedArguments = delimitedIndent({ closing: '}', align: false })
+
+function argumentIndent(context) {
+  if (!context.node.getChild('{')) return parenthesized(context)
+  return /^\s*\)/.test(context.textAfter) ? context.baseIndent : namedArguments(context)
+}
+
 function foldBraces(node) {
   const open = node.getChild('{')
   const close = node.getChild('}')
@@ -26,7 +34,8 @@ export const solidityLanguage = LRLanguage.define({
       indentNodeProp.add({
         'ContractBody Block YulBlock CallOptions': delimitedIndent({ closing: '}' }),
         'StructDeclaration EnumDeclaration ImportDirective': delimitedIndent({ closing: '}', align: false }),
-        'ParameterList ArgumentList ParenthesizedExpression TupleExpression': delimitedIndent({ closing: ')' }),
+        'ParameterList ParenthesizedExpression TupleExpression': parenthesized,
+        ArgumentList: argumentIndent,
         ArrayExpression: delimitedIndent({ closing: ']' }),
         'FunctionDeclaration ConstructorDeclaration SpecialFunctionDeclaration ModifierDeclaration': continuedIndent({
           except: /^\s*\{/,
