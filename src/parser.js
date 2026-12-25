@@ -830,6 +830,21 @@ function createParser() {
     return (state.context = state.context.prev)
   }
 
+  // `if`, `for`, `while`, `else` and `do` may be followed by a body without
+  // braces, which is indented one level.
+  function trackBody(text, state) {
+    state.bodyExpected = text == 'else' || text == 'do'
+    const condition = state.condition
+    if (condition) {
+      if (text == ')' && state.context == condition) {
+        state.bodyExpected = true
+        state.condition = null
+      } else if ((text == '{' || text == ';') && state.context == condition) state.condition = null
+    } else if (text == 'if' || text == 'for' || text == 'while') {
+      state.condition = state.context
+    }
+  }
+
   // Interface
   return {
     startState: function (indentUnit, basecolumn) {
@@ -875,6 +890,7 @@ function createParser() {
       if (style == 'keyword') style = keywordStyle(stream.current(), state)
       style = trackDefinitions(stream, state, style)
       if (ctx.align == null) ctx.align = true
+      const text = stream.current()
 
       if (curPunc == '{') {
         pushContext(state, stream.column(), '}')
@@ -894,6 +910,7 @@ function createParser() {
         popContext(state)
         if (ctx.mapping && curPunc == ')') state.nameExpected = true
       }
+      trackBody(text, state)
       state.startOfLine = false
       return style
     },
@@ -907,6 +924,7 @@ function createParser() {
         return ctx.indented
       }
       let closing = firstChar == ctx.type
+      if (state.bodyExpected && firstChar != '{') return state.indented + state.indentUnit
       if (ctx.align) return ctx.column + (closing ? 0 : 1)
       else return ctx.indented + (closing ? 0 : state.indentUnit)
     },
