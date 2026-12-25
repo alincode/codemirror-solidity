@@ -358,6 +358,8 @@ function createParser() {
     return state.context.kind ? fieldDefinition : definition
   }
 
+  const declarationKeywords = new Set(['function', 'constructor', 'modifier', 'fallback', 'receive'])
+
   function trackDefinitions(stream, state, style) {
     const text = stream.current()
     if (state.bracketDepth) {
@@ -830,6 +832,18 @@ function createParser() {
     return (state.context = state.context.prev)
   }
 
+  // A declaration stays open until its body or `;`, so that the modifiers and
+  // `returns` written on their own lines can be indented under it.
+  function trackHeader(text, state) {
+    const context = state.context
+    const atDeclaration = (context.type == '}' && context.kind != 'enum') || context.type == 'top'
+    if (atDeclaration && declarationKeywords.has(text)) {
+      state.header = { context, indented: state.indented }
+    } else if (state.header && state.header.context == context && (text == '{' || text == ';')) {
+      state.header = null
+    }
+  }
+
   // Interface
   return {
     startState: function (indentUnit, basecolumn) {
@@ -875,11 +889,14 @@ function createParser() {
       if (style == 'keyword') style = keywordStyle(stream.current(), state)
       style = trackDefinitions(stream, state, style)
       if (ctx.align == null) ctx.align = true
+      const header = state.header
+      trackHeader(stream.current(), state)
 
       if (curPunc == '{') {
         pushContext(state, stream.column(), '}')
         state.context.kind = state.blockKind
         state.blockKind = null
+        if (header && header.context == ctx) state.context.indented = header.indented
         if (state.assemblyPending) {
           state.context.assembly = true
           state.assemblyPending = false
@@ -907,6 +924,8 @@ function createParser() {
         return ctx.indented
       }
       let closing = firstChar == ctx.type
+      if (state.header && state.header.context == ctx && firstChar != '{' && !closing)
+        return state.header.indented + state.indentUnit
       if (ctx.align) return ctx.column + (closing ? 0 : 1)
       else return ctx.indented + (closing ? 0 : state.indentUnit)
     },
