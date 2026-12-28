@@ -211,7 +211,7 @@
 24	punctuation	,
 24	typeName	B
 24	punctuation	)
-24	typeName	onlyOwner
+24	variableName	onlyOwner
 24	keyword	returns
 24	punctuation	(
 24	typeName	uint

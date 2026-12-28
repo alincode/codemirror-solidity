@@ -55,13 +55,13 @@
 32	typeName	uint
 32	variableName definition	_daylimit
 32	punctuation	)
-33	typeName	Shareable
+33	variableName	Shareable
 33	punctuation	(
 33	variableName	_owners
 33	punctuation	,
 33	variableName	_required
 33	punctuation	)
-34	typeName	DayLimit
+34	variableName	DayLimit
 34	punctuation	(
 34	variableName	_daylimit
 34	punctuation	)
@@ -75,7 +75,7 @@
 40	typeName	address
 40	variableName definition	_to
 40	punctuation	)
-40	typeName	onlymanyowners
+40	variableName	onlymanyowners
 40	punctuation	(
 40	variableName2	sha3
 40	punctuation	(
@@ -135,7 +135,7 @@
 55	variableName definition	_data
 55	punctuation	)
 55	keyword	external
-55	typeName	onlyOwner
+55	variableName	onlyOwner
 55	keyword	returns
 55	punctuation	(
 55	typeName	bytes32
@@ -264,7 +264,7 @@
 77	typeName	bytes32
 77	variableName definition	_h
 77	punctuation	)
-77	typeName	onlymanyowners
+77	variableName	onlymanyowners
 77	punctuation	(
 77	variableName	_h
 77	punctuation	)
