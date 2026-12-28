@@ -178,6 +178,7 @@ statement[@isGroup=Statement] {
   ThrowStatement |
   AssemblyStatement |
   UncheckedBlock |
+  PlaceholderStatement |
   BreakStatement |
   ContinueStatement |
   LocalDeclaration |
@@ -201,6 +202,7 @@ ThrowStatement { kw<"throw"> ";" }
 BreakStatement { kw<"break"> ";" }
 ContinueStatement { kw<"continue"> ";" }
 UncheckedBlock { kw<"unchecked"> Block }
+PlaceholderStatement[@dynamicPrecedence=1] { ckw<"_"> ";" }
 ExpressionStatement { expression ";" }
 
 functionTypeOrArray { FunctionType | functionTypeOrArray "[" expression? "]" }
@@ -217,6 +219,7 @@ expression[@isGroup=Expression] {
   VariableName |
   Builtin |
   GlobalObject |
+  YulBuiltin |
   ElementaryType |
   PayableType |
   ParenthesizedExpression |
@@ -240,8 +243,11 @@ Boolean { @specialize[@name=BooleanLiteral]<identifier, "true"> | @specialize[@n
 
 Builtin[@dynamicPrecedence=1] {
   ckw<"this"> | ckw<"super"> |
-  ckw<"type"> | ckw<"now"> | ckw<"sha3"> | ckw<"suicide">
+  ckw<"type"> | ckw<"now"> | ckw<"sha3"> | ckw<"suicide"> |
+  ckw<"require"> | ckw<"assert"> | ckw<"keccak256"> | ckw<"sha256"> | ckw<"ripemd160"> | ckw<"ecrecover"> | ckw<"addmod"> | ckw<"mulmod"> | ckw<"gasleft"> | ckw<"blockhash"> | ckw<"blobhash"> | ckw<"selfdestruct">
 }
+
+YulBuiltin { yulBuiltinName }
 
 GlobalObject[@name=Builtin, @dynamicPrecedence=1] { ckw<"msg"> | ckw<"block"> | ckw<"tx"> | ckw<"abi"> }
 
@@ -387,7 +393,9 @@ commaSep1<content> { content ("," content)* }
   @precedence { HexString, UnicodeString, identifier }
 }
 
-@external specialize {identifier} specializeElementary from "./tokens.mjs" { elementaryName }
+@external specialize {identifier} specializeIdentifier from "./tokens.mjs" { elementaryName, yulBuiltinName }
+
+@context assemblyDepth from "./tokens.mjs"
 
 @external propSource solidityHighlighting from "./highlight.mjs"
 

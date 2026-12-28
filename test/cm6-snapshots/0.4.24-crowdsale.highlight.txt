@@ -83,13 +83,13 @@
 60	punctuation	)
 60	keyword	public
 60	punctuation	{
-61	variableName	require
+61	variableName2	require
 61	punctuation	(
 61	variableName	_rate
 61	number	0
 61	punctuation	)
 61	punctuation	;
-62	variableName	require
+62	variableName2	require
 62	punctuation	(
 62	variableName	_wallet
 62	typeName	address
@@ -98,7 +98,7 @@
 62	punctuation	)
 62	punctuation	)
 62	punctuation	;
-63	variableName	require
+63	variableName2	require
 63	punctuation	(
 63	variableName	_token
 63	typeName	address
@@ -230,7 +230,7 @@
 125	punctuation	)
 126	keyword	internal
 127	punctuation	{
-128	variableName	require
+128	variableName2	require
 128	punctuation	(
 128	variableName	_beneficiary
 128	typeName	address
@@ -239,7 +239,7 @@
 128	punctuation	)
 128	punctuation	)
 128	punctuation	;
-129	variableName	require
+129	variableName2	require
 129	punctuation	(
 129	variableName	_weiAmount
 129	number	0

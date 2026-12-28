@@ -135,11 +135,17 @@ for (const word of new Set(words.filter((word) => !reservedOnly.includes(word)))
   })
 }
 
-// CodeMirror 6 colors a built-in like any other function, so this only checks that
-// the grammar parses each one. `return` is a statement, covered above.
 for (const word of official.yulBuiltins.filter((word) => word !== 'return')) {
-  test(`${official.version} Yul built-in function parses in CodeMirror 6: ${word}`, async () => {
-    const { errors } = await highlight(assembly(`pop(${word}())`))
+  test(`${official.version} Yul built-in function is highlighted in CodeMirror 6: ${word}`, async () => {
+    const { ranges, errors } = await highlight(assembly(`pop(${word}())`))
     assert.equal(errors, 0)
+    const range = ranges.find(({ text }) => text === word)
+    assert.match(String(range?.classes), /tok-variableName2\b/)
   })
 }
+
+test('a Yul built-in name stays an ordinary function name outside assembly', async () => {
+  const { ranges } = await highlight(`${assembly('pop(add(1, 2))')} ${contract('function g() { add(1, 2); }')}`)
+  const classes = ranges.filter(({ text }) => text === 'add').map((range) => range.classes)
+  assert.deepEqual(classes, ['tok-variableName2', 'tok-variableName'])
+})

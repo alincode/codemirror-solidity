@@ -36,7 +36,7 @@
 33	keyword	assembly
 33	punctuation	{
 33	variableName	codehash
-33	variableName	extcodehash
+33	variableName2	extcodehash
 33	punctuation	(
 33	variableName	account
 33	punctuation	)
@@ -88,7 +88,7 @@
 65	punctuation	)
 65	keyword	internal
 65	punctuation	{
-66	variableName	require
+66	variableName2	require
 66	punctuation	(
 66	typeName	address
 66	punctuation	(
@@ -119,7 +119,7 @@
 69	string	""
 69	punctuation	)
 69	punctuation	;
-70	variableName	require
+70	variableName2	require
 70	punctuation	(
 70	variableName	success
 70	punctuation	,

@@ -26,13 +26,13 @@
 26	comment	// Copy msg.data. We take full control of memory in this inline assembly
 27	comment	// block because it will not return to Solidity code. We overwrite the
 28	comment	// Solidity scratch pad at memory position 0.
-29	variableName	calldatacopy
+29	variableName2	calldatacopy
 29	punctuation	(
 29	number	0
 29	punctuation	,
 29	number	0
 29	punctuation	,
-29	variableName	calldatasize
+29	variableName2	calldatasize
 29	punctuation	(
 29	punctuation	)
 29	punctuation	)
@@ -40,9 +40,9 @@
 32	comment	// out and outsize are 0 because we don't know the size yet.
 33	keyword	let
 33	variableName definition	result
-33	variableName	delegatecall
+33	variableName2	delegatecall
 33	punctuation	(
-33	variableName	gas
+33	variableName2	gas
 33	punctuation	(
 33	punctuation	)
 33	punctuation	,
@@ -50,7 +50,7 @@
 33	punctuation	,
 33	number	0
 33	punctuation	,
-33	variableName	calldatasize
+33	variableName2	calldatasize
 33	punctuation	(
 33	punctuation	)
 33	punctuation	,
@@ -59,13 +59,13 @@
 33	number	0
 33	punctuation	)
 35	comment	// Copy the returned data.
-36	variableName	returndatacopy
+36	variableName2	returndatacopy
 36	punctuation	(
 36	number	0
 36	punctuation	,
 36	number	0
 36	punctuation	,
-36	variableName	returndatasize
+36	variableName2	returndatasize
 36	punctuation	(
 36	punctuation	)
 36	punctuation	)
@@ -75,11 +75,11 @@
 40	keyword	case
 40	number	0
 40	punctuation	{
-41	variableName	revert
+41	variableName2	revert
 41	punctuation	(
 41	number	0
 41	punctuation	,
-41	variableName	returndatasize
+41	variableName2	returndatasize
 41	punctuation	(
 41	punctuation	)
 41	punctuation	)
@@ -90,7 +90,7 @@
 44	punctuation	(
 44	number	0
 44	punctuation	,
-44	variableName	returndatasize
+44	variableName2	returndatasize
 44	punctuation	(
 44	punctuation	)
 44	punctuation	)

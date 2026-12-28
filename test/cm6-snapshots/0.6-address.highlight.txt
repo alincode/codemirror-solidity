@@ -33,7 +33,7 @@
 35	keyword	assembly
 35	punctuation	{
 35	variableName	size
-35	variableName	extcodesize
+35	variableName2	extcodesize
 35	punctuation	(
 35	variableName	account
 35	punctuation	)
@@ -56,7 +56,7 @@
 55	punctuation	)
 55	keyword	internal
 55	punctuation	{
-56	variableName	require
+56	variableName2	require
 56	punctuation	(
 56	typeName	address
 56	punctuation	(
@@ -86,7 +86,7 @@
 59	string	""
 59	punctuation	)
 59	punctuation	;
-60	variableName	require
+60	variableName2	require
 60	punctuation	(
 60	variableName	success
 60	punctuation	,
@@ -217,7 +217,7 @@
 116	keyword	memory
 116	punctuation	)
 116	punctuation	{
-117	variableName	require
+117	variableName2	require
 117	punctuation	(
 117	typeName	address
 117	punctuation	(
@@ -230,7 +230,7 @@
 117	string	"Address: insufficient balance for call"
 117	punctuation	)
 117	punctuation	;
-118	variableName	require
+118	variableName2	require
 118	punctuation	(
 118	variableName	isContract
 118	punctuation	(
@@ -324,7 +324,7 @@
 141	keyword	memory
 141	punctuation	)
 141	punctuation	{
-142	variableName	require
+142	variableName2	require
 142	punctuation	(
 142	variableName	isContract
 142	punctuation	(
@@ -412,7 +412,7 @@
 165	keyword	memory
 165	punctuation	)
 165	punctuation	{
-166	variableName	require
+166	variableName2	require
 166	punctuation	(
 166	variableName	isContract
 166	punctuation	(
@@ -497,13 +497,13 @@
 182	punctuation	{
 183	keyword	let
 183	variableName definition	returndata_size
-183	variableName	mload
+183	variableName2	mload
 183	punctuation	(
 183	variableName	returndata
 183	punctuation	)
-184	variableName	revert
+184	variableName2	revert
 184	punctuation	(
-184	variableName	add
+184	variableName2	add
 184	punctuation	(
 184	number	32
 184	punctuation	,

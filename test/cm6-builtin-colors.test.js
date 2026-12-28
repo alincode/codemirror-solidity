@@ -29,3 +29,20 @@ for (const word of ['msg', 'sender', 'block', 'chainid', 'tx', 'origin', 'abi', 
     assert.deepEqual(await colorsOf(word), { light: true, dark: true })
   })
 }
+
+const functions =
+  'require assert keccak256 sha256 ripemd160 ecrecover addmod mulmod gasleft blockhash blobhash selfdestruct'
+
+for (const name of functions.split(' ')) {
+  test(`CodeMirror 6 colors the built-in function ${name}`, async () => {
+    const { defaultHighlightStyle } = await import('@codemirror/language')
+    const { highlightTree } = await import('@lezer/highlight')
+    const { solidityLanguage } = await import('../cm6.mjs')
+    const code = `contract C { function f() public { ${name}(a); } }`
+    const colored = []
+    highlightTree(solidityLanguage.parser.parse(code), defaultHighlightStyle, (from, to) => {
+      colored.push(code.slice(from, to))
+    })
+    assert.ok(colored.includes(name))
+  })
+}
