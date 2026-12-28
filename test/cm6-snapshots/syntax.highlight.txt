@@ -154,7 +154,7 @@
 20	punctuation	(
 20	punctuation	)
 20	punctuation	{
-20	variableName	require
+20	variableName2	require
 20	punctuation	(
 20	variableName2	msg
 20	punctuation	.
@@ -445,12 +445,12 @@
 39	punctuation	{
 40	keyword	let
 40	variableName definition	p
-40	variableName	mload
+40	variableName2	mload
 40	punctuation	(
 40	number	0x40
 40	punctuation	)
 41	keyword	switch
-41	variableName	calldataload
+41	variableName2	calldataload
 41	punctuation	(
 41	number	0
 41	punctuation	)
@@ -461,7 +461,7 @@
 41	punctuation	}
 41	keyword	default
 41	punctuation	{
-41	variableName	revert
+41	variableName2	revert
 41	punctuation	(
 41	number	0
 41	punctuation	,
@@ -474,7 +474,7 @@
 42	variableName definition	i
 42	number	0
 42	punctuation	}
-42	variableName	lt
+42	variableName2	lt
 42	punctuation	(
 42	variableName	i
 42	punctuation	,
@@ -482,7 +482,7 @@
 42	punctuation	)
 42	punctuation	{
 42	variableName	i
-42	variableName	add
+42	variableName2	add
 42	punctuation	(
 42	variableName	i
 42	punctuation	,
@@ -490,7 +490,7 @@
 42	punctuation	)
 42	punctuation	}
 42	punctuation	{
-42	variableName	sstore
+42	variableName2	sstore
 42	punctuation	(
 42	variableName	i
 42	punctuation	,
@@ -629,9 +629,9 @@
 59	keyword	assembly
 59	punctuation	{
 59	variableName	loop
-59	variableName	sub
+59	variableName2	sub
 59	punctuation	(
-59	variableName	gas
+59	variableName2	gas
 59	punctuation	,
 59	number	1
 59	punctuation	)
