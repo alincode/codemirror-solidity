@@ -1,7 +1,7 @@
 import { styleTags, tags as t } from '@lezer/highlight'
 
 export const solidityHighlighting = styleTags({
-  'pragma import using as from global layout at': t.moduleKeyword,
+  'pragma import using as from global layout at PragmaName': t.moduleKeyword,
   'contract interface library abstract struct enum event error modifier function constructor fallback receive type':
     t.definitionKeyword,
   'if else for while do try catch return emit revert throw break continue unchecked assembly new delete is returns':
@@ -17,7 +17,7 @@ export const solidityHighlighting = styleTags({
   'addmod mulmod gasleft blockhash blobhash selfdestruct': t.standard(t.special(t.variableName)),
   'this super': t.self,
   ElementaryType: t.typeName,
-  'UserType PragmaName': t.typeName,
+  UserType: t.typeName,
   'FunctionDeclaration/ModifierInvocation/TypePath/UserType': t.function(t.variableName),
   'SpecialFunctionDeclaration/ModifierInvocation/TypePath/UserType': t.function(t.variableName),
   'ImportedName/VariableName': t.typeName,

@@ -2,7 +2,7 @@
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.4.2/contracts/utils/Address.sol
 3	comment	// SPDX-License-Identifier: MIT
 5	keyword	pragma
-5	typeName	solidity
+5	keyword	solidity
 5	string2	>=0.6.2 <0.8.0
 5	punctuation	;
 7	comment	/**\n * 

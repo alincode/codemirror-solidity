@@ -4,7 +4,7 @@
 4	comment	// SPDX-License-Identifier: MIT
 5	comment	// OpenZeppelin Contracts (last updated v5.5.0) (interfaces/draft-IERC6093.sol)
 7	keyword	pragma
-7	typeName	solidity
+7	keyword	solidity
 7	string2	>=0.8.4
 7	punctuation	;
 9	comment	/**\n * 

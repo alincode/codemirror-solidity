@@ -3,7 +3,7 @@
 3	comment	// SPDX-License-Identifier: MIT
 4	comment	// OpenZeppelin Contracts (last updated v4.6.0) (proxy/Proxy.sol)
 6	keyword	pragma
-6	typeName	solidity
+6	keyword	solidity
 6	string2	^0.8.0
 6	punctuation	;
 8	comment	/**\n * 

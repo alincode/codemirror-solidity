@@ -1,7 +1,7 @@
 1	comment	// Copied from OpenZeppelin Contracts v1.12.0 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v1.12.0/contracts/crowdsale/Crowdsale.sol
 3	keyword	pragma
-3	typeName	solidity
+3	keyword	solidity
 3	string2	^0.4.24
 3	punctuation	;
 5	keyword	import

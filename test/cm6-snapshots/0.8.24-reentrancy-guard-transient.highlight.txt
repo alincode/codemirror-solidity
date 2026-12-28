@@ -3,7 +3,7 @@
 3	comment	// SPDX-License-Identifier: MIT
 4	comment	// OpenZeppelin Contracts (last updated v5.5.0) (utils/ReentrancyGuardTransient.sol)
 6	keyword	pragma
-6	typeName	solidity
+6	keyword	solidity
 6	string2	^0.8.24
 6	punctuation	;
 8	keyword	import

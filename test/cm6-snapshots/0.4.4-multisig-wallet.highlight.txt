@@ -1,7 +1,7 @@
 1	comment	// Copied from OpenZeppelin Contracts v1.0.0 (MIT License)
 2	comment	// https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v1.0.0/contracts/MultisigWallet.sol
 3	keyword	pragma
-3	typeName	solidity
+3	keyword	solidity
 3	string2	^0.4.4
 3	punctuation	;
 6	keyword	import
