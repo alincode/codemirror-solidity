@@ -8569,7 +8569,7 @@
 			addKeywordCategory("stateMutability", "pure view payable");
 			addKeywordCategory("dataLocation", "memory storage calldata transient");
 			addKeywordCategory("specifier", "constant immutable virtual override anonymous indexed");
-			addKeywordCategory("typeName", "address bool string byte");
+			addKeywordCategory("typeName", "address bool string byte var");
 			addKeywordCategory("control", "if else while do for break continue return try catch switch case default emit unchecked assembly leave new delete");
 			function keywordStyle(word, state) {
 				if (word == "for" && state.usingDirective) return "keyword directive";
@@ -8593,6 +8593,8 @@
 			};
 			let isOperatorChar = /[+\-*&^%:=<>!|\/~]/;
 			const assignmentOperator = /^([-+*/%&|^:]|<<|>>)?=$/;
+			const expressionOpener = /^([;{}(\[,]|return)$/;
+			const continuationStart = /^(\.(?!\d)|\?|:(?!=))/;
 			let isNegativeChar = /[-]/;
 			let curPunc;
 			let curComment;
@@ -8637,6 +8639,10 @@
 				"new"
 			]);
 			const afterTypeName = /* @__PURE__ */ new RegExp("^(?:\\s*\\[[^\\]\\n]*\\])*\\s+(?:memory|storage|calldata|public|private|internal|external|constant|immutable|override|indexed|transient|[A-Za-z_$])");
+			function isPlaceholder(stream) {
+				const before = stream.string.slice(0, stream.start);
+				return /(^|[{});]|\belse)\s*$/.test(before) && !!stream.match(/^\s*;/, false);
+			}
 			function followsDot(stream) {
 				return /\.\s*$/.test(stream.string.slice(0, stream.start));
 			}
@@ -8696,7 +8702,7 @@
 						state.nameExpected = true;
 						return style;
 					}
-					if (style == "variable") return definitionStyle(state);
+					if (style == "variable") return state.context.parameterList ? "parameterValue" : definitionStyle(state);
 				} else if (style == "variable" && state.context.kind == "enum") return fieldDefinition;
 				state.nameExpected = endsType(text, style) || startsNameList(text, style, state);
 				return style;
@@ -8752,6 +8758,8 @@
 				if (cur == "assembly") state.assemblyPending = true;
 				if (cur == "is") state.inheritance = true;
 				if (functionHeaderWords.has(cur)) state.functionHeader = true;
+				if (cur == "constructor") state.constructorHeader = true;
+				if (cur == "override") state.overrideList = !!stream.match(/^\s*\(/, false);
 				const previousWord = state.lastWord;
 				const afterArrow = state.afterArrow;
 				state.afterArrow = false;
@@ -8781,13 +8789,16 @@
 				}
 				if (keywordsEtherUnit.propertyIsEnumerable(cur)) return "etherUnit";
 				if (keywordsRemoved.hasOwnProperty(cur)) return keywordsRemoved[cur];
+				if (cur == "this" || cur == "super") return "contractRelated self";
 				if (keywordsContractRelated.propertyIsEnumerable(cur)) return "contractRelated";
+				if (cur == "_" && isPlaceholder(stream)) return "keyword";
 				if (keywordsControlStructures.propertyIsEnumerable(cur) || keywordsTypeInformation.propertyIsEnumerable(cur) || keywordsReserved.propertyIsEnumerable(cur)) return "keyword";
 				if (keywordsValueTypes.propertyIsEnumerable(cur) || keywordsTimeUnit.propertyIsEnumerable(cur) || isValidInteger(cur) || isValidBytes(cur) || isValidFixed(cur)) {
 					state.lastToken = state.lastToken + "variable";
 					return "keyword";
 				}
 				if (atoms.propertyIsEnumerable(cur)) return "atom";
+				if (cur == "throw" || cur == "revert" && !stream.match(/^\s*\(/, false)) return "errorHandling control";
 				if (keywordsErrorHandling.propertyIsEnumerable(cur)) return "errorHandling";
 				if (keywordsMathematicalAndCryptographicFuctions.propertyIsEnumerable(cur)) return "mathematicalAndCryptographic";
 				if (keywordsMoreBlockAndTransactionProperties.propertyIsEnumerable(cur) || keywordsBlockAndTransactionProperties.hasOwnProperty(cur) && keywordsBlockAndTransactionProperties[cur].some(function(item) {
@@ -8811,11 +8822,6 @@
 				}
 				if (state.lastToken == "function") {
 					state.lastToken = "functionName";
-					if (state.para == null) {
-						state.grammar = "function";
-						state.para = "";
-					}
-					state.para += "functionName";
 					return "functionName";
 				}
 				if (state.lastToken == "modifier") {
@@ -8831,11 +8837,11 @@
 					return "parameterValue";
 				}
 				if (state.lastToken == "address" && cur == "payable") state.lastToken = "address payable";
+				if (state.overrideList || state.constructorHeader && state.context.type != ")") return userDefinedType;
 				if (state.lastToken == "contract" || state.lastToken == "struct") {
 					state.contractList[cur] = true;
 					state.lastToken = null;
 				}
-				if (state.grammar == "function") return "parameterValue";
 				if (isUserDefinedType(previousWord, afterArrow, stream, state)) return userDefinedType;
 				return "variable";
 			}
@@ -8880,7 +8886,7 @@
 			}
 			function tokenDocComment(stream, state) {
 				curComment = true;
-				if (stream.match(/^@\w+/) && natSpecTags.includes(stream.current().substr(1))) return "docReserve";
+				if (stream.match(/^@[\w-]+(?::[\w-]+)?/) && natSpecTags.includes(stream.current().substr(1).split(":")[0])) return "docReserve";
 				let maybeEnd = false, ch;
 				while ((ch = stream.peek()) != null) {
 					if (ch == "/" && maybeEnd) {
@@ -8973,23 +8979,15 @@
 				return stringLiteralBodies.hasOwnProperty(word) && !!stream.match(stringLiteralBodies[word]);
 			}
 			function updateGarmmer(ch, state) {
-				if (ch == "," && state.para == "functionName(variable") state.para = "functionName(";
-				if (state.para != null && state.para.startsWith("functionName")) {
-					if (ch == ")") {
-						if (state.para.endsWith("(")) {
-							state.para = state.para.substr(0, state.para.length - 1);
-							if (state.para == "functionName") state.grammar = "";
-						}
-					} else if (ch == "(") state.para += ch;
-				}
 				if (ch == "(" && state.lastToken == "function") state.lastToken = null;
 				else if (ch == "(" && state.lastToken == "functionName") state.lastToken += ch;
 				else if (ch == ")" && state.lastToken == "functionName(") state.lastToken = null;
 				else if (ch == "(" && state.lastToken == "returns") state.lastToken += ch;
 				else if (ch == ")" && (state.lastToken == "returns(" || state.lastToken == "returns(variable")) state.lastToken = null;
 				if (ch == "(" && state.lastToken == "address") state.lastToken += ch;
+				if (ch == ")") state.overrideList = false;
 				if (ch == ";") state.usingDirective = state.importDirective = false;
-				if (ch == "{" || ch == ";") state.inheritance = state.functionHeader = false;
+				if (ch == "{" || ch == ";") state.inheritance = state.functionHeader = state.constructorHeader = false;
 				curPunc = ch;
 				return null;
 			}
@@ -9011,13 +9009,21 @@
 				this.prev = prev;
 			}
 			function pushContext(state, col, type) {
-				return state.context = new Context(state.indented, col, type, null, state.context);
+				state.context = new Context(state.indented, col, type, null, state.context);
+				state.context.outerExpressionIndented = state.expressionIndented;
+				return state.context;
 			}
 			function popContext(state) {
 				if (!state.context.prev) return;
 				let t = state.context.type;
 				if (t == ")" || t == "]" || t == "}") state.indented = state.context.indented;
+				state.expressionIndented = state.context.outerExpressionIndented;
 				return state.context = state.context.prev;
+			}
+			function trackExpression(text, style, state) {
+				if (style == "doc" || style == "docReserve") return;
+				if (state.expressionExpected && !continuationStart.test(text)) state.expressionIndented = state.indented;
+				state.expressionExpected = expressionOpener.test(text) || assignmentOperator.test(text);
 			}
 			function trackHeader(text, state) {
 				const context = state.context;
@@ -9035,6 +9041,8 @@
 						indentUnit,
 						indented: 0,
 						startOfLine: true,
+						expressionExpected: true,
+						expressionIndented: 0,
 						contractList: {}
 					};
 				},
@@ -9068,6 +9076,7 @@
 					if (ctx.align == null) ctx.align = true;
 					const header = state.header;
 					trackHeader(stream.current(), state);
+					trackExpression(stream.current(), style, state);
 					if (curPunc == "{") {
 						pushContext(state, stream.column(), "}");
 						state.context.kind = state.blockKind;
@@ -9081,6 +9090,7 @@
 					else if (curPunc == "(") {
 						pushContext(state, stream.column(), ")");
 						state.context.mapping = state.followsMapping;
+						state.context.parameterList = /^(functionName|returns)\($/.test(state.lastToken);
 					} else if (curPunc == "case") ctx.type = "case";
 					else if (curPunc == "}" && ctx.type == "}") popContext(state);
 					else if (curPunc == ctx.type) {
@@ -9095,6 +9105,7 @@
 					if (state.tokenize != tokenBase && state.tokenize != null) return null;
 					if (state.bodyExpected && !/^\{/.test(textAfter)) return state.indented + state.indentUnit;
 					let ctx = state.context, firstChar = textAfter && textAfter.charAt(0);
+					if (continuationStart.test(textAfter)) return state.expressionIndented + state.indentUnit;
 					if (state.valueExpected) return state.indented + state.indentUnit;
 					if (ctx.type == "case" && /^(?:case|default)\b/.test(textAfter)) {
 						state.context.type = "}";
