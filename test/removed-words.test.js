@@ -31,8 +31,8 @@ const removed = [
   ['log2(x, t, t)', 'log2', 'variable-2'],
   ['log3(x, t, t, t)', 'log3', 'variable-2'],
   ['log4(x, t, t, t, t)', 'log4', 'variable-2'],
-  ['throw;', 'throw', 'errorHandling'],
-  ['var x = 1;', 'var', 'keyword'],
+  ['throw;', 'throw', 'errorHandling control'],
+  ['var x = 1;', 'var', 'keyword typeName'],
   ['byte b;', 'byte', 'keyword typeName'],
   ['1 years', 'years', 'keyword'],
 ]

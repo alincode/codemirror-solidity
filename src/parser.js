@@ -255,7 +255,7 @@ function createParser() {
   addKeywordCategory('stateMutability', 'pure view payable')
   addKeywordCategory('dataLocation', 'memory storage calldata transient')
   addKeywordCategory('specifier', 'constant immutable virtual override anonymous indexed')
-  addKeywordCategory('typeName', 'address bool string byte')
+  addKeywordCategory('typeName', 'address bool string byte var')
   addKeywordCategory(
     'control',
     'if else while do for break continue return try catch switch case default emit unchecked assembly leave new delete'
@@ -323,6 +323,12 @@ function createParser() {
     '^(?:\\s*\\[[^\\]\\n]*\\])*\\s+(?:memory|storage|calldata|public|private|internal|external|' +
       'constant|immutable|override|indexed|transient|[A-Za-z_$])'
   )
+
+  // `_;` in a modifier body stands for the body of the function it modifies.
+  function isPlaceholder(stream) {
+    const before = stream.string.slice(0, stream.start)
+    return /(^|[{});]|\belse)\s*$/.test(before) && !!stream.match(/^\s*;/, false)
+  }
 
   function followsDot(stream) {
     return /\.\s*$/.test(stream.string.slice(0, stream.start))
@@ -466,6 +472,8 @@ function createParser() {
     if (cur == 'assembly') state.assemblyPending = true
     if (cur == 'is') state.inheritance = true
     if (functionHeaderWords.has(cur)) state.functionHeader = true
+    if (cur == 'constructor') state.constructorHeader = true
+    if (cur == 'override') state.overrideList = !!stream.match(/^\s*\(/, false)
     const previousWord = state.lastWord
     const afterArrow = state.afterArrow
     state.afterArrow = false
@@ -506,7 +514,9 @@ function createParser() {
 
     if (keywordsEtherUnit.propertyIsEnumerable(cur)) return 'etherUnit'
     if (keywordsRemoved.hasOwnProperty(cur)) return keywordsRemoved[cur]
+    if (cur == 'this' || cur == 'super') return 'contractRelated self'
     if (keywordsContractRelated.propertyIsEnumerable(cur)) return 'contractRelated'
+    if (cur == '_' && isPlaceholder(stream)) return 'keyword'
     if (
       keywordsControlStructures.propertyIsEnumerable(cur) ||
       keywordsTypeInformation.propertyIsEnumerable(cur) ||
@@ -525,6 +535,7 @@ function createParser() {
     }
 
     if (atoms.propertyIsEnumerable(cur)) return 'atom'
+    if (cur == 'throw' || (cur == 'revert' && !stream.match(/^\s*\(/, false))) return 'errorHandling control'
     if (keywordsErrorHandling.propertyIsEnumerable(cur)) return 'errorHandling'
     if (keywordsMathematicalAndCryptographicFuctions.propertyIsEnumerable(cur)) return 'mathematicalAndCryptographic'
 
@@ -593,6 +604,7 @@ function createParser() {
     if (state.lastToken == 'address' && cur == 'payable') {
       state.lastToken = 'address payable'
     }
+    if (state.overrideList || (state.constructorHeader && state.context.type != ')')) return userDefinedType
     if (state.lastToken == 'contract' || state.lastToken == 'struct') {
       state.contractList[cur] = true
       state.lastToken = null
@@ -653,7 +665,8 @@ function createParser() {
   // docReserve style, the rest the doc style (like a /// comment).
   function tokenDocComment(stream, state) {
     curComment = true
-    if (stream.match(/^@\w+/) && natSpecTags.includes(stream.current().substr(1))) return 'docReserve'
+    if (stream.match(/^@[\w-]+(?::[\w-]+)?/) && natSpecTags.includes(stream.current().substr(1).split(':')[0]))
+      return 'docReserve'
     let maybeEnd = false,
       ch
     while ((ch = stream.peek()) != null) {
@@ -788,8 +801,9 @@ function createParser() {
     if (ch == '(' && state.lastToken == 'address') {
       state.lastToken += ch
     }
+    if (ch == ')') state.overrideList = false
     if (ch == ';') state.usingDirective = state.importDirective = false
-    if (ch == '{' || ch == ';') state.inheritance = state.functionHeader = false
+    if (ch == '{' || ch == ';') state.inheritance = state.functionHeader = state.constructorHeader = false
     curPunc = ch
     return null
   }

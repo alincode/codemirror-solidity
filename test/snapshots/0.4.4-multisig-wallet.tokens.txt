@@ -176,7 +176,7 @@
 60	-	)
 60	-	)
 60	-	{
-61	errorHandling	throw
+61	errorHandling control	throw
 61	-	;
 62	-	}
 63	keyword control	return
@@ -312,7 +312,7 @@
 79	-	)
 79	-	)
 79	-	{
-80	errorHandling	throw
+80	errorHandling control	throw
 80	-	;
 81	-	}
 82	variable	MultiTransact
@@ -393,7 +393,7 @@
 94	-	]
 94	-	;
 95	-	}
-96	contractRelated	super
+96	contractRelated self	super
 96	-	.
 96	variable	clearPending
 96	-	(
