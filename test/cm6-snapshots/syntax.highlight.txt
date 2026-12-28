@@ -1,9 +1,9 @@
 1	keyword	pragma
-1	typeName	solidity
+1	keyword	solidity
 1	string2	^0.8.0
 1	punctuation	;
 2	keyword	pragma
-2	typeName	abicoder
+2	keyword	abicoder
 2	string2	v2
 2	punctuation	;
 3	keyword	import

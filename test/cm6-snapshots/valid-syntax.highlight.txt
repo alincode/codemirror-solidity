@@ -1,5 +1,5 @@
 1	keyword	pragma
-1	typeName	solidity
+1	keyword	solidity
 1	string2	>=0.8.29
 1	punctuation	;
 2	keyword	interface
