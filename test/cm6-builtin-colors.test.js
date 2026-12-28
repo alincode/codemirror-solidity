@@ -4,7 +4,7 @@ const assert = require('node:assert/strict')
 const { test } = require('node:test')
 
 const source =
-  'contract C { function f() public { msg.sender; block.chainid; tx.origin; abi.encode(); this.f(); super.f(); let(); } }'
+  'contract C { function f() public { msg.sender; block.chainid; tx.origin; abi.encode(); this.f(); super.f(); } }'
 
 async function colorsOf(word) {
   const { defaultHighlightStyle } = await import('@codemirror/language')
