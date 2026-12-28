@@ -14,7 +14,15 @@
 .cm-s-solidity-dark span.cm-keyword.cm-dataLocation,
 .cm-s-solidity-dark span.cm-keyword.cm-specifier,
 .cm-s-solidity-dark span.cm-keyword.cm-control,
-.cm-s-solidity-dark span.cm-etherUnit { color: #d2a8ff; }
+.cm-s-solidity-dark span.cm-etherUnit,
+.cm-s-solidity-dark span.cm-contractRelated.cm-self,
+.cm-s-solidity-dark span.cm-errorHandling.cm-control { color: #d2a8ff; }
+.cm-s-solidity-dark span.cm-variable-2,
+.cm-s-solidity-dark span.cm-builtin,
+.cm-s-solidity-dark span.cm-abi,
+.cm-s-solidity-dark span.cm-mathematicalAndCryptographic,
+.cm-s-solidity-dark span.cm-contractRelated,
+.cm-s-solidity-dark span.cm-errorHandling { color: #ffa657; }
 .cm-s-solidity-dark span.cm-keyword.cm-typeName,
 .cm-s-solidity-dark span.cm-variable.cm-userDefinedType { color: #56d4a0; }
 .cm-s-solidity-dark span.cm-functionName,
@@ -28,3 +36,4 @@
 .cm-s-solidity-dark span.cm-comment,
 .cm-s-solidity-dark span.cm-doc,
 .cm-s-solidity-dark span.cm-docReserve { color: #a08650; }
+.cm-s-solidity-dark span.cm-docReserve { font-weight: bold; }

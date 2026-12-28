@@ -101,7 +101,7 @@
 56	-	(
 56	keyword typeName	address
 56	-	(
-56	contractRelated	this
+56	contractRelated self	this
 56	-	)
 56	addressFunction	.balance
 56	operator	>=
@@ -308,7 +308,7 @@
 117	-	(
 117	keyword typeName	address
 117	-	(
-117	contractRelated	this
+117	contractRelated self	this
 117	-	)
 117	addressFunction	.balance
 117	operator	>=

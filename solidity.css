@@ -6,7 +6,15 @@
 .cm-s-solidity span.cm-keyword.cm-dataLocation,
 .cm-s-solidity span.cm-keyword.cm-specifier,
 .cm-s-solidity span.cm-keyword.cm-control,
-.cm-s-solidity span.cm-etherUnit { color: #708; }
+.cm-s-solidity span.cm-etherUnit,
+.cm-s-solidity span.cm-contractRelated.cm-self,
+.cm-s-solidity span.cm-errorHandling.cm-control { color: #708; }
+.cm-s-solidity span.cm-variable-2,
+.cm-s-solidity span.cm-builtin,
+.cm-s-solidity span.cm-abi,
+.cm-s-solidity span.cm-mathematicalAndCryptographic,
+.cm-s-solidity span.cm-contractRelated,
+.cm-s-solidity span.cm-errorHandling { color: #256; }
 .cm-s-solidity span.cm-keyword.cm-typeName,
 .cm-s-solidity span.cm-variable.cm-userDefinedType { color: #085; }
 .cm-s-solidity span.cm-functionName,
@@ -20,6 +28,7 @@
 .cm-s-solidity span.cm-comment,
 .cm-s-solidity span.cm-doc,
 .cm-s-solidity span.cm-docReserve { color: #940; }
+.cm-s-solidity span.cm-docReserve { font-weight: bold; }
 
 .cm-s-solidity .CodeMirror-activeline-background { background: #e8f2ff; }
 .cm-s-solidity .CodeMirror-matchingbracket { outline:1px solid grey; color:black !important; }

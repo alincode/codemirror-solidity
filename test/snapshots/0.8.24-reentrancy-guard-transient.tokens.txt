@@ -23,8 +23,7 @@
 15	doc	* _Available since v5.1._
 16	doc	*
 17	doc	* 
-17	docReserve	@custom
-17	doc	:stateless
+17	docReserve	@custom:stateless
 18	doc	*/
 19	keyword declaration	abstract
 19	keyword declaration	contract
@@ -71,7 +70,7 @@
 39	-	(
 39	-	)
 39	-	;
-40	variable	_
+40	keyword	_
 40	-	;
 41	variable	_nonReentrantAfter
 41	-	(
@@ -97,7 +96,7 @@
 53	-	(
 53	-	)
 53	-	;
-54	variable	_
+54	keyword	_
 54	-	;
 55	-	}
 57	keyword declaration	function
@@ -114,7 +113,7 @@
 58	-	)
 58	-	)
 58	-	{
-59	errorHandling	revert
+59	errorHandling control	revert
 59	variable	ReentrancyGuardReentrantCall
 59	-	(
 59	-	)

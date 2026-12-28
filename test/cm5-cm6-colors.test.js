@@ -9,6 +9,8 @@ const { CodeMirror } = require('./helpers/mode')
 const source = `contract Vault is Base {
     modifier onlyOwner() { require(msg.sender == owner); _; }
     constructor() Base(1) {}
+    /** @custom:security none */
+    function g() public override(Base, Other) {}
     function f(address to) public onlyOwner {
         bytes32 h = keccak256(abi.encode(to, block.chainid, tx.origin, now));
         assert(gasleft() > 0 && h != blockhash(1));

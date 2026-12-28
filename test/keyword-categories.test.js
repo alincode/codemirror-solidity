@@ -43,7 +43,7 @@ const cases = [
   ['for (uint i; i < 3; i++) {}', 'for', 'keyword control'],
   ['uint x = 1 days;', 'days', 'keyword'],
   ['type(C).name', 'type', 'keyword'],
-  ['var x = 1;', 'var', 'keyword'],
+  ['var x = 1;', 'var', 'keyword typeName'],
 ]
 
 for (const [source, word, style] of cases) {

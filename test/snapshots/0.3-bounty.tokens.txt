@@ -38,7 +38,7 @@
 18	-	(
 18	variable	claimed
 18	-	)
-18	errorHandling	throw
+18	errorHandling control	throw
 18	-	;
 19	-	}
 21	keyword declaration	function
@@ -91,7 +91,7 @@
 29	operator	==
 29	number	0
 29	-	)
-29	errorHandling	throw
+29	errorHandling control	throw
 29	-	;
 30	comment	// check Token contract invariants
 31	keyword control	if
@@ -106,14 +106,14 @@
 31	addressFunction	.balance
 31	-	)
 31	-	{
-32	errorHandling	throw
+32	errorHandling control	throw
 32	-	;
 33	-	}
 34	variable	asyncSend
 34	-	(
 34	variable	researcher
 34	-	,
-34	contractRelated	this
+34	contractRelated self	this
 34	addressFunction	.balance
 34	-	)
 34	-	;

@@ -41,11 +41,14 @@ for (const [source, word, count] of types) {
   })
 }
 
+test('a base constructor call names a type', () => {
+  assert.ok(styleOf('constructor() public Base(1) {}', 'Base').includes(USER_TYPE))
+})
+
 // Names that sit next to other names but are not types.
 const notTypes = [
   ['function f() external onlyOwner nonReentrant {}', 'onlyOwner'],
   ['function f() public onlyOwner public {}', 'onlyOwner'],
-  ['constructor() public Base(1) {}', 'Base'],
   ['uint256 a = b;', 'b'],
   ['emit Transfer(a, b);', 'Transfer'],
   ['assembly { let x := y }', 'y'],

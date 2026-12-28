@@ -145,7 +145,7 @@
 66	-	(
 66	keyword typeName	address
 66	-	(
-66	contractRelated	this
+66	contractRelated self	this
 66	-	)
 66	addressFunction	.balance
 66	operator	>=
