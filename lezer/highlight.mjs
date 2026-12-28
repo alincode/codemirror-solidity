@@ -45,3 +45,8 @@ export const solidityHighlighting = styleTags({
   '. ,': t.separator,
   ';': t.separator,
 })
+
+export const natspecHighlighting = styleTags({
+  DocComment: t.docComment,
+  DocTag: [t.docComment, t.strong],
+})

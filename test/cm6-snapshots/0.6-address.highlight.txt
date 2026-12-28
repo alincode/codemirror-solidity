@@ -5,11 +5,15 @@
 5	typeName	solidity
 5	string2	>=0.6.2 <0.8.0
 5	punctuation	;
-7	comment	/**\n * @dev Collection of functions related to the address type\n */
+7	comment	/**\n * 
+8	comment strong	@dev
+8	comment	 Collection of functions related to the address type\n */
 10	keyword	library
 10	typeName	Address
 10	punctuation	{
-11	comment	/**\n     * @dev Returns true if `account` is a contract.\n     *\n     * [IMPORTANT]\n     * ====\n     * It is unsafe to assume that an address for which this function returns\n     * false is an externally-owned account (EOA) and not a contract.\n     *\n     * Among others, `isContract` will return false for the following\n     * types of addresses:\n     *\n     *  - an externally-owned account\n     *  - a contract in construction\n     *  - an address where a contract will be created\n     *  - an address where a contract lived, but was destroyed\n     * ====\n     */
+11	comment	/**\n     * 
+12	comment strong	@dev
+12	comment	 Returns true if `account` is a contract.\n     *\n     * [IMPORTANT]\n     * ====\n     * It is unsafe to assume that an address for which this function returns\n     * false is an externally-owned account (EOA) and not a contract.\n     *\n     * Among others, `isContract` will return false for the following\n     * types of addresses:\n     *\n     *  - an externally-owned account\n     *  - a contract in construction\n     *  - an address where a contract will be created\n     *  - an address where a contract lived, but was destroyed\n     * ====\n     */
 28	keyword	function
 28	variableName definition	isContract
 28	punctuation	(
@@ -43,7 +47,9 @@
 36	number	0
 36	punctuation	;
 37	punctuation	}
-39	comment	/**\n     * @dev Replacement for Solidity's `transfer`: sends `amount` wei to\n     * `recipient`, forwarding all available gas and reverting on errors.\n     *\n     * https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost\n     * of certain opcodes, possibly making contracts go over the 2300 gas limit\n     * imposed by `transfer`, making them unable to receive funds via\n     * `transfer`. {sendValue} removes this limitation.\n     *\n     * https://diligence.consensys.net/posts/2019/09/stop-using-soliditys-transfer-now/[Learn more].\n     *\n     * IMPORTANT: because control is transferred to `recipient`, care must be\n     * taken to not create reentrancy vulnerabilities. Consider using\n     * {ReentrancyGuard} or the\n     * https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].\n     */
+39	comment	/**\n     * 
+40	comment strong	@dev
+40	comment	 Replacement for Solidity's `transfer`: sends `amount` wei to\n     * `recipient`, forwarding all available gas and reverting on errors.\n     *\n     * https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost\n     * of certain opcodes, possibly making contracts go over the 2300 gas limit\n     * imposed by `transfer`, making them unable to receive funds via\n     * `transfer`. {sendValue} removes this limitation.\n     *\n     * https://diligence.consensys.net/posts/2019/09/stop-using-soliditys-transfer-now/[Learn more].\n     *\n     * IMPORTANT: because control is transferred to `recipient`, care must be\n     * taken to not create reentrancy vulnerabilities. Consider using\n     * {ReentrancyGuard} or the\n     * https://solidity.readthedocs.io/en/v0.5.11/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].\n     */
 55	keyword	function
 55	variableName definition	sendValue
 55	punctuation	(
@@ -94,7 +100,9 @@
 60	punctuation	)
 60	punctuation	;
 61	punctuation	}
-63	comment	/**\n     * @dev Performs a Solidity function call using a low level `call`. A\n     * plain`call` is an unsafe replacement for a function call: use this\n     * function instead.\n     *\n     * If `target` reverts with a revert reason, it is bubbled up by this\n     * function (like regular Solidity function calls).\n     *\n     * Returns the raw returned data. To convert to the expected return value,\n     * use https://solidity.readthedocs.io/en/latest/units-and-global-variables.html?highlight=abi.decode#abi-encoding-and-decoding-functions[`abi.decode`].\n     *\n     * Requirements:\n     *\n     * - `target` must be a contract.\n     * - calling `target` with `data` must not revert.\n     *\n     * _Available since v3.1._\n     */
+63	comment	/**\n     * 
+64	comment strong	@dev
+64	comment	 Performs a Solidity function call using a low level `call`. A\n     * plain`call` is an unsafe replacement for a function call: use this\n     * function instead.\n     *\n     * If `target` reverts with a revert reason, it is bubbled up by this\n     * function (like regular Solidity function calls).\n     *\n     * Returns the raw returned data. To convert to the expected return value,\n     * use https://solidity.readthedocs.io/en/latest/units-and-global-variables.html?highlight=abi.decode#abi-encoding-and-decoding-functions[`abi.decode`].\n     *\n     * Requirements:\n     *\n     * - `target` must be a contract.\n     * - calling `target` with `data` must not revert.\n     *\n     * _Available since v3.1._\n     */
 81	keyword	function
 81	variableName definition	functionCall
 81	punctuation	(
@@ -123,7 +131,9 @@
 82	punctuation	)
 82	punctuation	;
 83	punctuation	}
-85	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`], but with\n     * `errorMessage` as a fallback revert reason when `target` reverts.\n     *\n     * _Available since v3.1._\n     */
+85	comment	/**\n     * 
+86	comment strong	@dev
+86	comment	 Same as {xref-Address-functionCall-address-bytes-}[`functionCall`], but with\n     * `errorMessage` as a fallback revert reason when `target` reverts.\n     *\n     * _Available since v3.1._\n     */
 91	keyword	function
 91	variableName definition	functionCall
 91	punctuation	(
@@ -158,7 +168,9 @@
 92	punctuation	)
 92	punctuation	;
 93	punctuation	}
-95	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but also transferring `value` wei to `target`.\n     *\n     * Requirements:\n     *\n     * - the calling contract must have an ETH balance of at least `value`.\n     * - the called Solidity function must be `payable`.\n     *\n     * _Available since v3.1._\n     */
+95	comment	/**\n     * 
+96	comment strong	@dev
+96	comment	 Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but also transferring `value` wei to `target`.\n     *\n     * Requirements:\n     *\n     * - the calling contract must have an ETH balance of at least `value`.\n     * - the called Solidity function must be `payable`.\n     *\n     * _Available since v3.1._\n     */
 106	keyword	function
 106	variableName definition	functionCallWithValue
 106	punctuation	(
@@ -192,7 +204,9 @@
 107	punctuation	)
 107	punctuation	;
 108	punctuation	}
-110	comment	/**\n     * @dev Same as {xref-Address-functionCallWithValue-address-bytes-uint256-}[`functionCallWithValue`], but\n     * with `errorMessage` as a fallback revert reason when `target` reverts.\n     *\n     * _Available since v3.1._\n     */
+110	comment	/**\n     * 
+111	comment strong	@dev
+111	comment	 Same as {xref-Address-functionCallWithValue-address-bytes-uint256-}[`functionCallWithValue`], but\n     * with `errorMessage` as a fallback revert reason when `target` reverts.\n     *\n     * _Available since v3.1._\n     */
 116	keyword	function
 116	variableName definition	functionCallWithValue
 116	punctuation	(
@@ -271,7 +285,9 @@
 122	punctuation	)
 122	punctuation	;
 123	punctuation	}
-125	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but performing a static call.\n     *\n     * _Available since v3.3._\n     */
+125	comment	/**\n     * 
+126	comment strong	@dev
+126	comment	 Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but performing a static call.\n     *\n     * _Available since v3.3._\n     */
 131	keyword	function
 131	variableName definition	functionStaticCall
 131	punctuation	(
@@ -301,7 +317,9 @@
 132	punctuation	)
 132	punctuation	;
 133	punctuation	}
-135	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],\n     * but performing a static call.\n     *\n     * _Available since v3.3._\n     */
+135	comment	/**\n     * 
+136	comment strong	@dev
+136	comment	 Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],\n     * but performing a static call.\n     *\n     * _Available since v3.3._\n     */
 141	keyword	function
 141	variableName definition	functionStaticCall
 141	punctuation	(
@@ -361,7 +379,9 @@
 146	punctuation	)
 146	punctuation	;
 147	punctuation	}
-149	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but performing a delegate call.\n     *\n     * _Available since v3.4._\n     */
+149	comment	/**\n     * 
+150	comment strong	@dev
+150	comment	 Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but performing a delegate call.\n     *\n     * _Available since v3.4._\n     */
 155	keyword	function
 155	variableName definition	functionDelegateCall
 155	punctuation	(
@@ -390,7 +410,9 @@
 156	punctuation	)
 156	punctuation	;
 157	punctuation	}
-159	comment	/**\n     * @dev Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],\n     * but performing a delegate call.\n     *\n     * _Available since v3.4._\n     */
+159	comment	/**\n     * 
+160	comment strong	@dev
+160	comment	 Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],\n     * but performing a delegate call.\n     *\n     * _Available since v3.4._\n     */
 165	keyword	function
 165	variableName definition	functionDelegateCall
 165	punctuation	(
