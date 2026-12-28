@@ -13,7 +13,11 @@
 8	keyword	from
 8	string	"./TransientSlot.sol"
 8	punctuation	;
-10	comment	/**\n * @dev Variant of {ReentrancyGuard} that uses transient storage.\n *\n * NOTE: This variant only works on networks where EIP-1153 is available.\n *\n * _Available since v5.1._\n *\n * @custom:stateless\n */
+10	comment	/**\n * 
+11	comment strong	@dev
+11	comment	 Variant of {ReentrancyGuard} that uses transient storage.\n *\n * NOTE: This variant only works on networks where EIP-1153 is available.\n *\n * _Available since v5.1._\n *\n * 
+17	comment strong	@custom:stateless
+17	comment	\n */
 19	keyword	abstract
 19	keyword	contract
 19	typeName	ReentrancyGuardTransient
@@ -29,13 +33,17 @@
 23	variableName definition	REENTRANCY_GUARD_STORAGE
 24	number	0x9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00
 24	punctuation	;
-26	comment	/**\n     * @dev Unauthorized reentrant call.\n     */
+26	comment	/**\n     * 
+27	comment strong	@dev
+27	comment	 Unauthorized reentrant call.\n     */
 29	keyword	error
 29	variableName definition	ReentrancyGuardReentrantCall
 29	punctuation	(
 29	punctuation	)
 29	punctuation	;
-31	comment	/**\n     * @dev Prevents a contract from calling itself, directly or indirectly.\n     * Calling a `nonReentrant` function from another `nonReentrant`\n     * function is not supported. It is possible to prevent this from happening\n     * by making the `nonReentrant` function external, and making it call a\n     * `private` function that does the actual work.\n     */
+31	comment	/**\n     * 
+32	comment strong	@dev
+32	comment	 Prevents a contract from calling itself, directly or indirectly.\n     * Calling a `nonReentrant` function from another `nonReentrant`\n     * function is not supported. It is possible to prevent this from happening\n     * by making the `nonReentrant` function external, and making it call a\n     * `private` function that does the actual work.\n     */
 38	keyword	modifier
 38	variableName definition	nonReentrant
 38	punctuation	(
@@ -52,7 +60,9 @@
 41	punctuation	)
 41	punctuation	;
 42	punctuation	}
-44	comment	/**\n     * @dev A `view` only version of {nonReentrant}. Use to block view functions\n     * from being called, preventing reading from inconsistent contract state.\n     *\n     * CAUTION: This is a "view" modifier and does not change the reentrancy\n     * status. Use it only on view functions. For payable or non-payable functions,\n     * use the standard {nonReentrant} modifier instead.\n     */
+44	comment	/**\n     * 
+45	comment strong	@dev
+45	comment	 A `view` only version of {nonReentrant}. Use to block view functions\n     * from being called, preventing reading from inconsistent contract state.\n     *\n     * CAUTION: This is a "view" modifier and does not change the reentrancy\n     * status. Use it only on view functions. For payable or non-payable functions,\n     * use the standard {nonReentrant} modifier instead.\n     */
 52	keyword	modifier
 52	variableName definition	nonReentrantView
 52	punctuation	(
@@ -132,7 +142,9 @@
 72	punctuation	)
 72	punctuation	;
 73	punctuation	}
-75	comment	/**\n     * @dev Returns true if the reentrancy guard is currently set to "entered", which indicates there is a\n     * `nonReentrant` function in the call stack.\n     */
+75	comment	/**\n     * 
+76	comment strong	@dev
+76	comment	 Returns true if the reentrancy guard is currently set to "entered", which indicates there is a\n     * `nonReentrant` function in the call stack.\n     */
 79	keyword	function
 79	variableName definition	_reentrancyGuardEntered
 79	punctuation	(

@@ -13,7 +13,11 @@
 7	keyword	import
 7	string	"../token/ERC20/SafeERC20.sol"
 7	punctuation	;
-10	comment	/**\n * @title Crowdsale\n * @dev Crowdsale is a base contract for managing a token crowdsale,\n * allowing investors to purchase tokens with ether. This contract implements\n * such functionality in its most fundamental form and can be extended to provide additional\n * functionality and/or custom behavior.\n * The external interface represents the basic interface for purchasing tokens, and conform\n * the base architecture for crowdsales. They are *not* intended to be modified / overridden.\n * The internal interface conforms the extensible and modifiable surface of crowdsales. Override\n * the methods to add functionality. Consider using 'super' where appropriate to concatenate\n * behavior.\n */
+10	comment	/**\n * 
+11	comment strong	@title
+11	comment	 Crowdsale\n * 
+12	comment strong	@dev
+12	comment	 Crowdsale is a base contract for managing a token crowdsale,\n * allowing investors to purchase tokens with ether. This contract implements\n * such functionality in its most fundamental form and can be extended to provide additional\n * functionality and/or custom behavior.\n * The external interface represents the basic interface for purchasing tokens, and conform\n * the base architecture for crowdsales. They are *not* intended to be modified / overridden.\n * The internal interface conforms the extensible and modifiable surface of crowdsales. Override\n * the methods to add functionality. Consider using 'super' where appropriate to concatenate\n * behavior.\n */
 22	keyword	contract
 22	typeName	Crowdsale
 22	punctuation	{
@@ -50,7 +54,15 @@
 39	keyword	public
 39	variableName definition	weiRaised
 39	punctuation	;
-41	comment	/**\n   * Event for token purchase logging\n   * @param purchaser who paid for the tokens\n   * @param beneficiary who got the tokens\n   * @param value weis paid for purchase\n   * @param amount amount of tokens purchased\n   */
+41	comment	/**\n   * Event for token purchase logging\n   * 
+43	comment strong	@param
+43	comment	 purchaser who paid for the tokens\n   * 
+44	comment strong	@param
+44	comment	 beneficiary who got the tokens\n   * 
+45	comment strong	@param
+45	comment	 value weis paid for purchase\n   * 
+46	comment strong	@param
+46	comment	 amount amount of tokens purchased\n   */
 48	keyword	event
 48	variableName definition	TokenPurchase
 48	punctuation	(
@@ -69,7 +81,13 @@
 52	variableName definition	amount
 53	punctuation	)
 53	punctuation	;
-55	comment	/**\n   * @param _rate Number of token units a buyer gets per wei\n   * @param _wallet Address where collected funds will be forwarded to\n   * @param _token Address of the token being sold\n   */
+55	comment	/**\n   * 
+56	comment strong	@param
+56	comment	 _rate Number of token units a buyer gets per wei\n   * 
+57	comment strong	@param
+57	comment	 _wallet Address where collected funds will be forwarded to\n   * 
+58	comment strong	@param
+58	comment	 _token Address of the token being sold\n   */
 60	keyword	constructor
 60	punctuation	(
 60	typeName	uint256
@@ -120,7 +138,9 @@
 70	comment	// -----------------------------------------
 71	comment	// Crowdsale external interface
 72	comment	// -----------------------------------------
-74	comment	/**\n   * @dev fallback function ***DO NOT OVERRIDE***\n   */
+74	comment	/**\n   * 
+75	comment strong	@dev
+75	comment	 fallback function ***DO NOT OVERRIDE***\n   */
 77	keyword	function
 77	punctuation	(
 77	punctuation	)
@@ -135,7 +155,11 @@
 78	punctuation	)
 78	punctuation	;
 79	punctuation	}
-81	comment	/**\n   * @dev low level token purchase ***DO NOT OVERRIDE***\n   * @param _beneficiary Address performing the token purchase\n   */
+81	comment	/**\n   * 
+82	comment strong	@dev
+82	comment	 low level token purchase ***DO NOT OVERRIDE***\n   * 
+83	comment strong	@param
+83	comment	 _beneficiary Address performing the token purchase\n   */
 85	keyword	function
 85	variableName definition	buyTokens
 85	punctuation	(
@@ -218,7 +242,13 @@
 110	comment	// -----------------------------------------
 111	comment	// Internal interface (extensible)
 112	comment	// -----------------------------------------
-114	comment	/**\n   * @dev Validation of an incoming purchase. Use require statements to revert state when conditions are not met. Use `super` in contracts that inherit from Crowdsale to extend their validations.\n   * Example from CappedCrowdsale.sol's _preValidatePurchase method: \n   *   super._preValidatePurchase(_beneficiary, _weiAmount);\n   *   require(weiRaised.add(_weiAmount) <= cap);\n   * @param _beneficiary Address performing the token purchase\n   * @param _weiAmount Value in wei involved in the purchase\n   */
+114	comment	/**\n   * 
+115	comment strong	@dev
+115	comment	 Validation of an incoming purchase. Use require statements to revert state when conditions are not met. Use `super` in contracts that inherit from Crowdsale to extend their validations.\n   * Example from CappedCrowdsale.sol's _preValidatePurchase method: \n   *   super._preValidatePurchase(_beneficiary, _weiAmount);\n   *   require(weiRaised.add(_weiAmount) <= cap);\n   * 
+119	comment strong	@param
+119	comment	 _beneficiary Address performing the token purchase\n   * 
+120	comment strong	@param
+120	comment	 _weiAmount Value in wei involved in the purchase\n   */
 122	keyword	function
 122	variableName definition	_preValidatePurchase
 122	punctuation	(
@@ -246,7 +276,13 @@
 129	punctuation	)
 129	punctuation	;
 130	punctuation	}
-132	comment	/**\n   * @dev Validation of an executed purchase. Observe state and use revert statements to undo rollback when valid conditions are not met.\n   * @param _beneficiary Address performing the token purchase\n   * @param _weiAmount Value in wei involved in the purchase\n   */
+132	comment	/**\n   * 
+133	comment strong	@dev
+133	comment	 Validation of an executed purchase. Observe state and use revert statements to undo rollback when valid conditions are not met.\n   * 
+134	comment strong	@param
+134	comment	 _beneficiary Address performing the token purchase\n   * 
+135	comment strong	@param
+135	comment	 _weiAmount Value in wei involved in the purchase\n   */
 137	keyword	function
 137	variableName definition	_postValidatePurchase
 137	punctuation	(
@@ -260,7 +296,13 @@
 142	punctuation	{
 143	comment	// optional override
 144	punctuation	}
-146	comment	/**\n   * @dev Source of tokens. Override this method to modify the way in which the crowdsale ultimately gets and sends its tokens.\n   * @param _beneficiary Address performing the token purchase\n   * @param _tokenAmount Number of tokens to be emitted\n   */
+146	comment	/**\n   * 
+147	comment strong	@dev
+147	comment	 Source of tokens. Override this method to modify the way in which the crowdsale ultimately gets and sends its tokens.\n   * 
+148	comment strong	@param
+148	comment	 _beneficiary Address performing the token purchase\n   * 
+149	comment strong	@param
+149	comment	 _tokenAmount Number of tokens to be emitted\n   */
 151	keyword	function
 151	variableName definition	_deliverTokens
 151	punctuation	(
@@ -282,7 +324,13 @@
 157	punctuation	)
 157	punctuation	;
 158	punctuation	}
-160	comment	/**\n   * @dev Executed when a purchase has been validated and is ready to be executed. Not necessarily emits/sends tokens.\n   * @param _beneficiary Address receiving the tokens\n   * @param _tokenAmount Number of tokens to be purchased\n   */
+160	comment	/**\n   * 
+161	comment strong	@dev
+161	comment	 Executed when a purchase has been validated and is ready to be executed. Not necessarily emits/sends tokens.\n   * 
+162	comment strong	@param
+162	comment	 _beneficiary Address receiving the tokens\n   * 
+163	comment strong	@param
+163	comment	 _tokenAmount Number of tokens to be purchased\n   */
 165	keyword	function
 165	variableName definition	_processPurchase
 165	punctuation	(
@@ -302,7 +350,13 @@
 171	punctuation	)
 171	punctuation	;
 172	punctuation	}
-174	comment	/**\n   * @dev Override for extensions that require an internal state to check for validity (current user contributions, etc.)\n   * @param _beneficiary Address receiving the tokens\n   * @param _weiAmount Value in wei involved in the purchase\n   */
+174	comment	/**\n   * 
+175	comment strong	@dev
+175	comment	 Override for extensions that require an internal state to check for validity (current user contributions, etc.)\n   * 
+176	comment strong	@param
+176	comment	 _beneficiary Address receiving the tokens\n   * 
+177	comment strong	@param
+177	comment	 _weiAmount Value in wei involved in the purchase\n   */
 179	keyword	function
 179	variableName definition	_updatePurchasingState
 179	punctuation	(
@@ -316,7 +370,13 @@
 184	punctuation	{
 185	comment	// optional override
 186	punctuation	}
-188	comment	/**\n   * @dev Override to extend the way in which ether is converted to tokens.\n   * @param _weiAmount Value in wei to be converted into tokens\n   * @return Number of tokens that can be purchased with the specified _weiAmount\n   */
+188	comment	/**\n   * 
+189	comment strong	@dev
+189	comment	 Override to extend the way in which ether is converted to tokens.\n   * 
+190	comment strong	@param
+190	comment	 _weiAmount Value in wei to be converted into tokens\n   * 
+191	comment strong	@return
+191	comment	 Number of tokens that can be purchased with the specified _weiAmount\n   */
 193	keyword	function
 193	variableName definition	_getTokenAmount
 193	punctuation	(
@@ -339,7 +399,9 @@
 196	punctuation	)
 196	punctuation	;
 197	punctuation	}
-199	comment	/**\n   * @dev Determines how ETH is stored/forwarded on purchases.\n   */
+199	comment	/**\n   * 
+200	comment strong	@dev
+200	comment	 Determines how ETH is stored/forwarded on purchases.\n   */
 202	keyword	function
 202	variableName definition	_forwardFunds
 202	punctuation	(

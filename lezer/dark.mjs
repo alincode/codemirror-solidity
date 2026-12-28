@@ -36,6 +36,7 @@ const solidityDarkHighlightStyle = HighlightStyle.define([
   { tag: t.string, color: '#ff9492' },
   { tag: t.special(t.string), color: '#ffa657' },
   { tag: [t.lineComment, t.blockComment, t.docComment], color: '#a08650' },
+  { tag: t.strong, fontWeight: 'bold' },
 ])
 
 export const solidityDark = [solidityDarkTheme, syntaxHighlighting(solidityDarkHighlightStyle)]

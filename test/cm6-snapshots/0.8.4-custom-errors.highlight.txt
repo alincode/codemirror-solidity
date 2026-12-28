@@ -7,11 +7,21 @@
 7	typeName	solidity
 7	string2	>=0.8.4
 7	punctuation	;
-9	comment	/**\n * @dev Standard ERC-20 Errors\n * Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC-20 tokens.\n */
+9	comment	/**\n * 
+10	comment strong	@dev
+10	comment	 Standard ERC-20 Errors\n * Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC-20 tokens.\n */
 13	keyword	interface
 13	typeName	IERC20Errors
 13	punctuation	{
-14	comment	/**\n     * @dev Indicates an error related to the current `balance` of a `sender`. Used in transfers.\n     * @param sender Address whose tokens are being transferred.\n     * @param balance Current balance for the interacting account.\n     * @param needed Minimum amount required to perform a transfer.\n     */
+14	comment	/**\n     * 
+15	comment strong	@dev
+15	comment	 Indicates an error related to the current `balance` of a `sender`. Used in transfers.\n     * 
+16	comment strong	@param
+16	comment	 sender Address whose tokens are being transferred.\n     * 
+17	comment strong	@param
+17	comment	 balance Current balance for the interacting account.\n     * 
+18	comment strong	@param
+18	comment	 needed Minimum amount required to perform a transfer.\n     */
 20	keyword	error
 20	variableName definition	ERC20InsufficientBalance
 20	punctuation	(
@@ -25,7 +35,11 @@
 20	variableName definition	needed
 20	punctuation	)
 20	punctuation	;
-22	comment	/**\n     * @dev Indicates a failure with the token `sender`. Used in transfers.\n     * @param sender Address whose tokens are being transferred.\n     */
+22	comment	/**\n     * 
+23	comment strong	@dev
+23	comment	 Indicates a failure with the token `sender`. Used in transfers.\n     * 
+24	comment strong	@param
+24	comment	 sender Address whose tokens are being transferred.\n     */
 26	keyword	error
 26	variableName definition	ERC20InvalidSender
 26	punctuation	(
@@ -33,7 +47,11 @@
 26	variableName definition	sender
 26	punctuation	)
 26	punctuation	;
-28	comment	/**\n     * @dev Indicates a failure with the token `receiver`. Used in transfers.\n     * @param receiver Address to which tokens are being transferred.\n     */
+28	comment	/**\n     * 
+29	comment strong	@dev
+29	comment	 Indicates a failure with the token `receiver`. Used in transfers.\n     * 
+30	comment strong	@param
+30	comment	 receiver Address to which tokens are being transferred.\n     */
 32	keyword	error
 32	variableName definition	ERC20InvalidReceiver
 32	punctuation	(
@@ -41,7 +59,15 @@
 32	variableName definition	receiver
 32	punctuation	)
 32	punctuation	;
-34	comment	/**\n     * @dev Indicates a failure with the `spender`’s `allowance`. Used in transfers.\n     * @param spender Address that may be allowed to operate on tokens without being their owner.\n     * @param allowance Amount of tokens a `spender` is allowed to operate with.\n     * @param needed Minimum amount required to perform a transfer.\n     */
+34	comment	/**\n     * 
+35	comment strong	@dev
+35	comment	 Indicates a failure with the `spender`’s `allowance`. Used in transfers.\n     * 
+36	comment strong	@param
+36	comment	 spender Address that may be allowed to operate on tokens without being their owner.\n     * 
+37	comment strong	@param
+37	comment	 allowance Amount of tokens a `spender` is allowed to operate with.\n     * 
+38	comment strong	@param
+38	comment	 needed Minimum amount required to perform a transfer.\n     */
 40	keyword	error
 40	variableName definition	ERC20InsufficientAllowance
 40	punctuation	(
@@ -55,7 +81,11 @@
 40	variableName definition	needed
 40	punctuation	)
 40	punctuation	;
-42	comment	/**\n     * @dev Indicates a failure with the `approver` of a token to be approved. Used in approvals.\n     * @param approver Address initiating an approval operation.\n     */
+42	comment	/**\n     * 
+43	comment strong	@dev
+43	comment	 Indicates a failure with the `approver` of a token to be approved. Used in approvals.\n     * 
+44	comment strong	@param
+44	comment	 approver Address initiating an approval operation.\n     */
 46	keyword	error
 46	variableName definition	ERC20InvalidApprover
 46	punctuation	(
@@ -63,7 +93,11 @@
 46	variableName definition	approver
 46	punctuation	)
 46	punctuation	;
-48	comment	/**\n     * @dev Indicates a failure with the `spender` to be approved. Used in approvals.\n     * @param spender Address that may be allowed to operate on tokens without being their owner.\n     */
+48	comment	/**\n     * 
+49	comment strong	@dev
+49	comment	 Indicates a failure with the `spender` to be approved. Used in approvals.\n     * 
+50	comment strong	@param
+50	comment	 spender Address that may be allowed to operate on tokens without being their owner.\n     */
 52	keyword	error
 52	variableName definition	ERC20InvalidSpender
 52	punctuation	(

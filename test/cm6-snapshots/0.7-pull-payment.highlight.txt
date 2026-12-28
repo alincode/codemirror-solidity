@@ -8,7 +8,9 @@
 7	keyword	import
 7	string	"./escrow/Escrow.sol"
 7	punctuation	;
-9	comment	/**\n * @dev Simple implementation of a\n * https://consensys.github.io/smart-contract-best-practices/recommendations/#favor-pull-over-push-for-external-calls[pull-payment]\n * strategy, where the paying contract doesn't interact directly with the\n * receiver account, which must withdraw its payments itself.\n *\n * Pull-payments are often considered the best practice when it comes to sending\n * Ether, security-wise. It prevents recipients from blocking execution, and\n * eliminates reentrancy concerns.\n *\n * TIP: If you would like to learn more about reentrancy and alternative ways\n * to protect against it, check out our blog post\n * https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].\n *\n * To use, derive from the `PullPayment` contract, and use {_asyncTransfer}\n * instead of Solidity's `transfer` function. Payees can query their due\n * payments with {payments}, and retrieve them with {withdrawPayments}.\n */
+9	comment	/**\n * 
+10	comment strong	@dev
+10	comment	 Simple implementation of a\n * https://consensys.github.io/smart-contract-best-practices/recommendations/#favor-pull-over-push-for-external-calls[pull-payment]\n * strategy, where the paying contract doesn't interact directly with the\n * receiver account, which must withdraw its payments itself.\n *\n * Pull-payments are often considered the best practice when it comes to sending\n * Ether, security-wise. It prevents recipients from blocking execution, and\n * eliminates reentrancy concerns.\n *\n * TIP: If you would like to learn more about reentrancy and alternative ways\n * to protect against it, check out our blog post\n * https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].\n *\n * To use, derive from the `PullPayment` contract, and use {_asyncTransfer}\n * instead of Solidity's `transfer` function. Payees can query their due\n * payments with {payments}, and retrieve them with {withdrawPayments}.\n */
 27	keyword	abstract
 27	keyword	contract
 27	typeName	PullPayment
@@ -28,7 +30,11 @@
 31	punctuation	)
 31	punctuation	;
 32	punctuation	}
-34	comment	/**\n     * @dev Withdraw accumulated payments, forwarding all gas to the recipient.\n     *\n     * Note that _any_ account can call this function, not just the `payee`.\n     * This means that contracts unaware of the `PullPayment` protocol can still\n     * receive funds this way, by having a separate account call\n     * {withdrawPayments}.\n     *\n     * WARNING: Forwarding all gas opens the door to reentrancy vulnerabilities.\n     * Make sure you trust the recipient, or are either following the\n     * checks-effects-interactions pattern or using {ReentrancyGuard}.\n     *\n     * @param payee Whose payments will be withdrawn.\n     */
+34	comment	/**\n     * 
+35	comment strong	@dev
+35	comment	 Withdraw accumulated payments, forwarding all gas to the recipient.\n     *\n     * Note that _any_ account can call this function, not just the `payee`.\n     * This means that contracts unaware of the `PullPayment` protocol can still\n     * receive funds this way, by having a separate account call\n     * {withdrawPayments}.\n     *\n     * WARNING: Forwarding all gas opens the door to reentrancy vulnerabilities.\n     * Make sure you trust the recipient, or are either following the\n     * checks-effects-interactions pattern or using {ReentrancyGuard}.\n     *\n     * 
+46	comment strong	@param
+46	comment	 payee Whose payments will be withdrawn.\n     */
 48	keyword	function
 48	variableName definition	withdrawPayments
 48	punctuation	(
@@ -47,7 +53,11 @@
 49	punctuation	)
 49	punctuation	;
 50	punctuation	}
-52	comment	/**\n     * @dev Returns the payments owed to an address.\n     * @param dest The creditor's address.\n     */
+52	comment	/**\n     * 
+53	comment strong	@dev
+53	comment	 Returns the payments owed to an address.\n     * 
+54	comment strong	@param
+54	comment	 dest The creditor's address.\n     */
 56	keyword	function
 56	variableName definition	payments
 56	punctuation	(
@@ -70,7 +80,13 @@
 57	punctuation	)
 57	punctuation	;
 58	punctuation	}
-60	comment	/**\n     * @dev Called by the payer to store the sent amount as credit to be pulled.\n     * Funds sent in this way are stored in an intermediate {Escrow} contract, so\n     * there is no danger of them being spent before withdrawal.\n     *\n     * @param dest The destination address of the funds.\n     * @param amount The amount to transfer.\n     */
+60	comment	/**\n     * 
+61	comment strong	@dev
+61	comment	 Called by the payer to store the sent amount as credit to be pulled.\n     * Funds sent in this way are stored in an intermediate {Escrow} contract, so\n     * there is no danger of them being spent before withdrawal.\n     *\n     * 
+65	comment strong	@param
+65	comment	 dest The destination address of the funds.\n     * 
+66	comment strong	@param
+66	comment	 amount The amount to transfer.\n     */
 68	keyword	function
 68	variableName definition	_asyncTransfer
 68	punctuation	(

@@ -40,7 +40,7 @@
     "prepack": "npm run build",
     "test": "node --test test/*.test.js",
     "test:update": "UPDATE_SNAPSHOTS=1 node --test test/*.test.js",
-    "build:lezer": "lezer-generator lezer/solidity.grammar -o lezer/parser.mjs",
+    "build:lezer": "lezer-generator lezer/solidity.grammar -o lezer/parser.mjs && lezer-generator lezer/natspec.grammar -o lezer/natspec.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -70,6 +70,7 @@
   },
   "license": "MIT",
   "peerDependencies": {
+    "@lezer/common": "^1.0.0",
     "@codemirror/language": "^6.0.0",
     "@codemirror/state": "^6.0.0",
     "@codemirror/view": "^6.0.0",
@@ -95,6 +96,9 @@
     "rolldown": "^1.5.1"
   },
   "peerDependenciesMeta": {
+    "@lezer/common": {
+      "optional": true
+    },
     "@codemirror/language": {
       "optional": true
     },

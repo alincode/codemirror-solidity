@@ -1,0 +1,11 @@
+@top DocComment { (DocTag | word | text)* }
+
+@tokens {
+  DocTag { "@" ("title" | "author" | "notice" | "dev" | "param" | "return" | "inheritdoc" | "custom" (":" $[a-zA-Z0-9_-]+)?) }
+  word { "@" $[a-zA-Z0-9_-]+ }
+  nameChar { $[a-zA-Z0-9_] }
+  text { nameChar+ ("@" nameChar+)? | ![@a-zA-Z0-9_]+ | "@" }
+  @precedence { DocTag, word, text }
+}
+
+@external propSource natspecHighlighting from "./highlight.mjs"

@@ -7,7 +7,9 @@ import {
   delimitedIndent,
   continuedIndent,
 } from '@codemirror/language'
+import { parseMixed } from '@lezer/common'
 import { parser } from './parser.mjs'
+import { parser as natspecParser } from './natspec.mjs'
 
 const parenthesized = delimitedIndent({ closing: ')' })
 const namedArguments = delimitedIndent({ closing: '}', align: false })
@@ -27,9 +29,14 @@ function foldComment({ from, to }) {
   return { from: from + '/*'.length, to: to - '*/'.length }
 }
 
+function parseNatSpec(node) {
+  return node.name === 'DocComment' ? { parser: natspecParser, overlay: [{ from: node.from, to: node.to }] } : null
+}
+
 export const solidityLanguage = LRLanguage.define({
   name: 'solidity',
   parser: parser.configure({
+    wrap: parseMixed(parseNatSpec),
     props: [
       indentNodeProp.add({
         'ContractBody Block YulBlock CallOptions': delimitedIndent({ closing: '}' }),

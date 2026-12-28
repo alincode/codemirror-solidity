@@ -26,6 +26,6 @@ for (const source of [
   test(`CodeMirror 6 bolds NatSpec tags in ${source.slice(0, 3)} comments, keeping the comment color`, async () => {
     const { bold, comment } = await boldAndComment(`${source}\ncontract C {}`)
     assert.deepEqual(bold, ['@notice', '@custom:security'])
-    assert.equal(comment, source.replaceAll('\n', ''))
+    assert.equal(comment, source)
   })
 }
