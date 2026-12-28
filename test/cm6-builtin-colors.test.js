@@ -24,7 +24,7 @@ async function colorsOf(word) {
   return { light: await colored(defaultHighlightStyle), dark: await colored(darkStyle) }
 }
 
-for (const word of ['msg', 'block', 'tx', 'abi', 'this', 'super']) {
+for (const word of ['msg', 'sender', 'block', 'chainid', 'tx', 'origin', 'abi', 'encode', 'this', 'super']) {
   test(`CodeMirror 6 colors ${word} in the light and dark themes`, async () => {
     assert.deepEqual(await colorsOf(word), { light: true, dark: true })
   })

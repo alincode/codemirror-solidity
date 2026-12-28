@@ -216,6 +216,7 @@ expression[@isGroup=Expression] {
   Boolean |
   VariableName |
   Builtin |
+  GlobalObject |
   ElementaryType |
   PayableType |
   ParenthesizedExpression |
@@ -223,6 +224,7 @@ expression[@isGroup=Expression] {
   ArrayExpression |
   NewExpression |
   MemberExpression |
+  GlobalMember |
   IndexExpression |
   CallExpression |
   UnaryExpression |
@@ -237,9 +239,14 @@ expression[@isGroup=Expression] {
 Boolean { @specialize[@name=BooleanLiteral]<identifier, "true"> | @specialize[@name=BooleanLiteral]<identifier, "false"> }
 
 Builtin[@dynamicPrecedence=1] {
-  ckw<"msg"> | ckw<"block"> | ckw<"tx"> | ckw<"abi"> | ckw<"this"> | ckw<"super"> |
+  ckw<"this"> | ckw<"super"> |
   ckw<"type"> | ckw<"now"> | ckw<"sha3"> | ckw<"suicide">
 }
+
+GlobalObject[@name=Builtin, @dynamicPrecedence=1] { ckw<"msg"> | ckw<"block"> | ckw<"tx"> | ckw<"abi"> }
+
+GlobalMember[@name=MemberExpression, @dynamicPrecedence=1] { GlobalObject ~global !member "." BuiltinProperty }
+BuiltinProperty { identifier ~name }
 
 unit<term> { @extend[@name=Unit]<identifier, term> }
 NumberWithUnit[@dynamicPrecedence=1] {

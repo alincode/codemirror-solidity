@@ -12,7 +12,7 @@ export const solidityHighlighting = styleTags({
   'let switch case default leave mapping': t.keyword,
   BooleanLiteral: t.bool,
   Unit: t.unit,
-  'msg block tx abi now sha3 suicide': t.standard(t.special(t.variableName)),
+  'msg block tx abi now sha3 suicide BuiltinProperty': t.standard(t.special(t.variableName)),
   'this super': t.self,
   ElementaryType: t.typeName,
   'UserType PragmaName': t.typeName,

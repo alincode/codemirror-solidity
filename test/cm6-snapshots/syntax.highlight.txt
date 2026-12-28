@@ -108,7 +108,7 @@
 14	punctuation	(
 14	variableName2	msg
 14	punctuation	.
-14	propertyName	sender
+14	variableName2	sender
 14	punctuation	)
 14	punctuation	,
 14	typeName	IERC20
@@ -158,7 +158,7 @@
 20	punctuation	(
 20	variableName2	msg
 20	punctuation	.
-20	propertyName	sender
+20	variableName2	sender
 20	variableName	owner
 20	punctuation	,
 20	string	"no"
@@ -376,7 +376,7 @@
 33	punctuation	(
 33	variableName2	msg
 33	punctuation	.
-33	propertyName	sender
+33	variableName2	sender
 33	punctuation	)
 33	punctuation	;
 33	punctuation	}
@@ -385,7 +385,7 @@
 34	punctuation	(
 34	variableName2	msg
 34	punctuation	.
-34	propertyName	sender
+34	variableName2	sender
 34	punctuation	,
 34	typeName	address
 34	punctuation	(
@@ -418,7 +418,7 @@
 37	punctuation	]
 37	variableName2	abi
 37	punctuation	.
-37	propertyName	encodeCall
+37	variableName2	encodeCall
 37	punctuation	(
 37	variableName	f
 37	punctuation	,
@@ -577,7 +577,7 @@
 50	punctuation	(
 50	variableName2	msg
 50	punctuation	.
-50	propertyName	sender
+50	variableName2	sender
 50	punctuation	)
 50	punctuation	;
 50	punctuation	}

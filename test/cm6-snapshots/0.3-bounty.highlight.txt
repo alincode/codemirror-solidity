@@ -58,7 +58,7 @@
 23	punctuation	]
 23	variableName2	msg
 23	punctuation	.
-23	propertyName	sender
+23	variableName2	sender
 23	punctuation	;
 24	keyword	return
 24	variableName	target
