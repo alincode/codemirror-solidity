@@ -36,7 +36,7 @@ test('a contract name from an earlier document is forgotten', () => {
   tokenizeLine(mode, first, declaration)
 
   const second = CodeMirror.startState(mode)
-  assert.notEqual(tokenizeLine(mode, second, usage).Wallet, 'variable')
+  assert.equal(tokenizeLine(mode, second, usage).Wallet, 'variable')
 })
 
 test('a contract declared after a saved state is not known when resuming from it', () => {
@@ -46,5 +46,5 @@ test('a contract declared after a saved state is not known when resuming from it
   const saved = CodeMirror.copyState(mode, state)
   tokenizeLine(mode, state, declaration)
 
-  assert.notEqual(tokenizeLine(mode, saved, usage).Wallet, 'variable')
+  assert.equal(tokenizeLine(mode, saved, usage).Wallet, 'variable')
 })
