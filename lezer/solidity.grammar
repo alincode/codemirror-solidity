@@ -255,7 +255,8 @@ YulBuiltin { yulBuiltinName }
 
 GlobalObject[@name=Builtin, @dynamicPrecedence=1] { ckw<"msg"> | ckw<"block"> | ckw<"tx"> | ckw<"abi"> }
 
-TypeCall[@name=CallExpression, @dynamicPrecedence=1] { TypeFunction !call ArgumentList }
+TypeCall[@name=CallExpression, @dynamicPrecedence=1] { TypeFunction !call TypeArgument }
+TypeArgument { "(" expression ")" }
 TypeFunction[@name=Builtin] { ckw<"type"> }
 
 GlobalMember[@name=MemberExpression, @dynamicPrecedence=1] {

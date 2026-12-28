@@ -15,6 +15,7 @@ const cases = [
   ['try this.f() {} catch Panic(uint c) {}', 'Panic', builtin],
   ['x = type(uint256).max;', 'max', builtin],
   ['x = type(C).name;', 'name', builtin],
+  ['x = type(C).name;', 'C', type],
   ['log0(x);', 'log0', builtin],
   ['x = new Token(0);', 'Token', type],
   ['Token t = x;', 'Token', type],

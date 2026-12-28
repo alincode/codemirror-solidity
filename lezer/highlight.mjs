@@ -21,7 +21,7 @@ export const solidityHighlighting = styleTags({
   'UserType PragmaName': t.typeName,
   'FunctionDeclaration/ModifierInvocation/TypePath/UserType': t.function(t.variableName),
   'SpecialFunctionDeclaration/ModifierInvocation/TypePath/UserType': t.function(t.variableName),
-  'ImportedName/VariableName': t.typeName,
+  'ImportedName/VariableName TypeArgument/VariableName': t.typeName,
   'LocalDeclaration/VariableName': t.typeName,
   'NewExpression/VariableName NewExpression/CallExpression/VariableName': t.typeName,
   TypeDefinition: t.definition(t.typeName),
