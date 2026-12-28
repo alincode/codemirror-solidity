@@ -328,7 +328,7 @@ YulLabel { VariableName ":" }
 
 YulReturn { kw<"return"> ArgumentList }
 
-YulVariable { ckw<"let"> commaSep1<VariableDefinition> (":=" expression ~brace)? }
+YulVariable[@dynamicPrecedence=1] { ckw<"let"> commaSep1<VariableDefinition> (":=" expression ~brace)? }
 YulAssignment { commaSep1<expression> ":=" expression ~brace }
 YulIf { kw<"if"> expression ~brace YulBlock }
 YulFor { kw<"for"> YulBlock expression ~brace YulBlock YulBlock }
@@ -339,7 +339,7 @@ YulFunction {
   kw<"function"> FunctionDefinition "(" commaSep<VariableDefinition> ")"
   ("->" commaSep1<VariableDefinition>)? YulBlock
 }
-YulLeave { ckw<"leave"> }
+YulLeave[@dynamicPrecedence=1] { ckw<"leave"> }
 
 // Helpers
 

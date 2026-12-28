@@ -495,8 +495,8 @@
 181	comment	// solhint-disable-next-line no-inline-assembly
 182	keyword	assembly
 182	punctuation	{
-183	variableName	let
-183	variableName	returndata_size
+183	keyword	let
+183	variableName definition	returndata_size
 183	variableName	mload
 183	punctuation	(
 183	variableName	returndata
