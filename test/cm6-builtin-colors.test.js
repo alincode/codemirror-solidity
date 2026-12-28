@@ -3,13 +3,17 @@
 const assert = require('node:assert/strict')
 const { test } = require('node:test')
 
-const source = 'contract C { function f() public { msg.sender; block.chainid; tx.origin; abi.encode(); this.f(); super.f(); let(); } }'
+const source =
+  'contract C { function f() public { msg.sender; block.chainid; tx.origin; abi.encode(); this.f(); super.f(); let(); } }'
 
 async function colorsOf(word) {
   const { defaultHighlightStyle } = await import('@codemirror/language')
   const { highlightTree } = await import('@lezer/highlight')
   const { solidityLanguage, solidityDark } = await import('../cm6.mjs')
-  const darkStyle = solidityDark.flat(9).map((part) => part.value).find((value) => value?.style)
+  const darkStyle = solidityDark
+    .flat(9)
+    .map((part) => part.value)
+    .find((value) => value?.style)
   const colored = async (style) => {
     let found = false
     highlightTree(solidityLanguage.parser.parse(source), style, (from, to) => {

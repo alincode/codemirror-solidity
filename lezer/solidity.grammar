@@ -236,7 +236,7 @@ expression[@isGroup=Expression] {
 
 Boolean { @specialize[@name=BooleanLiteral]<identifier, "true"> | @specialize[@name=BooleanLiteral]<identifier, "false"> }
 
-Builtin {
+Builtin[@dynamicPrecedence=1] {
   ckw<"msg"> | ckw<"block"> | ckw<"tx"> | ckw<"abi"> | ckw<"this"> | ckw<"super"> |
   ckw<"type"> | ckw<"now"> | ckw<"sha3"> | ckw<"suicide">
 }

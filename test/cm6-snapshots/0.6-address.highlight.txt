@@ -60,7 +60,7 @@
 56	punctuation	(
 56	typeName	address
 56	punctuation	(
-56	variableName	this
+56	keyword	this
 56	punctuation	)
 56	punctuation	.
 56	propertyName	balance
@@ -221,7 +221,7 @@
 117	punctuation	(
 117	typeName	address
 117	punctuation	(
-117	variableName	this
+117	keyword	this
 117	punctuation	)
 117	punctuation	.
 117	propertyName	balance

@@ -77,16 +77,16 @@
 40	punctuation	)
 40	typeName	onlymanyowners
 40	punctuation	(
-40	variableName	sha3
+40	variableName2	sha3
 40	punctuation	(
-40	variableName	msg
+40	variableName2	msg
 40	punctuation	.
 40	propertyName	data
 40	punctuation	)
 40	punctuation	)
 40	keyword	external
 40	punctuation	{
-41	variableName	suicide
+41	variableName2	suicide
 41	punctuation	(
 41	variableName	_to
 41	punctuation	)
@@ -101,18 +101,18 @@
 46	comment	// just being sent some cash?
 47	keyword	if
 47	punctuation	(
-47	variableName	msg
+47	variableName2	msg
 47	punctuation	.
 47	propertyName	value
 47	number	0
 47	punctuation	)
 48	variableName	Deposit
 48	punctuation	(
-48	variableName	msg
+48	variableName2	msg
 48	punctuation	.
 48	propertyName	sender
 48	punctuation	,
-48	variableName	msg
+48	variableName2	msg
 48	punctuation	.
 48	propertyName	value
 48	punctuation	)
@@ -153,7 +153,7 @@
 57	punctuation	{
 58	variableName	SingleTransact
 58	punctuation	(
-58	variableName	msg
+58	variableName2	msg
 58	punctuation	.
 58	propertyName	sender
 58	punctuation	,
@@ -189,13 +189,13 @@
 64	punctuation	}
 65	comment	// determine our operation hash.
 66	variableName	_r
-66	variableName	sha3
+66	variableName2	sha3
 66	punctuation	(
-66	variableName	msg
+66	variableName2	msg
 66	punctuation	.
 66	propertyName	data
 66	punctuation	,
-66	variableName	block
+66	variableName2	block
 66	punctuation	.
 66	propertyName	number
 66	punctuation	)
@@ -243,7 +243,7 @@
 71	punctuation	(
 71	variableName	_r
 71	punctuation	,
-71	variableName	msg
+71	variableName2	msg
 71	punctuation	.
 71	propertyName	sender
 71	punctuation	,
@@ -319,7 +319,7 @@
 81	punctuation	}
 82	variableName	MultiTransact
 82	punctuation	(
-82	variableName	msg
+82	variableName2	msg
 82	punctuation	.
 82	propertyName	sender
 82	punctuation	,
@@ -393,7 +393,7 @@
 94	punctuation	]
 94	punctuation	;
 95	punctuation	}
-96	variableName	super
+96	keyword	super
 96	punctuation	.
 96	propertyName	clearPending
 96	punctuation	(

@@ -92,7 +92,7 @@
 66	punctuation	(
 66	typeName	address
 66	punctuation	(
-66	variableName	this
+66	keyword	this
 66	punctuation	)
 66	punctuation	.
 66	propertyName	balance
