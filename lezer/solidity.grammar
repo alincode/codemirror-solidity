@@ -178,6 +178,7 @@ statement[@isGroup=Statement] {
   ThrowStatement |
   AssemblyStatement |
   UncheckedBlock |
+  PlaceholderStatement |
   BreakStatement |
   ContinueStatement |
   LocalDeclaration |
@@ -201,6 +202,7 @@ ThrowStatement { kw<"throw"> ";" }
 BreakStatement { kw<"break"> ";" }
 ContinueStatement { kw<"continue"> ";" }
 UncheckedBlock { kw<"unchecked"> Block }
+PlaceholderStatement[@dynamicPrecedence=1] { ckw<"_"> ";" }
 ExpressionStatement { expression ";" }
 
 functionTypeOrArray { FunctionType | functionTypeOrArray "[" expression? "]" }

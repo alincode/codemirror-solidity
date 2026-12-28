@@ -9,7 +9,7 @@ export const solidityHighlighting = styleTags({
   'public private internal external': t.modifier,
   'pure view payable constant immutable virtual override anonymous indexed transient': t.modifier,
   'memory storage calldata': t.modifier,
-  'let switch case default leave mapping': t.keyword,
+  'let switch case default leave mapping _': t.keyword,
   BooleanLiteral: t.bool,
   Unit: t.unit,
   'msg block tx abi now sha3 suicide BuiltinProperty YulBuiltin': t.standard(t.special(t.variableName)),
