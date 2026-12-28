@@ -443,8 +443,8 @@
 39	string	"memory-safe"
 39	punctuation	)
 39	punctuation	{
-40	variableName	let
-40	variableName	p
+40	keyword	let
+40	variableName definition	p
 40	variableName	mload
 40	punctuation	(
 40	number	0x40
@@ -457,7 +457,7 @@
 41	keyword	case
 41	number	0
 41	punctuation	{
-41	variableName	leave
+41	keyword	leave
 41	punctuation	}
 41	keyword	default
 41	punctuation	{
@@ -470,8 +470,8 @@
 41	punctuation	}
 42	keyword	for
 42	punctuation	{
-42	variableName	let
-42	variableName	i
+42	keyword	let
+42	variableName definition	i
 42	number	0
 42	punctuation	}
 42	variableName	lt

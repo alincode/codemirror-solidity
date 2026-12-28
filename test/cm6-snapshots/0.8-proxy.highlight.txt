@@ -38,8 +38,8 @@
 29	punctuation	)
 31	comment	// Call the implementation.
 32	comment	// out and outsize are 0 because we don't know the size yet.
-33	variableName	let
-33	variableName	result
+33	keyword	let
+33	variableName definition	result
 33	variableName	delegatecall
 33	punctuation	(
 33	variableName	gas
