@@ -194,10 +194,11 @@ DoStatement { kw<"do"> statement kw<"while"> "(" expression ")" ";" }
 TryStatement {
   kw<"try"> expression (kw<"returns"> ParameterList)? Block CatchClause+
 }
-CatchClause { kw<"catch"> (identifier? ParameterList)? Block }
+CatchClause { kw<"catch"> (CatchName? ParameterList)? Block }
+CatchName { identifier }
 ReturnStatement { kw<"return"> expression? ";" }
 EmitStatement { kw<"emit"> expression ";" }
-RevertStatement { ckw<"revert"> expression? ";" }
+RevertStatement { ckw<"revert"> ~revert expression? ";" }
 ThrowStatement { kw<"throw"> ";" }
 BreakStatement { kw<"break"> ";" }
 ContinueStatement { kw<"continue"> ";" }
@@ -207,7 +208,8 @@ ExpressionStatement { expression ";" }
 
 functionTypeOrArray { FunctionType | functionTypeOrArray "[" expression? "]" }
 
-LocalDeclaration { (expression | functionTypeOrArray) DataLocation? VariableDefinition ("=" expression)? ";" }
+LocalDeclaration { (expression | functionTypeOrArray) DataLocation? VariableDefinition ("=" Initializer)? ";" }
+Initializer { expression }
 
 // Expressions
 
@@ -236,22 +238,30 @@ expression[@isGroup=Expression] {
   ConditionalExpression |
   AssignmentExpression |
   PayableCall |
-  MappingType
+  MappingType |
+  TypeCall
 }
 
 Boolean { @specialize[@name=BooleanLiteral]<identifier, "true"> | @specialize[@name=BooleanLiteral]<identifier, "false"> }
 
 Builtin[@dynamicPrecedence=1] {
   ckw<"this"> | ckw<"super"> |
-  ckw<"type"> | ckw<"now"> | ckw<"sha3"> | ckw<"suicide"> |
-  ckw<"require"> | ckw<"assert"> | ckw<"keccak256"> | ckw<"sha256"> | ckw<"ripemd160"> | ckw<"ecrecover"> | ckw<"addmod"> | ckw<"mulmod"> | ckw<"gasleft"> | ckw<"blockhash"> | ckw<"blobhash"> | ckw<"selfdestruct">
+  ckw<"now"> | ckw<"sha3"> | ckw<"suicide"> |
+  ckw<"require"> | ckw<"assert"> | ckw<"keccak256"> | ckw<"sha256"> | ckw<"ripemd160"> | ckw<"ecrecover"> | ckw<"addmod"> | ckw<"mulmod"> | ckw<"gasleft"> | ckw<"blockhash"> | ckw<"blobhash"> | ckw<"selfdestruct"> | ckw<"revert"> ~revert |
+  ckw<"log0"> | ckw<"log1"> | ckw<"log2"> | ckw<"log3"> | ckw<"log4">
 }
 
 YulBuiltin { yulBuiltinName }
 
 GlobalObject[@name=Builtin, @dynamicPrecedence=1] { ckw<"msg"> | ckw<"block"> | ckw<"tx"> | ckw<"abi"> }
 
-GlobalMember[@name=MemberExpression, @dynamicPrecedence=1] { GlobalObject ~global !member "." BuiltinProperty }
+TypeCall[@name=CallExpression, @dynamicPrecedence=1] { TypeFunction !call TypeArgument }
+TypeArgument { "(" expression ")" }
+TypeFunction[@name=Builtin] { ckw<"type"> }
+
+GlobalMember[@name=MemberExpression, @dynamicPrecedence=1] {
+  (GlobalObject | TypeCall) ~global !member "." BuiltinProperty
+}
 BuiltinProperty { identifier ~name }
 
 unit<term> { @extend[@name=Unit]<identifier, term> }

@@ -538,7 +538,7 @@
 186	punctuation	}
 186	keyword	else
 186	punctuation	{
-187	variableName	revert
+187	variableName2	revert
 187	punctuation	(
 187	variableName	errorMessage
 187	punctuation	)

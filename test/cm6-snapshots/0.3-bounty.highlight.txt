@@ -44,10 +44,10 @@
 21	typeName	Token
 21	punctuation	)
 21	punctuation	{
-22	variableName	Token
+22	typeName	Token
 22	variableName definition	target
 22	keyword	new
-22	variableName	Token
+22	typeName	Token
 22	punctuation	(
 22	number	0
 22	punctuation	)

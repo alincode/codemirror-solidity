@@ -313,7 +313,7 @@
 30	number	3
 30	punctuation	)
 30	punctuation	;
-31	variableName	S
+31	typeName	S
 31	keyword	storage
 31	variableName definition	s
 31	variableName	x
@@ -321,7 +321,7 @@
 31	number	0
 31	punctuation	]
 31	punctuation	;
-32	variableName	Token
+32	typeName	Token
 32	variableName definition	t
 32	variableName	Token
 32	punctuation	(
@@ -353,13 +353,14 @@
 33	punctuation	;
 33	punctuation	}
 33	keyword	catch
+33	variableName2	Error
 33	punctuation	(
 33	typeName	string
 33	keyword	memory
 33	variableName definition	reason
 33	punctuation	)
 33	punctuation	{
-33	variableName	revert
+33	variableName2	revert
 33	punctuation	(
 33	variableName	reason
 33	punctuation	)
@@ -397,7 +398,7 @@
 34	typeName	uint256
 34	punctuation	)
 34	punctuation	.
-34	propertyName	max
+34	variableName2	max
 34	punctuation	)
 34	punctuation	;
 35	variableName	r

@@ -25,7 +25,7 @@
 30	punctuation	{
 31	variableName	_escrow
 31	keyword	new
-31	variableName	Escrow
+31	typeName	Escrow
 31	punctuation	(
 31	punctuation	)
 31	punctuation	;
