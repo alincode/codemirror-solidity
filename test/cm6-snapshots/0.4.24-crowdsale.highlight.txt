@@ -129,9 +129,9 @@
 77	punctuation	{
 78	variableName	buyTokens
 78	punctuation	(
-78	variableName	msg
+78	variableName2	msg
 78	punctuation	.
-78	propertyName	sender
+78	variableName2	sender
 78	punctuation	)
 78	punctuation	;
 79	punctuation	}
@@ -147,9 +147,9 @@
 85	punctuation	{
 87	typeName	uint256
 87	variableName definition	weiAmount
-87	variableName	msg
+87	variableName2	msg
 87	punctuation	.
-87	propertyName	value
+87	variableName2	value
 87	punctuation	;
 88	variableName	_preValidatePurchase
 88	punctuation	(
@@ -185,9 +185,9 @@
 97	keyword	emit
 97	variableName	TokenPurchase
 97	punctuation	(
-98	variableName	msg
+98	variableName2	msg
 98	punctuation	.
-98	propertyName	sender
+98	variableName2	sender
 98	punctuation	,
 99	variableName	_beneficiary
 99	punctuation	,
@@ -350,9 +350,9 @@
 203	punctuation	.
 203	propertyName	transfer
 203	punctuation	(
-203	variableName	msg
+203	variableName2	msg
 203	punctuation	.
-203	propertyName	value
+203	variableName2	value
 203	punctuation	)
 203	punctuation	;
 204	punctuation	}

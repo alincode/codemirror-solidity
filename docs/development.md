@@ -26,6 +26,16 @@ CI checks the JavaScript formatting. To fix it, run:
 npm run format
 ```
 
+## Coloring principles
+
+The goal is a better design, not the easiest change. When you add or change a color in the CodeMirror 6 highlighting:
+
+- A color carries a meaning. Things of the same kind share a color.
+- A built-in value is one unit. `msg.sender`, `block.chainid` and `abi.encode` are colored as a whole, not just `msg`, `block` or `abi`, or the member looks like a field you declared.
+- Your own names stay your own. In `this.f()` and `super.f()`, only `this` and `super` are colored as built in.
+
+To decide what kind of thing a word is, use [Sublime Text's scope naming guide](https://www.sublimetext.com/docs/scope_naming.html) and the capture list in [nvim-treesitter's contributing guide](https://github.com/nvim-treesitter/nvim-treesitter/blob/master/CONTRIBUTING.md). The [VS Code semantic highlight guide](https://code.visualstudio.com/api/language-extensions/semantic-highlight-guide) covers marking what belongs to the standard library.
+
 ## Rebuilding solidity.js
 
 `solidity.js` is built from `index.js` and `src/parser.js`. You do not need to rebuild it when you change them: `npm pack`/`npm publish` build it first (`prepack`), and the website build makes its own copy. The copy in the repository is refreshed in the release PR.

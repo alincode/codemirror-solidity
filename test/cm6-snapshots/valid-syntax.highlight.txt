@@ -61,9 +61,9 @@
 9	punctuation	)
 9	punctuation	{
 10	keyword	return
-10	variableName	abi
+10	variableName2	abi
 10	punctuation	.
-10	propertyName	encodeCall
+10	variableName2	encodeCall
 10	punctuation	(
 10	variableName	I
 10	punctuation	.
@@ -92,9 +92,9 @@
 13	typeName	uint256
 13	variableName definition	c
 13	punctuation	)
-13	variableName	abi
+13	variableName2	abi
 13	punctuation	.
-13	propertyName	decode
+13	variableName2	decode
 13	punctuation	(
 13	variableName	b
 13	punctuation	,
@@ -253,7 +253,7 @@
 30	punctuation	)
 30	punctuation	{
 31	keyword	return
-31	variableName	this
+31	keyword	this
 31	punctuation	.
 31	propertyName	memberNamedLikeAType
 31	punctuation	.

@@ -30,6 +30,7 @@ const solidityDarkHighlightStyle = HighlightStyle.define([
   { tag: [t.typeName, t.definition(t.typeName)], color: '#56d4a0' },
   { tag: [t.definition(t.variableName), t.definition(t.function(t.variableName))], color: '#79b8ff' },
   { tag: t.definition(t.propertyName), color: '#a5d6ff' },
+  { tag: t.special(t.variableName), color: '#ffa657' },
   { tag: t.bool, color: '#b392f0' },
   { tag: t.number, color: '#7ee787' },
   { tag: t.string, color: '#ff9492' },
