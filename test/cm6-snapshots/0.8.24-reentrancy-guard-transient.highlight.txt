@@ -45,7 +45,7 @@
 39	punctuation	(
 39	punctuation	)
 39	punctuation	;
-40	variableName	_
+40	keyword	_
 40	punctuation	;
 41	variableName	_nonReentrantAfter
 41	punctuation	(
@@ -62,7 +62,7 @@
 53	punctuation	(
 53	punctuation	)
 53	punctuation	;
-54	variableName	_
+54	keyword	_
 54	punctuation	;
 55	punctuation	}
 57	keyword	function

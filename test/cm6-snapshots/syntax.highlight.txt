@@ -164,7 +164,7 @@
 20	string	"no"
 20	punctuation	)
 20	punctuation	;
-20	variableName	_
+20	keyword	_
 20	punctuation	;
 20	punctuation	}
 21	keyword	constructor
