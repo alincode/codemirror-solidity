@@ -290,6 +290,8 @@ function createParser() {
 
   let isOperatorChar = /[+\-*&^%:=<>!|\/~]/
   const assignmentOperator = /^([-+*/%&|^:]|<<|>>)?=$/
+  const expressionOpener = /^([;{}(\[,]|return)$/
+  const continuationStart = /^(\.(?!\d)|\?|:(?!=))/
   let isNegativeChar = /[-]/
 
   let curPunc
@@ -815,13 +817,24 @@ function createParser() {
     this.prev = prev
   }
   function pushContext(state, col, type) {
-    return (state.context = new Context(state.indented, col, type, null, state.context))
+    state.context = new Context(state.indented, col, type, null, state.context)
+    state.context.outerExpressionIndented = state.expressionIndented
+    return state.context
   }
   function popContext(state) {
     if (!state.context.prev) return
     let t = state.context.type
     if (t == ')' || t == ']' || t == '}') state.indented = state.context.indented
+    state.expressionIndented = state.context.outerExpressionIndented
     return (state.context = state.context.prev)
+  }
+
+  // The indentation of the line where the current expression starts, so that
+  // its `.member`, `?` and `:` lines can be indented one level under it.
+  function trackExpression(text, style, state) {
+    if (style == 'doc' || style == 'docReserve') return
+    if (state.expressionExpected && !continuationStart.test(text)) state.expressionIndented = state.indented
+    state.expressionExpected = expressionOpener.test(text) || assignmentOperator.test(text)
   }
 
   // A declaration stays open until its body or `;`, so that the modifiers and
@@ -845,6 +858,8 @@ function createParser() {
         indentUnit: indentUnit,
         indented: 0,
         startOfLine: true,
+        expressionExpected: true,
+        expressionIndented: 0,
         contractList: {},
       }
     },
@@ -884,6 +899,7 @@ function createParser() {
       if (ctx.align == null) ctx.align = true
       const header = state.header
       trackHeader(stream.current(), state)
+      trackExpression(stream.current(), style, state)
 
       if (curPunc == '{') {
         pushContext(state, stream.column(), '}')
@@ -915,6 +931,7 @@ function createParser() {
       if (state.bodyExpected && !/^\{/.test(textAfter)) return state.indented + state.indentUnit
       let ctx = state.context,
         firstChar = textAfter && textAfter.charAt(0)
+      if (continuationStart.test(textAfter)) return state.expressionIndented + state.indentUnit
       if (state.valueExpected) return state.indented + state.indentUnit
       if (ctx.type == 'case' && /^(?:case|default)\b/.test(textAfter)) {
         state.context.type = '}'
