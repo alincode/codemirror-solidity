@@ -382,7 +382,7 @@ function createParser() {
         state.nameExpected = true
         return style
       }
-      if (style == 'variable') return definitionStyle(state)
+      if (style == 'variable') return state.context.parameterList ? 'parameterValue' : definitionStyle(state)
     } else if (style == 'variable' && state.context.kind == 'enum') {
       return fieldDefinition
     }
@@ -569,12 +569,6 @@ function createParser() {
     }
     if (state.lastToken == 'function') {
       state.lastToken = 'functionName'
-      if (state.para == null) {
-        state.grammar = 'function'
-        state.para = ''
-      }
-      //state.parasMode = isNaN(state.parasMode) ? 1 : state.functionLayerCount++;
-      state.para += 'functionName'
       return 'functionName'
     }
 
@@ -601,10 +595,6 @@ function createParser() {
       state.contractList[cur] = true
       state.lastToken = null
     }
-    if (state.grammar == 'function') {
-      return 'parameterValue'
-    }
-
     if (isUserDefinedType(previousWord, afterArrow, stream, state)) return userDefinedType
     return 'variable'
   }
@@ -782,20 +772,6 @@ function createParser() {
   }
 
   function updateGarmmer(ch, state) {
-    if (ch == ',' && state.para == 'functionName(variable') {
-      state.para = 'functionName('
-    }
-    if (state.para != null && state.para.startsWith('functionName')) {
-      if (ch == ')') {
-        if (state.para.endsWith('(')) {
-          state.para = state.para.substr(0, state.para.length - 1)
-          if (state.para == 'functionName') state.grammar = ''
-        }
-      } else if (ch == '(') {
-        state.para += ch
-      }
-    }
-
     if (ch == '(' && state.lastToken == 'function') {
       state.lastToken = null
     } else if (ch == '(' && state.lastToken == 'functionName') {
@@ -922,6 +898,7 @@ function createParser() {
       else if (curPunc == '(') {
         pushContext(state, stream.column(), ')')
         state.context.mapping = state.followsMapping
+        state.context.parameterList = /^(functionName|returns)\($/.test(state.lastToken)
       } else if (curPunc == 'case') ctx.type = 'case'
       else if (curPunc == '}' && ctx.type == '}') popContext(state)
       else if (curPunc == ctx.type) {
