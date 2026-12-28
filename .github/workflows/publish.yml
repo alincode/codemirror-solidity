@@ -17,6 +17,15 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+      - name: Check that the release tag matches package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Release tag $TAG does not match version $version in package.json"
+            exit 1
+          fi
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm publish
