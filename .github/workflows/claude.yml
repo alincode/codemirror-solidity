@@ -15,17 +15,22 @@ permissions:
 
 jobs:
   claude:
-    # Run only when someone mentions @claude. claude-code-action itself also
-    # checks that the person who mentioned it has write access to the repo.
+    # Run only when the repo owner, an organization member or a collaborator
+    # mentions @claude, so a mention from anyone else skips the job before it
+    # starts. claude-code-action also checks for write access on its own.
     if: >-
       (github.event_name == 'issues' &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
         (contains(github.event.issue.body, '@claude') ||
          contains(github.event.issue.title, '@claude'))) ||
       (github.event_name == 'issue_comment' &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
         contains(github.event.comment.body, '@claude')) ||
       (github.event_name == 'pull_request_review_comment' &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
         contains(github.event.comment.body, '@claude')) ||
       (github.event_name == 'pull_request_review' &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association) &&
         contains(github.event.review.body, '@claude'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
