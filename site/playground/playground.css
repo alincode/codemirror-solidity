@@ -48,6 +48,7 @@ pre.usage {
   line-height: 1.7;
 }
 .note { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+.note.hint { margin: 0 0 12px; }
 
 @media (max-width: 640px) {
   .playground { padding-top: 24px; }
