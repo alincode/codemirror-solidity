@@ -14,6 +14,15 @@ export const builtinFunctions = words(`
   require assert revert keccak256 sha256 ripemd160 ecrecover addmod mulmod gasleft blockhash blobhash erc7201
 `)
 
+export const yulBuiltins = words(`
+  add addmod address and balance basefee blobbasefee blobhash blockhash byte call callcode calldatacopy
+  calldataload calldatasize caller callvalue chainid clz coinbase create create2 delegatecall div eq exp
+  extcodecopy extcodehash extcodesize gas gaslimit gasprice gt invalid iszero keccak256 log0 log1 log2 log3 log4
+  lt mcopy mload mod msize mstore mstore8 mul mulmod not number or origin pop prevrandao return returndatacopy
+  returndatasize revert sar sdiv selfbalance sgt shl shr signextend sload slt smod sstore staticcall stop sub
+  timestamp tload tstore xor
+`)
+
 export const builtinObjects = words('msg block tx abi this super')
 
 export const members = {
