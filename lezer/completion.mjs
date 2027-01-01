@@ -21,7 +21,6 @@ const memberOptions = new Map(
 )
 
 const integerTypeOptions = toOptions(words.integerTypeMembers, 'property')
-const namedTypeOptions = toOptions(words.namedTypeMembers, 'property')
 
 const commentOrString =
   /\/\/[^\n]*|\/\*[^]*?(?:(?<blockEnd>\*\/)|$)|(?<quote>["'])(?:\\[^]?|(?!\k<quote>)[^\\\n])*(?<closingQuote>\k<quote>)?/g
@@ -47,9 +46,7 @@ function optionsAt(context, node, afterDot) {
 }
 
 function membersOf(object) {
-  const typeArgument = /^type\s*\(\s*([^)]*?)\s*\)$/.exec(object)?.[1]
-  if (!typeArgument) return memberOptions.get(object)
-  return /^u?int\d*$/.test(typeArgument) ? integerTypeOptions : namedTypeOptions
+  return /^type\s*\(\s*u?int\d*\s*\)$/.test(object) ? integerTypeOptions : memberOptions.get(object)
 }
 
 export function completeSolidity(context) {

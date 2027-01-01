@@ -26,5 +26,3 @@ export const members = {
 }
 
 export const integerTypeMembers = words('min max')
-
-export const namedTypeMembers = words('name creationCode runtimeCode interfaceId min max')

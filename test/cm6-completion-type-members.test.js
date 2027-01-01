@@ -10,33 +10,20 @@ const integerTypeSamples = {
   max: inFunction('uint a = type(uint).max;'),
 }
 
-const namedTypeSamples = {
-  name: `contract D {} ${inFunction('string memory a = type(D).name;')}`,
-  creationCode: `contract D {} ${inFunction('bytes memory a = type(D).creationCode;')}`,
-  runtimeCode: `contract D {} ${inFunction('bytes memory a = type(D).runtimeCode;')}`,
-  interfaceId: `interface I {} ${inFunction('bytes4 a = type(I).interfaceId;')}`,
-  min: `enum E { A } ${inFunction('E a = type(E).min;')}`,
-  max: `enum E { A } ${inFunction('E a = type(E).max;')}`,
-}
-
-test('every suggested member of type(X) compiles', async () => {
-  const { integerTypeMembers, namedTypeMembers } = await import('../lezer/completion-words.mjs')
+test('every suggested member of an integer type compiles', async () => {
+  const { integerTypeMembers } = await import('../lezer/completion-words.mjs')
   assert.deepEqual(Object.keys(integerTypeSamples), integerTypeMembers)
-  assert.deepEqual(Object.keys(namedTypeSamples), namedTypeMembers)
-  for (const source of [...Object.values(integerTypeSamples), ...Object.values(namedTypeSamples)]) {
+  for (const source of Object.values(integerTypeSamples)) {
     assert.deepEqual(compileErrors(source), [], source)
   }
 })
 
 const integer = ['min', 'max']
-const named = ['name', 'creationCode', 'runtimeCode', 'interfaceId', 'min', 'max']
 
 const suggested = {
   'type(uint256)': ['uint a = type(uint256).|', integer, ''],
   'type(int8) with spaces': ['int a = type( int8 ).mi|', integer, 'mi'],
-  'type(Name)': ['bytes4 a = type(Token).int|', named, 'int'],
-  'type(Library.Name)': ['bytes4 a = type(Library.Token).|', named, ''],
-  'type(Name) as an argument': ['g(type(Token).cr|)', named, 'cr'],
+  'type(uint8) as an argument': ['g(type(uint8).ma|)', integer, 'ma'],
   string: ['string memory a = string.|', ['concat'], ''],
   bytes: ['bytes memory a = bytes.con|', ['concat'], 'con'],
 }
@@ -52,7 +39,10 @@ for (const [object, [code, labels, replaced]] of Object.entries(suggested)) {
 const closed = {
   'another call': 'foo(uint).|',
   'a member named type': 'foo.type(uint).|',
-  'a member of type(X)': 'type(Token).name.|',
+  'a member of type(X)': 'type(uint256).max.|',
+  'type(Name)': 'type(Token).|',
+  'type(Library.Name)': 'type(Library.Token).|',
+  'type(address)': 'type(address).|',
   bytes32: 'bytes32.|',
 }
 
