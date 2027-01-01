@@ -37,6 +37,52 @@ test('every official Yul built-in is suggested or left out on purpose', async ()
   assert.deepEqual([...yulBuiltins].sort(), expected.sort())
 })
 
+const keywordSamples = {
+  break: 'for {} 1 {} { break }',
+  case: 'switch 1 case 0 {}',
+  continue: 'for {} 1 {} { continue }',
+  default: 'switch 1 default {}',
+  for: 'for {} 0 {} {}',
+  function: 'function f() {}',
+  if: 'if 1 {}',
+  leave: 'function f() { leave }',
+  let: 'let a := 1',
+  switch: 'switch 1 default {}',
+  true: 'let a := true',
+  false: 'let a := false',
+}
+
+test('every Yul keyword suggestion compiles', async () => {
+  const { yulStatementKeywords, yulLiterals } = await import('../lezer/completion-words.mjs')
+  assert.deepEqual(Object.keys(keywordSamples), [...yulStatementKeywords, ...yulLiterals])
+  for (const sample of Object.values(keywordSamples)) {
+    assert.deepEqual(compileErrors(inFunction(`assembly { ${sample} }`)), [], sample)
+  }
+})
+
+const keywordsByPosition = {
+  'at the start of a block': ['assembly { le| }', ['let'], ['true', 'leave', 'break', 'continue']],
+  'in a Yul function': ['assembly { function f() { le| } }', ['let', 'leave'], ['break', 'continue']],
+  'in a loop': ['assembly { for {} 1 {} { br| } }', ['break', 'continue'], ['leave']],
+  'in a condition in a loop': ['assembly { for {} 1 {} { if 1 { br| } } }', ['break', 'continue'], ['leave']],
+  'after another statement': ['assembly { let a := 1\n sw| }', ['switch'], ['true']],
+  'after a nested block': ['assembly { if 1 {} fo| }', ['for'], ['true']],
+  'after the value of a switch': ['assembly { switch a ca| }', ['case', 'default'], ['true']],
+  'after an assignment': ['assembly { let a := tr| }', ['true', 'false'], ['let', 'switch']],
+  'as an argument': ['assembly { mstore(0, fa|) }', ['true', 'false'], ['let', 'switch']],
+  'in a condition': ['assembly { if tr| }', ['true', 'false'], ['let', 'switch']],
+}
+
+for (const [name, [code, included, excluded]] of Object.entries(keywordsByPosition)) {
+  test(`completion suggests the Yul keywords that fit ${name}`, async () => {
+    for (const wrap of [inFunction, inFunctionAtEnd]) {
+      const { labels } = await complete(wrap(code))
+      for (const label of [...included, 'caller']) assert.ok(labels.includes(label), `"${label}" is not suggested`)
+      for (const label of excluded) assert.ok(!labels.includes(label), `"${label}" is suggested`)
+    }
+  })
+}
+
 const suggested = {
   'at the start of a statement': ['assembly { mst| }', 'mstore', 'mst'],
   'as an argument': ['assembly { mstore(0, cal|) }', 'caller', 'cal'],

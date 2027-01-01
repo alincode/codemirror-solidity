@@ -3,7 +3,10 @@ import * as words from './completion-words.mjs'
 
 const toOptions = (labels, type) => labels.map((label) => ({ label, type }))
 
-const yulOptions = toOptions(words.yulBuiltins, 'function')
+const yulBuiltinOptions = toOptions(words.yulBuiltins, 'function')
+const yulStatementOptions = [...toOptions(words.yulStatementKeywords, 'keyword'), ...yulBuiltinOptions]
+const yulKeywordParents = { leave: 'YulFunction', break: 'YulFor', continue: 'YulFor' }
+const yulExpressionOptions = [...toOptions(words.yulLiterals, 'keyword'), ...yulBuiltinOptions]
 
 const globalOptions = [
   ...toOptions(
@@ -29,6 +32,8 @@ const commentOrString =
 
 const nameBeingDeclared = /\b(?:contract|interface|library|struct|enum|event|error|modifier|function|type)\s+[\w$]*$/
 
+const yulExpressionStart = /(?::=|[(,]|\b(?:if|switch|case))\s*[\w$]*$/
+
 const natspecOptions = toOptions(
   words.natspecTags.map((tag) => (tag === 'custom' ? '@custom:' : `@${tag}`)),
   'keyword'
@@ -51,8 +56,13 @@ function isInside(node, name) {
   return false
 }
 
-function yulOptionsAt(node) {
-  return ['.', 'PropertyName', 'VariableDefinition', 'FunctionDefinition'].includes(node.name) ? null : yulOptions
+function yulOptionsAt(node, codeBefore) {
+  if (['.', 'PropertyName', 'VariableDefinition', 'FunctionDefinition'].includes(node.name)) return null
+  if (yulExpressionStart.test(codeBefore)) return yulExpressionOptions
+  return yulStatementOptions.filter(({ label }) => {
+    const parent = yulKeywordParents[label]
+    return !parent || isInside(node, parent)
+  })
 }
 
 function optionsAt(context, node, afterDot) {
@@ -71,7 +81,8 @@ export function completeSolidity(context) {
   const afterAt = context.matchBefore(/@[\w:]*/)
   if (!word && !afterDot && !afterAt && !context.explicit) return null
 
-  const openText = openCommentOrString(context.state.sliceDoc(0, context.pos))
+  const codeBefore = context.state.sliceDoc(0, context.pos)
+  const openText = openCommentOrString(codeBefore)
   if (openText) return completeNatspecTag(openText, context.pos)
   if (afterAt) return null
   if (word && /^\d/.test(word.text)) return null
@@ -80,6 +91,6 @@ export function completeSolidity(context) {
   const node = syntaxTree(context.state).resolveInner(context.pos, -1)
   if (isInside(node, 'PragmaDirective') || isInside(node, 'EnumDeclaration')) return null
 
-  const options = isInside(node, 'YulBlock') ? yulOptionsAt(node) : optionsAt(context, node, afterDot)
+  const options = isInside(node, 'YulBlock') ? yulOptionsAt(node, codeBefore) : optionsAt(context, node, afterDot)
   return options ? { from: word ? word.from : context.pos, options, validFor: /^[\w$]*$/ } : null
 }
