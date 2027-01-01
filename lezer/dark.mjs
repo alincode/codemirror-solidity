@@ -17,6 +17,7 @@ const solidityDarkTheme = EditorView.theme(
     '.cm-activeLine': { backgroundColor: '#161b22' },
     '.cm-gutters': { backgroundColor: background, color: '#6e7681', border: 'none', borderRight: '1px solid #21262d' },
     '.cm-activeLineGutter': { backgroundColor: '#161b22' },
+    '.cm-foldPlaceholder': { backgroundColor: '#21262d', color: '#9da7b3', border: '1px solid #30363d' },
     '&.cm-focused .cm-matchingBracket, &.cm-focused .cm-nonmatchingBracket': {
       backgroundColor: 'transparent',
       outline: '1px solid #8b949e',
