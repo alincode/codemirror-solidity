@@ -4,6 +4,7 @@ const assert = require('node:assert/strict')
 const { test } = require('node:test')
 const solc = require('solc')
 const official = require('../keywords/solidity.json')
+const { compileErrors } = require('./helpers/solc')
 
 const contract = (body) => `contract C { ${body} }`
 const block = (body) => contract(`function f() public payable { ${body} }`)
@@ -139,16 +140,6 @@ const notSuggested = {
   years: 'removed in 0.5.0',
   fixed: 'declared but not implemented by solc',
   ufixed: 'declared but not implemented by solc',
-}
-
-function compileErrors(source) {
-  const input = {
-    language: 'Solidity',
-    sources: { 'sample.sol': { content: source }, 'library.sol': { content: 'struct A { uint a; }' } },
-    settings: { outputSelection: { '*': { '*': ['evm.bytecode.object'] } } },
-  }
-  const { errors = [] } = JSON.parse(solc.compile(JSON.stringify(input)))
-  return errors.filter(({ severity }) => severity === 'error').map(({ message }) => message)
 }
 
 async function suggestedSamples() {
