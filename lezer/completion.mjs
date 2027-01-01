@@ -1,20 +1,20 @@
 import { syntaxTree } from '@codemirror/language'
-import { builtinFunctions, builtinObjects, keywords, members, sizedTypes } from './completion-words.mjs'
+import * as words from './completion-words.mjs'
 
 const toOptions = (labels, type) => labels.map((label) => ({ label, type }))
 
 const globalOptions = [
   ...toOptions(
-    keywords.filter((keyword) => !builtinFunctions.includes(keyword)),
+    words.keywords.filter((keyword) => !words.builtinFunctions.includes(keyword)),
     'keyword'
   ),
-  ...toOptions(sizedTypes, 'type'),
-  ...toOptions(builtinFunctions, 'function'),
-  ...toOptions(builtinObjects, 'variable'),
+  ...toOptions(words.sizedTypes, 'type'),
+  ...toOptions(words.builtinFunctions, 'function'),
+  ...toOptions(words.builtinObjects, 'variable'),
 ]
 
 const memberOptions = new Map(
-  Object.entries(members).map(([object, names]) => [
+  Object.entries(words.members).map(([object, names]) => [
     object,
     toOptions(names, object === 'abi' ? 'function' : 'property'),
   ])
