@@ -16,9 +16,12 @@ const globalOptions = [
 const memberOptions = new Map(
   Object.entries(words.members).map(([object, names]) => [
     object,
-    toOptions(names, object === 'abi' ? 'function' : 'property'),
+    toOptions(names, ['abi', 'string', 'bytes'].includes(object) ? 'function' : 'property'),
   ])
 )
+
+const integerTypeOptions = toOptions(words.integerTypeMembers, 'property')
+const namedTypeOptions = toOptions(words.namedTypeMembers, 'property')
 
 const commentOrString =
   /\/\/[^\n]*|\/\*[^]*?(?:(?<blockEnd>\*\/)|$)|(?<quote>["'])(?:\\[^]?|(?!\k<quote>)[^\\\n])*(?<closingQuote>\k<quote>)?/g
@@ -40,7 +43,13 @@ function isInside(node, name) {
 function optionsAt(context, node, afterDot) {
   if (!['.', 'PropertyName', 'BuiltinProperty'].includes(node.name)) return afterDot ? null : globalOptions
   const object = node.parent.name === 'MemberExpression' && node.parent.firstChild
-  return object && memberOptions.get(context.state.sliceDoc(object.from, object.to))
+  return object && membersOf(context.state.sliceDoc(object.from, object.to))
+}
+
+function membersOf(object) {
+  const typeArgument = /^type\s*\(\s*([^)]*?)\s*\)$/.exec(object)?.[1]
+  if (!typeArgument) return memberOptions.get(object)
+  return /^u?int\d*$/.test(typeArgument) ? integerTypeOptions : namedTypeOptions
 }
 
 export function completeSolidity(context) {
