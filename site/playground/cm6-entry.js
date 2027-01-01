@@ -2,7 +2,7 @@ import { EditorState, Compartment } from '@codemirror/state'
 import { EditorView, lineNumbers, highlightActiveLine } from '@codemirror/view'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
 import { keymap } from '@codemirror/view'
-import { autocompletion } from '@codemirror/autocomplete'
+import { autocompletion, closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete'
 import {
   bracketMatching,
   syntaxHighlighting,
@@ -31,6 +31,8 @@ window.createSolidityEditor = function (parent, doc) {
         history(),
         bracketMatching(),
         autocompletion(),
+        closeBrackets(),
+        keymap.of(closeBracketsKeymap),
         indentUnit.of('    '),
         indentOnInput(),
         keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
