@@ -25,6 +25,10 @@ export const yulBuiltins = words(`
   timestamp tload tstore xor
 `)
 
+export const yulStatementKeywords = words('break case continue default for function if leave let switch')
+
+export const yulLiterals = words('true false')
+
 export const builtinObjects = words('msg block tx abi this super')
 
 export const members = {
