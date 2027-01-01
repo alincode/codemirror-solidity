@@ -10,6 +10,7 @@ import {
 import { parseMixed } from '@lezer/common'
 import { parser } from './parser.mjs'
 import { parser as natspecParser } from './natspec.mjs'
+import { completeSolidity } from './completion.mjs'
 
 const parenthesized = delimitedIndent({ closing: ')' })
 const namedArguments = delimitedIndent({ closing: '}', align: false })
@@ -61,6 +62,7 @@ export const solidityLanguage = LRLanguage.define({
   languageData: {
     commentTokens: { line: '//', block: { open: '/*', close: '*/' } },
     closeBrackets: { brackets: ['(', '[', '{', "'", '"'] },
+    autocomplete: completeSolidity,
     indentOnInput: /^\s*\}$/,
   },
 })
