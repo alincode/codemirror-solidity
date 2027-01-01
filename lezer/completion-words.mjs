@@ -8,6 +8,8 @@ export const keywords = words(`
   type uint unchecked unicode using view virtual weeks wei while
 `)
 
+export const natspecTags = words('title author notice dev param return inheritdoc custom')
+
 export const sizedTypes = words('uint256 int256 bytes32')
 
 export const builtinFunctions = words(`
