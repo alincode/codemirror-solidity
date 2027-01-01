@@ -32,4 +32,8 @@ export const members = {
   block: words('basefee blobbasefee chainid coinbase gaslimit number prevrandao timestamp'),
   tx: words('gasprice origin'),
   abi: words('decode encode encodeCall encodePacked encodeWithSelector encodeWithSignature'),
+  string: words('concat'),
+  bytes: words('concat'),
 }
+
+export const integerTypeMembers = words('min max')

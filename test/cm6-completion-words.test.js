@@ -133,6 +133,8 @@ const samples = {
   'abi.encodePacked': block('bytes memory a = abi.encodePacked(uint(1));'),
   'abi.encodeWithSelector': block('bytes memory a = abi.encodeWithSelector(msg.sig);'),
   'abi.encodeWithSignature': block('bytes memory a = abi.encodeWithSignature("f()");'),
+  'string.concat': block('string memory a = string.concat("a", "b");'),
+  'bytes.concat': block('bytes memory a = bytes.concat("a", "b");'),
 }
 
 const notSuggested = {

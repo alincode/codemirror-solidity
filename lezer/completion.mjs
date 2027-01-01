@@ -18,9 +18,11 @@ const globalOptions = [
 const memberOptions = new Map(
   Object.entries(words.members).map(([object, names]) => [
     object,
-    toOptions(names, object === 'abi' ? 'function' : 'property'),
+    toOptions(names, ['abi', 'string', 'bytes'].includes(object) ? 'function' : 'property'),
   ])
 )
+
+const integerTypeOptions = toOptions(words.integerTypeMembers, 'property')
 
 const commentOrString =
   /\/\/[^\n]*|\/\*[^]*?(?:(?<blockEnd>\*\/)|$)|(?<quote>["'])(?:\\[^]?|(?!\k<quote>)[^\\\n])*(?<closingQuote>\k<quote>)?/g
@@ -56,7 +58,11 @@ function yulOptionsAt(node) {
 function optionsAt(context, node, afterDot) {
   if (!['.', 'PropertyName', 'BuiltinProperty'].includes(node.name)) return afterDot ? null : globalOptions
   const object = node.parent.name === 'MemberExpression' && node.parent.firstChild
-  return object && memberOptions.get(context.state.sliceDoc(object.from, object.to))
+  return object && membersOf(context.state.sliceDoc(object.from, object.to))
+}
+
+function membersOf(object) {
+  return /^type\s*\(\s*u?int\d*\s*\)$/.test(object) ? integerTypeOptions : memberOptions.get(object)
 }
 
 export function completeSolidity(context) {
