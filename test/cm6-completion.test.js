@@ -13,9 +13,9 @@ async function complete(markedSource, { explicit = false } = {}) {
   const { solidity } = await import('../cm6.mjs')
   const cursor = markedSource.indexOf('|')
   const state = EditorState.create({ doc: markedSource.replace('|', ''), extensions: [solidity()] })
+  assert.equal(state.languageDataAt('autocomplete', 0).length, 1, 'solidity() provides no completions')
   const [source] = state.languageDataAt('autocomplete', cursor)
-  assert.ok(source, 'solidity() provides no completions')
-  const result = await source(new CompletionContext(state, cursor, explicit))
+  const result = source ? await source(new CompletionContext(state, cursor, explicit)) : null
   return result && { labels: result.options.map(({ label }) => label), replaced: state.sliceDoc(result.from, cursor) }
 }
 
@@ -87,10 +87,12 @@ const notSuggested = {
   'in a contract name': 'contract ms|',
   'in a function name': inContract('function ms|'),
   'in an error name': inContract('error ms|'),
+  'in an enum value': inContract('enum E { ms| }'),
   'in a pragma': 'pragma sol|',
   'in a pragma value': 'pragma abicoder v|;',
   'in an assembly block': inFunction('assembly { ms| }'),
   'in a hex number': inFunction('uint a = 0xad|;'),
+  'after a decimal point': inFunction('uint a = 1.|'),
 }
 
 for (const [name, source] of Object.entries(notSuggested)) {

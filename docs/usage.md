@@ -17,6 +17,8 @@ import { solidity } from 'codemirror-solidity/cm6'
 new EditorView({ doc: 'contract A {}', extensions: [basicSetup, solidity()], parent: document.body })
 ```
 
+`solidity()` also completes keywords, built-in functions, and the members of `msg.`, `block.`, `tx.` and `abi.`. `basicSetup` shows the suggestions. Without it, add `autocompletion()` from `@codemirror/autocomplete` to your extensions.
+
 The default light colors work without a theme. For the dark theme or your own colors, see [Themes](themes.md). After editing the grammar, run `npm run build:lezer` and commit the regenerated `lezer/parser.mjs`.
 
 The [Playground](https://alincode.github.io/codemirror-solidity/playground/) lets you try the CodeMirror 6 setup and the CodeMirror 5 mode side by side.

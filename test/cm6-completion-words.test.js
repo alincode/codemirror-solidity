@@ -152,7 +152,8 @@ function compileErrors(source) {
 }
 
 async function suggestedSamples() {
-  const { keywords, sizedTypes, builtinFunctions, builtinObjects, members } = await import('../lezer/completions.mjs')
+  const { keywords, sizedTypes, builtinFunctions, builtinObjects, members } =
+    await import('../lezer/completion-words.mjs')
   return [
     ...keywords,
     ...sizedTypes,
@@ -177,7 +178,7 @@ test('every suggestion compiles', async (t) => {
 })
 
 test('every official keyword is suggested or left out on purpose', async () => {
-  const { keywords } = await import('../lezer/completions.mjs')
+  const { keywords } = await import('../lezer/completion-words.mjs')
   const expected = new Set(
     [...official.keywords, ...official.contextual].filter((word) => !Object.hasOwn(notSuggested, word))
   )
