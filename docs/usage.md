@@ -21,6 +21,7 @@ new EditorView({ doc: 'contract A {}', extensions: [basicSetup, solidity()], par
 
 - keywords and built-in functions
 - the members of `msg.`, `block.`, `tx.`, `abi.`, `string.` and `bytes.`, and of integer types, such as `type(uint256).max`
+- the members of an address, after `address(...)`, `payable(...)`, `msg.sender`, `tx.origin` and `block.coinbase`
 - Yul keywords and built-in functions inside `assembly`
 - NatSpec tags, such as `@param`, in `///` and `/** */` comments
 

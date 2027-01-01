@@ -41,3 +41,9 @@ export const members = {
 }
 
 export const integerTypeMembers = words('min max')
+
+export const addressProperties = words('balance code codehash')
+
+export const addressFunctions = words('call delegatecall staticcall')
+
+export const addressGlobals = ['msg.sender', 'tx.origin', 'block.coinbase']
