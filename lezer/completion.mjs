@@ -25,11 +25,21 @@ const commentOrString =
 
 const nameBeingDeclared = /\b(?:contract|interface|library|struct|enum|event|error|modifier|function|type)\s+[\w$]*$/
 
-function endsInCommentOrString(code) {
+const natspecOptions = toOptions(
+  words.natspecTags.map((tag) => (tag === 'custom' ? '@custom:' : `@${tag}`)),
+  'keyword'
+)
+
+function openCommentOrString(code) {
   for (const { 0: text, index, groups } of code.matchAll(commentOrString)) {
-    if (index + text.length === code.length) return !groups.blockEnd && !groups.closingQuote
+    if (index + text.length === code.length) return groups.blockEnd || groups.closingQuote ? null : text
   }
-  return false
+  return null
+}
+
+function completeNatspecTag(openText, position) {
+  const tag = /^\/(?:\/\/|\*\*)/.test(openText) && /[\s*/](@[\w:]*)$/.exec(openText)
+  return tag ? { from: position - tag[1].length, options: natspecOptions, validFor: /^@[\w:]*$/ } : null
 }
 
 function isInside(node, name) {
@@ -46,10 +56,14 @@ function optionsAt(context, node, afterDot) {
 export function completeSolidity(context) {
   const word = context.matchBefore(/[\w$]+/)
   const afterDot = context.matchBefore(/\./)
-  if (!word && !afterDot && !context.explicit) return null
+  const afterAt = context.matchBefore(/@[\w:]*/)
+  if (!word && !afterDot && !afterAt && !context.explicit) return null
+
+  const openText = openCommentOrString(context.state.sliceDoc(0, context.pos))
+  if (openText) return completeNatspecTag(openText, context.pos)
+  if (afterAt) return null
   if (word && /^\d/.test(word.text)) return null
   if (context.matchBefore(nameBeingDeclared)) return null
-  if (endsInCommentOrString(context.state.sliceDoc(0, context.pos))) return null
 
   const node = syntaxTree(context.state).resolveInner(context.pos, -1)
   if (['PragmaDirective', 'EnumDeclaration', 'YulBlock'].some((name) => isInside(node, name))) return null

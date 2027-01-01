@@ -30,8 +30,16 @@ function foldComment({ from, to }) {
   return { from: from + '/*'.length, to: to - '*/'.length }
 }
 
+const natspecLanguage = LRLanguage.define({
+  name: 'natspec',
+  parser: natspecParser,
+  languageData: { autocomplete: completeSolidity },
+})
+
 function parseNatSpec(node) {
-  return node.name === 'DocComment' ? { parser: natspecParser, overlay: [{ from: node.from, to: node.to }] } : null
+  return node.name === 'DocComment'
+    ? { parser: natspecLanguage.parser, overlay: [{ from: node.from, to: node.to }] }
+    : null
 }
 
 export const solidityLanguage = LRLanguage.define({
