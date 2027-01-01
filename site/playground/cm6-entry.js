@@ -3,7 +3,13 @@ import { EditorView, lineNumbers, highlightActiveLine } from '@codemirror/view'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
 import { keymap } from '@codemirror/view'
 import { autocompletion } from '@codemirror/autocomplete'
-import { bracketMatching, syntaxHighlighting, defaultHighlightStyle } from '@codemirror/language'
+import {
+  bracketMatching,
+  syntaxHighlighting,
+  defaultHighlightStyle,
+  indentOnInput,
+  indentUnit,
+} from '@codemirror/language'
 import { solidity, solidityDark } from '../../cm6.mjs'
 import { highlightElement } from '../highlight-element.js'
 
@@ -25,6 +31,8 @@ window.createSolidityEditor = function (parent, doc) {
         history(),
         bracketMatching(),
         autocompletion(),
+        indentUnit.of('    '),
+        indentOnInput(),
         keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
         themeSlot.of(themes.solidity),
         EditorView.lineWrapping,
