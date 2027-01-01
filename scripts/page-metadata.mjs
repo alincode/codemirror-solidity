@@ -6,9 +6,9 @@ const previewImage = 'preview.png'
 
 const descriptions = {
   'playground/':
-    'Try Solidity syntax highlighting in CodeMirror 6 and CodeMirror 5, with example contracts from 0.4 to the latest.',
+    'Try Solidity language support in CodeMirror 6 and CodeMirror 5, with example contracts from 0.4 to the latest.',
   'docs/usage/':
-    'How to add Solidity syntax highlighting to CodeMirror 6 or CodeMirror 5, with a bundler or a script tag.',
+    'How to add Solidity language support to CodeMirror 6 or CodeMirror 5, with a bundler or a script tag.',
   'docs/themes/': 'The light and dark themes of codemirror-solidity, and how to write your own.',
   'docs/styling/': 'The CodeMirror tags and CSS classes that codemirror-solidity gives each kind of Solidity word.',
   'docs/upgrading/': 'What changes for custom themes when you upgrade codemirror-solidity from 0.3.',

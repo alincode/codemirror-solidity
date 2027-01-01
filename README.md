@@ -5,7 +5,9 @@
 [![Test](https://github.com/alincode/codemirror-solidity/actions/workflows/test.yml/badge.svg)](https://github.com/alincode/codemirror-solidity/actions/workflows/test.yml)
 [![license](https://img.shields.io/npm/l/codemirror-solidity.svg)](LICENSE)
 
-Solidity syntax highlighting for [CodeMirror 6](https://codemirror.net/) and [CodeMirror 5](https://codemirror.net/5/).
+Solidity language support for [CodeMirror 6](https://codemirror.net/) and [CodeMirror 5](https://codemirror.net/5/).
+
+Highlighting, autocompletion, folding and indentation that keep up with the latest Solidity. Autocompletion needs CodeMirror 6.
 
 **[alincode.github.io/codemirror-solidity](https://alincode.github.io/codemirror-solidity/)**: try it in the [playground](https://alincode.github.io/codemirror-solidity/playground/), pick a theme, and read the [documentation](https://alincode.github.io/codemirror-solidity/docs/usage/).
 
