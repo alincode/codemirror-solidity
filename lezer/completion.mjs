@@ -27,6 +27,11 @@ const memberOptions = new Map(
 
 const integerTypeOptions = toOptions(words.integerTypeMembers, 'property')
 
+const addressOptions = [
+  ...toOptions(words.addressProperties, 'property'),
+  ...toOptions(words.addressFunctions, 'function'),
+]
+
 const commentOrString =
   /\/\/[^\n]*|\/\*[^]*?(?:(?<blockEnd>\*\/)|$)|(?<quote>["'])(?:\\[^]?|(?!\k<quote>)[^\\\n])*(?<closingQuote>\k<quote>)?/g
 
@@ -68,11 +73,18 @@ function yulOptionsAt(node, codeBefore) {
 function optionsAt(context, node, afterDot) {
   if (!['.', 'PropertyName', 'BuiltinProperty'].includes(node.name)) return afterDot ? null : globalOptions
   const object = node.parent.name === 'MemberExpression' && node.parent.firstChild
-  return object && membersOf(context.state.sliceDoc(object.from, object.to))
+  return object && membersOf(object, ({ from, to }) => context.state.sliceDoc(from, to))
 }
 
-function membersOf(object) {
-  return /^type\s*\(\s*u?int\d*\s*\)$/.test(object) ? integerTypeOptions : memberOptions.get(object)
+function isAddress(node, textOf) {
+  const isCall = ['CallExpression', 'PayableCall'].includes(node.name)
+  return isCall ? ['address', 'payable'].includes(textOf(node.firstChild)) : words.addressGlobals.includes(textOf(node))
+}
+
+function membersOf(object, textOf) {
+  if (isAddress(object, textOf)) return addressOptions
+  const text = textOf(object)
+  return /^type\s*\(\s*u?int\d*\s*\)$/.test(text) ? integerTypeOptions : memberOptions.get(text)
 }
 
 export function completeSolidity(context) {
