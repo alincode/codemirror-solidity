@@ -1,6 +1,6 @@
 {
   "name": "codemirror-solidity",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Solidity language support for CodeMirror 6 and CodeMirror 5: highlighting, autocompletion, folding and indentation",
   "files": [
     "index.js",
