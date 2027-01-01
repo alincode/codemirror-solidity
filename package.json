@@ -87,15 +87,15 @@
     "@codemirror/lang-javascript": "^6.2.5",
     "@codemirror/language": "^6.13.1",
     "@codemirror/state": "^6.7.6",
-    "@codemirror/view": "^6.44.3",
+    "@codemirror/view": "^6.44.5",
     "@lezer/common": "^1.5.7",
     "@lezer/generator": "^1.8.1",
     "@lezer/highlight": "^1.2.5",
     "@lezer/lr": "^1.4.14",
     "codemirror": "^5.56.0",
-    "markdown-it": "^15.2.0",
+    "markdown-it": "^15.2.2",
     "prettier": "^3.10.3",
-    "rolldown": "^1.5.1",
+    "rolldown": "^1.6.0",
     "solc": "0.9.0"
   },
   "peerDependenciesMeta": {
