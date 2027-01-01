@@ -1,20 +1,22 @@
 import { syntaxTree } from '@codemirror/language'
-import { builtinFunctions, builtinObjects, keywords, members, sizedTypes } from './completion-words.mjs'
+import * as words from './completion-words.mjs'
 
 const toOptions = (labels, type) => labels.map((label) => ({ label, type }))
 
+const yulOptions = toOptions(words.yulBuiltins, 'function')
+
 const globalOptions = [
   ...toOptions(
-    keywords.filter((keyword) => !builtinFunctions.includes(keyword)),
+    words.keywords.filter((keyword) => !words.builtinFunctions.includes(keyword)),
     'keyword'
   ),
-  ...toOptions(sizedTypes, 'type'),
-  ...toOptions(builtinFunctions, 'function'),
-  ...toOptions(builtinObjects, 'variable'),
+  ...toOptions(words.sizedTypes, 'type'),
+  ...toOptions(words.builtinFunctions, 'function'),
+  ...toOptions(words.builtinObjects, 'variable'),
 ]
 
 const memberOptions = new Map(
-  Object.entries(members).map(([object, names]) => [
+  Object.entries(words.members).map(([object, names]) => [
     object,
     toOptions(names, object === 'abi' ? 'function' : 'property'),
   ])
@@ -37,6 +39,10 @@ function isInside(node, name) {
   return false
 }
 
+function yulOptionsAt(node) {
+  return ['.', 'PropertyName', 'VariableDefinition', 'FunctionDefinition'].includes(node.name) ? null : yulOptions
+}
+
 function optionsAt(context, node, afterDot) {
   if (!['.', 'PropertyName', 'BuiltinProperty'].includes(node.name)) return afterDot ? null : globalOptions
   const object = node.parent.name === 'MemberExpression' && node.parent.firstChild
@@ -52,8 +58,8 @@ export function completeSolidity(context) {
   if (endsInCommentOrString(context.state.sliceDoc(0, context.pos))) return null
 
   const node = syntaxTree(context.state).resolveInner(context.pos, -1)
-  if (['PragmaDirective', 'EnumDeclaration', 'YulBlock'].some((name) => isInside(node, name))) return null
+  if (isInside(node, 'PragmaDirective') || isInside(node, 'EnumDeclaration')) return null
 
-  const options = optionsAt(context, node, afterDot)
+  const options = isInside(node, 'YulBlock') ? yulOptionsAt(node) : optionsAt(context, node, afterDot)
   return options ? { from: word ? word.from : context.pos, options, validFor: /^[\w$]*$/ } : null
 }
