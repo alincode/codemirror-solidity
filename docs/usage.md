@@ -19,6 +19,20 @@ new EditorView({ doc: 'contract A {}', extensions: [basicSetup, solidity()], par
 
 `solidity()` also completes keywords, built-in functions, and the members of `msg.`, `block.`, `tx.` and `abi.`. `basicSetup` shows the suggestions. Without it, add `autocompletion()` from `@codemirror/autocomplete` to your extensions.
 
+CodeMirror 6 indents by 2 spaces unless told otherwise. The [Solidity style guide](https://docs.soliditylang.org/en/latest/style-guide.html#indentation) asks for 4, which you can set with `indentUnit`:
+
+```js
+import { EditorView, basicSetup } from 'codemirror'
+import { indentUnit } from '@codemirror/language'
+import { solidity } from 'codemirror-solidity/cm6'
+
+new EditorView({
+  doc: 'contract A {}',
+  extensions: [basicSetup, solidity(), indentUnit.of('    ')],
+  parent: document.body,
+})
+```
+
 The default light colors work without a theme. For the dark theme or your own colors, see [Themes](themes.md). After editing the grammar, run `npm run build:lezer` and commit the regenerated `lezer/parser.mjs`.
 
 The [Playground](https://alincode.github.io/codemirror-solidity/playground/) lets you try the CodeMirror 6 setup and the CodeMirror 5 mode side by side.
