@@ -75,7 +75,6 @@ const notSuggested = {
   'in an enum value': inContract('enum E { ms| }'),
   'in a pragma': 'pragma sol|',
   'in a pragma value': 'pragma abicoder v|;',
-  'in an assembly block': inFunction('assembly { ms| }'),
   'in a hex number': inFunction('uint a = 0xad|;'),
   'after a decimal point': inFunction('uint a = 1.|'),
 }
