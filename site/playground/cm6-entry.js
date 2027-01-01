@@ -7,6 +7,8 @@ import {
   bracketMatching,
   syntaxHighlighting,
   defaultHighlightStyle,
+  foldGutter,
+  foldKeymap,
   indentOnInput,
   indentUnit,
 } from '@codemirror/language'
@@ -27,6 +29,8 @@ window.createSolidityEditor = function (parent, doc) {
       doc,
       extensions: [
         lineNumbers(),
+        foldGutter(),
+        keymap.of(foldKeymap),
         highlightActiveLine(),
         history(),
         bracketMatching(),
