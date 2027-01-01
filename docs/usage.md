@@ -17,7 +17,14 @@ import { solidity } from 'codemirror-solidity/cm6'
 new EditorView({ doc: 'contract A {}', extensions: [basicSetup, solidity()], parent: document.body })
 ```
 
-`solidity()` also completes keywords, built-in functions, and the members of `msg.`, `block.`, `tx.` and `abi.`. `basicSetup` shows the suggestions. Without it, add `autocompletion()` from `@codemirror/autocomplete` to your extensions.
+`solidity()` also completes:
+
+- keywords and built-in functions
+- the members of `msg.`, `block.`, `tx.`, `abi.`, `string.` and `bytes.`, and of integer types, such as `type(uint256).max`
+- Yul built-in functions inside `assembly`
+- NatSpec tags, such as `@param`, in `///` and `/** */` comments
+
+`basicSetup` shows the suggestions. Without it, add `autocompletion()` from `@codemirror/autocomplete` to your extensions.
 
 CodeMirror 6 indents by 2 spaces unless told otherwise. The [Solidity style guide](https://docs.soliditylang.org/en/latest/style-guide.html#indentation) asks for 4, which you can set with `indentUnit`:
 
